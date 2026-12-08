@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../tokens.css?v=2">
 <link rel="stylesheet" href="../../../base.css?v=2">
-<link rel="stylesheet" href="../../../reader.css?v=3">
+<link rel="stylesheet" href="../../../reader.css?v=4">
 </head>
 <body class="reader-page static-text-page">
 <header class="reader-bar">
@@ -20,6 +20,11 @@
     <div class="reader-actions"><a href="../../../it/opere.html" hreflang="it">Opere</a><a href="../../../documenti/opere/PG74301 - Rambles in Germany and Italy in 1840, 1842, and 1843, vol. 2 of 2.txt" download>Download TXT</a></div>
   </div>
 </header>
+<div class="reader-toolbar container">
+  <button id="font-down" type="button" class="btn btn--secondary" aria-label="Decrease text size">A−</button>
+  <button id="font-up" type="button" class="btn btn--secondary" aria-label="Increase text size">A+</button>
+  <span id="font-status" class="reader-info" role="status" aria-live="polite"></span>
+</div>
 <main class="reader-main">
   <div class="container">
     <div class="txt-content"><section class="txt-chunk"><p>                                RAMBLES
@@ -5219,5 +5224,6 @@ glide—and the moon hangs luminous, a pendant sphere of silver fire.</p><p>----
      1^{st}).</p></section></div>
   </div>
 </main>
+<script src="../../../txt-reader.js?v=1"></script>
 </body>
 </html>

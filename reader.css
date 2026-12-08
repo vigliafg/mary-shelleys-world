@@ -39,7 +39,7 @@
   width: 100%; max-width: 72ch; margin: 0 auto; padding: var(--space-xl);
   background: var(--color-paper); color: var(--color-ink);
   border: var(--rule-hair) solid var(--color-rule);
-  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.7;
+  font-family: var(--font-body); font-size: calc(1.0625rem * var(--reader-font-scale, 1)); line-height: 1.7;
   white-space: pre-wrap; overflow-wrap: break-word;
 }
 .reader-status { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
@@ -52,7 +52,7 @@
 .epub-chapter {
   width: 100%; max-width: 72ch; margin: 0 auto; padding: var(--space-xl);
   background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule);
-  font-size: 1.0625rem; line-height: 1.65;
+  font-size: calc(1.0625rem * var(--reader-font-scale, 1)); line-height: 1.65;
 }
 .epub-chapter h1,
 .epub-chapter h2,
@@ -118,7 +118,9 @@
   width: 100%; max-width: 72ch; margin: 0 auto; padding: var(--space-xl);
   background: var(--color-paper); color: var(--color-ink);
   border: var(--rule-hair) solid var(--color-rule);
-  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.7;
+  font-family: var(--font-body); font-size: calc(1.0625rem * var(--reader-font-scale, 1)); line-height: 1.7;
 }
 .txt-content p { margin: 0 0 1em; white-space: pre-wrap; overflow-wrap: break-word; }
 .txt-chunk { content-visibility: auto; contain-intrinsic-size: auto 6000px; }
+
+#font-status { min-width: 4ch; text-align: right; }

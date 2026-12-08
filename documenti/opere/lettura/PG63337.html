@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../tokens.css?v=2">
 <link rel="stylesheet" href="../../../base.css?v=2">
-<link rel="stylesheet" href="../../../reader.css?v=3">
+<link rel="stylesheet" href="../../../reader.css?v=4">
 </head>
 <body class="reader-page static-text-page">
 <header class="reader-bar">
@@ -20,6 +20,11 @@
     <div class="reader-actions"><a href="../../../it/opere.html" hreflang="it">Opere</a><a href="../../../documenti/opere/PG63337 - Valperga Volume 1 (of 3) or, The life and adventures of Castruccio, prince of Lucca.txt" download>Download TXT</a></div>
   </div>
 </header>
+<div class="reader-toolbar container">
+  <button id="font-down" type="button" class="btn btn--secondary" aria-label="Decrease text size">A−</button>
+  <button id="font-up" type="button" class="btn btn--secondary" aria-label="Increase text size">A+</button>
+  <span id="font-status" class="reader-info" role="status" aria-live="polite"></span>
+</div>
 <main class="reader-main">
   <div class="container">
     <div class="txt-content"><section class="txt-chunk"><p>VALPERGA:</p><p>OR, THE</p><p>LIFE AND ADVENTURES</p><p>OF</p><p>CASTRUCCIO,</p><p>PRINCE OF LUCCA.</p><p>BY THE AUTHOR OF &quot;FRANKENSTEIN.&quot;</p><p>IN THREE VOLUMES.</p><p>VOL. I.</p><p>LONDON:</p><p>PRINTED FOR G. AND W. B. WHITTAKER,
@@ -4242,5 +4247,6 @@ Castruccio&#x27;s return from Lombardy their long delayed marriage was to
 take place.</p><p>END OF VOLUME I.</p></section></div>
   </div>
 </main>
+<script src="../../../txt-reader.js?v=1"></script>
 </body>
 </html>

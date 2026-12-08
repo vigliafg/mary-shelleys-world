@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css?v=2"><link rel="stylesheet" href="base.css?v=2"><link rel="stylesheet" href="site.css?v=2"><link rel="stylesheet" href="reader.css?v=2">
+<link rel="stylesheet" href="tokens.css?v=2"><link rel="stylesheet" href="base.css?v=2"><link rel="stylesheet" href="site.css?v=2"><link rel="stylesheet" href="reader.css?v=4">
 </head>
 <body class="reader-page" data-root="" data-lang="en" data-other-reader="it/lettore.html" data-works="works.html" data-essays="essays.html">
 <a class="skip-link" href="#viewer">Skip to the document</a>
@@ -26,6 +26,9 @@
     <span id="page-info" class="reader-info" aria-live="polite"></span>
     <button id="next" type="button" class="btn btn--secondary">Next</button>
     <span class="reader-spacer"></span>
+    <button id="font-down" type="button" class="btn btn--secondary" aria-label="Decrease text size" hidden>A−</button>
+    <button id="font-up" type="button" class="btn btn--secondary" aria-label="Increase text size" hidden>A+</button>
+    <span id="font-status" class="reader-info" aria-live="polite"></span>
   </div>
   <div id="viewer" class="reader-viewer container" aria-label="Document"></div>
   <p id="reader-status" class="reader-status container" role="status">Loading…</p>
@@ -38,6 +41,6 @@
   <nav class="toc-nav" aria-labelledby="toc-title"><ol id="toc-list"></ol></nav>
 </dialog>
 <script src="assets/vendor/jszip.min.js"></script>
-<script src="reader.js?v=2"></script>
+<script src="reader.js?v=4"></script>
 </body>
 </html>

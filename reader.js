@@ -26,6 +26,9 @@
   const tocDialog = document.getElementById('toc-dialog');
   const tocList = document.getElementById('toc-list');
   const tocClose = document.getElementById('toc-close');
+  const fontDown = document.getElementById('font-down');
+  const fontUp = document.getElementById('font-up');
+  const fontStatus = document.getElementById('font-status');
 
   const fail = (msg) => {
     status.hidden = false;
@@ -50,8 +53,33 @@
   const showNav = (yes) => { prev.hidden = !yes; next.hidden = !yes; if (!yes) info.textContent = ''; };
   const setInfo = (text) => { info.textContent = text || ''; };
 
+  const FONT_KEY = 'ms-reader-font';
+  const FONT_MIN = 0.8;
+  const FONT_MAX = 1.8;
+  const FONT_STEP = 0.1;
+  let fontScale = 1;
+  try { fontScale = parseFloat(localStorage.getItem(FONT_KEY)) || 1; } catch (e) {}
+  const applyFont = () => {
+    fontScale = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(fontScale * 10) / 10));
+    document.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
+    if (fontDown) fontDown.disabled = fontScale <= FONT_MIN;
+    if (fontUp) fontUp.disabled = fontScale >= FONT_MAX;
+    if (fontStatus) fontStatus.textContent = Math.round(fontScale * 100) + '%';
+    try { localStorage.setItem(FONT_KEY, String(fontScale)); } catch (e) {}
+  };
+  const showFont = (yes) => {
+    if (fontDown) fontDown.hidden = !yes;
+    if (fontUp) fontUp.hidden = !yes;
+    if (fontStatus) fontStatus.hidden = !yes;
+  };
+  if (fontDown) fontDown.addEventListener('click', () => { fontScale -= FONT_STEP; applyFont(); });
+  if (fontUp) fontUp.addEventListener('click', () => { fontScale += FONT_STEP; applyFont(); });
+  applyFont();
+  showFont(false);
+
   const loadTxt = async () => {
     showNav(false);
+    showFont(true);
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
@@ -80,6 +108,7 @@
 
   const loadPdf = async () => {
     showNav(false);
+    showFont(false);
     const note = document.createElement('p');
     note.className = 'pdf-note';
     note.append(L.openPdf + ' ');
@@ -312,6 +341,7 @@
       status.hidden = true;
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
+    showFont(true);
     prev.onclick = () => { if (idx > 0) { idx -= 1; render(); } };
     next.onclick = () => { if (idx < chapters.length - 1) { idx += 1; render(); } };
     document.addEventListener('keydown', (ev) => {

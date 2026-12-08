@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../../tokens.css?v=2">
 <link rel="stylesheet" href="../../../base.css?v=2">
-<link rel="stylesheet" href="../../../reader.css?v=3">
+<link rel="stylesheet" href="../../../reader.css?v=4">
 </head>
 <body class="reader-page static-text-page">
 <header class="reader-bar">
@@ -20,6 +20,11 @@
     <div class="reader-actions"><a href="../../../it/opere.html" hreflang="it">Opere</a><a href="../../../documenti/opere/PG66545 - The Heir of Mondolfo.txt" download>Download TXT</a></div>
   </div>
 </header>
+<div class="reader-toolbar container">
+  <button id="font-down" type="button" class="btn btn--secondary" aria-label="Decrease text size">A−</button>
+  <button id="font-up" type="button" class="btn btn--secondary" aria-label="Increase text size">A+</button>
+  <span id="font-status" class="reader-info" role="status" aria-live="polite"></span>
+</div>
 <main class="reader-main">
   <div class="container">
     <div class="txt-content"><section class="txt-chunk"><p>APPLETON&#x27;S JOURNAL:</p><p>A MONTHLY</p><p>MISCELLANY OF POPULAR LITERATURE.</p><p>_NEW SERIES--VOL. II_</p><p>JANUARY-JUNE, 1877.</p><p>NEW YORK:</p><p>D. APPLETON AND COMPANY</p><p>549 &amp; 551 BROADWAY</p><p>THE HEIR OF MONDOLFO</p><p>BY</p><p>MARY SHELLEY</p><p>In the beautiful and wild country near Sorrento, in the Kingdom of
@@ -968,5 +973,6 @@ Hunt, and is authenticated by S.R. Townshend Mayer, Esq., editor of
 _St. James Magazine_, London.--ED. JOURNAL.]</p></section></div>
   </div>
 </main>
+<script src="../../../txt-reader.js?v=1"></script>
 </body>
 </html>
