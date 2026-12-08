@@ -22,6 +22,10 @@
   const info = document.getElementById('page-info');
   const prev = document.getElementById('prev');
   const next = document.getElementById('next');
+  const tocOpen = document.getElementById('toc-open');
+  const tocDialog = document.getElementById('toc-dialog');
+  const tocList = document.getElementById('toc-list');
+  const tocClose = document.getElementById('toc-close');
 
   const fail = (msg) => {
     status.hidden = false;
@@ -145,9 +149,98 @@
       if (!bodyText && !hasImage) continue;
       if ((/^cover$/i.test((doc.title || '').trim()) || bodyText.length < 20) && hasImage) continue;
       const headingEl = doc.body.querySelector('h1,h2,h3');
-      chapters.push({ heading: headingEl ? headingEl.textContent.trim() : '', body: doc.body });
+      chapters.push({ path: path.toLowerCase(), heading: headingEl ? headingEl.textContent.trim() : '', body: doc.body });
     }
     if (!chapters.length) throw new Error('no chapters');
+
+    const pathDir = (p) => p.includes('/') ? p.slice(0, p.lastIndexOf('/') + 1) : '';
+    const pathToIndex = new Map(chapters.map((c, i) => [c.path, i]));
+    let tocEntries = [];
+    const navItem = tags(opf, 'item').find((it) => (it.getAttribute('properties') || '').split(/\s+/).includes('nav'));
+    if (navItem) {
+      const navPath = normalizePath(opfDir, navItem.href);
+      const navFile = zip.file(navPath);
+      if (navFile) {
+        const navDoc = new DOMParser().parseFromString(await navFile.async('string'), 'text/html');
+        const navEl = navDoc.querySelector('nav[epub\\:type="toc"], nav[role="doc-toc"], nav');
+        if (navEl) {
+          const navDir = pathDir(navPath);
+          for (const a of Array.from(navEl.querySelectorAll('a[href]'))) {
+            const label = (a.textContent || '').replace(/\s+/g, ' ').trim();
+            const href = a.getAttribute('href') || '';
+            const hash = href.indexOf('#');
+            const hrefPath = hash >= 0 ? href.slice(0, hash) : href;
+            const fragment = hash >= 0 ? href.slice(hash + 1) : '';
+            const resolved = normalizePath(navDir, hrefPath);
+            const index = pathToIndex.get(resolved.toLowerCase());
+            if (!label || index === undefined) continue;
+            let depth = 0;
+            let par = a.parentElement;
+            while (par && par !== navEl) { if (par.tagName === 'OL') depth += 1; par = par.parentElement; }
+            tocEntries.push({ label, index, fragment, depth: Math.max(0, depth - 1) });
+          }
+        }
+      }
+    }
+    if (!tocEntries.length) {
+      const ncxItem = tags(opf, 'item').find((it) => /dtbncx/i.test(it.getAttribute('media-type') || '') || /\.ncx$/i.test(it.getAttribute('href') || ''));
+      if (ncxItem) {
+        const ncxPath = normalizePath(opfDir, ncxItem.href);
+        const ncxFile = zip.file(ncxPath);
+        if (ncxFile) {
+          const ncx = parseXml(await ncxFile.async('string'));
+          const ncxDir = pathDir(ncxPath);
+          for (const np of tags(ncx, 'navPoint')) {
+            const textEl = tags(np, 'text')[0];
+            const contentEl = tags(np, 'content')[0];
+            if (!textEl || !contentEl) continue;
+            const label = (textEl.textContent || '').replace(/\s+/g, ' ').trim();
+            const src = contentEl.getAttribute('src') || '';
+            const hash = src.indexOf('#');
+            const srcPath = hash >= 0 ? src.slice(0, hash) : src;
+            const fragment = hash >= 0 ? src.slice(hash + 1) : '';
+            const resolved = normalizePath(ncxDir, srcPath);
+            const index = pathToIndex.get(resolved.toLowerCase());
+            if (!label || index === undefined) continue;
+            let depth = 0;
+            let par = np.parentNode;
+            while (par && par.localName === 'navPoint') { depth += 1; par = par.parentNode; }
+            tocEntries.push({ label, index, fragment, depth });
+          }
+        }
+      }
+    }
+    if (!tocEntries.length) {
+      chapters.forEach((c, i) => tocEntries.push({ label: c.heading || (L.chapter + ' ' + (i + 1)), index: i, fragment: '', depth: 0 }));
+    }
+    tocList.innerHTML = '';
+    for (const entry of tocEntries) {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = entry.label;
+      btn.style.setProperty('--depth', String(entry.depth || 0));
+      btn.addEventListener('click', () => {
+        idx = entry.index;
+        render();
+        if (entry.fragment) {
+          requestAnimationFrame(() => {
+            try {
+              const target = viewer.querySelector('#' + CSS.escape(entry.fragment));
+              if (target) target.scrollIntoView({ block: 'start' });
+            } catch (e) {}
+          });
+        }
+        tocDialog.close();
+      });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    }
+    tocOpen.hidden = false;
+    tocOpen.onclick = () => tocDialog.showModal();
+    tocClose.onclick = () => tocDialog.close();
+    tocDialog.addEventListener('click', (ev) => { if (ev.target === tocDialog) tocDialog.close(); });
+
     let idx = 0;
     const render = () => {
       viewer.innerHTML = '';

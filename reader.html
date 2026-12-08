@@ -21,6 +21,7 @@
 </header>
 <main class="reader-main">
   <div class="reader-toolbar container">
+    <button id="toc-open" type="button" class="btn btn--secondary" hidden>Contents</button>
     <button id="prev" type="button" class="btn btn--secondary">Previous</button>
     <span id="page-info" class="reader-info" aria-live="polite"></span>
     <button id="next" type="button" class="btn btn--secondary">Next</button>
@@ -29,6 +30,13 @@
   <div id="viewer" class="reader-viewer container" aria-label="Document"></div>
   <p id="reader-status" class="reader-status container" role="status">Loading…</p>
 </main>
+<dialog id="toc-dialog" class="toc-dialog" aria-labelledby="toc-title">
+  <div class="toc-dialog__head">
+    <h2 id="toc-title">Contents</h2>
+    <button id="toc-close" type="button" class="btn btn--secondary">Close</button>
+  </div>
+  <nav class="toc-nav" aria-labelledby="toc-title"><ol id="toc-list"></ol></nav>
+</dialog>
 <script src="assets/vendor/jszip.min.js"></script>
 <script src="reader.js"></script>
 </body>
