@@ -1,5 +1,12 @@
 (() => {
   const root = document.documentElement;
+  const head = document.querySelector('.reader-head');
+  if (head) {
+    const setHead = () => root.style.setProperty('--reader-head-h', head.offsetHeight + 'px');
+    if (window.ResizeObserver) new ResizeObserver(setHead).observe(head);
+    setHead();
+    window.addEventListener('resize', setHead);
+  }
   const down = document.getElementById('font-down');
   const up = document.getElementById('font-up');
   const status = document.getElementById('font-status');

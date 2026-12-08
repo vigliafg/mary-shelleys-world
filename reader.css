@@ -3,7 +3,8 @@
  * axes: light/high-contrast-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: V (viewer height), pinned it to the viewport and let the text scroll inside */
 
-.reader-page { min-height: 100dvh; background: var(--color-paper); }
+.reader-page { min-height: 100dvh; background: var(--color-paper); padding-top: var(--reader-head-h, 140px); }
+.reader-head { position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .reader-bar {
   background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule);
 }

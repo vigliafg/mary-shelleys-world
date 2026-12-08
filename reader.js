@@ -1,5 +1,12 @@
 (() => {
   const body = document.body;
+  const readerHead = document.querySelector('.reader-head');
+  if (readerHead) {
+    const setHead = () => document.documentElement.style.setProperty('--reader-head-h', readerHead.offsetHeight + 'px');
+    if (window.ResizeObserver) new ResizeObserver(setHead).observe(readerHead);
+    setHead();
+    window.addEventListener('resize', setHead);
+  }
   const root = body.dataset.root || '';
   const lang = body.dataset.lang === 'it' ? 'it' : 'en';
   const params = new URLSearchParams(location.search);

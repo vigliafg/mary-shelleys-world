@@ -14,7 +14,8 @@ italiana completa è nella cartella `it/`.
 | `bibliography.html` | `it/bibliografia.html` | Bibliografia completa |
 | `reader.html` | `it/lettore.html` | Lettore EPUB / TXT / PDF |
 
-Il cambio lingua è nella navigazione di ogni pagina.
+Il cambio lingua è nella navigazione di ogni pagina. Nei lettori la barra dei
+controlli resta fissa in alto mentre il testo scorre.
 
 ## Lettura dei documenti
 
