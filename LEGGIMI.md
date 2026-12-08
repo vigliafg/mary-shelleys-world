@@ -24,8 +24,9 @@ Il cambio lingua è nella navigazione di ogni pagina.
 - **PDF**: il PDF è incorporato con il visualizzatore nativo del browser; se non
   è disponibile, la pagina offre il collegamento diretto.
 
-I lettori funzionano quando il sito è servito via HTTP (il server locale o
-Cloudflare Pages), non aprendo i file con `file://`.
+Il lettore EPUB richiede HTTP (server locale o Cloudflare Pages). Il lettore TXT
+e il PDF funzionano anche aprendo i file con `file://`: per il TXT il browser usa
+in quel caso un visualizzatore di testo di riserva.
 
 ## Documenti
 

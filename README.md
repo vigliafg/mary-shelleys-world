@@ -29,8 +29,8 @@ The language switch is in the top navigation on every page.
 
 ## Run locally
 
-The site is static. To preview it with the readers working (they need HTTP, not
-`file://`):
+The site is static. To preview it with every reader working (the EPUB reader
+needs HTTP, not `file://`):
 
 ```bash
 cd "Mary Shelley's World"

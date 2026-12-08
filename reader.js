@@ -10,8 +10,8 @@
   const otherReader = body.dataset.otherReader || '';
 
   const L = lang === 'it'
-    ? { page: 'Pagina', chapter: 'Capitolo', of: 'di', words: 'parole', loading: 'Caricamento…', error: 'Impossibile aprire questo documento.', backWorks: 'Torna alle opere', backEssays: 'Torna ai saggi', openPdf: 'Se il PDF non compare, aprilo in una nuova scheda.' }
-    : { page: 'Page', chapter: 'Chapter', of: 'of', words: 'words', loading: 'Loading…', error: 'This document could not be opened.', backWorks: 'Back to the works', backEssays: 'Back to the essays', openPdf: 'If the PDF does not appear, open it in a new tab.' };
+    ? { page: 'Pagina', chapter: 'Capitolo', of: 'di', words: 'parole', loading: 'Caricamento…', error: 'Impossibile aprire questo documento.', fileError: 'Il browser blocca l\'accesso ai file locali. Apri il sito via HTTP, per esempio http://p4.local:8099/ o l\'indirizzo Cloudflare Pages.', backWorks: 'Torna alle opere', backEssays: 'Torna ai saggi', openPdf: 'Se il PDF non compare, aprilo in una nuova scheda.' }
+    : { page: 'Page', chapter: 'Chapter', of: 'of', words: 'words', loading: 'Loading…', error: 'This document could not be opened.', fileError: 'The browser blocks local file access. Open the site over HTTP, for example http://p4.local:8099/ or the Cloudflare Pages address.', backWorks: 'Back to the works', backEssays: 'Back to the essays', openPdf: 'If the PDF does not appear, open it in a new tab.' };
 
   const viewer = document.getElementById('viewer');
   const status = document.getElementById('reader-status');
@@ -52,16 +52,30 @@
 
   const loadTxt = async () => {
     showNav(false);
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
-    const text = await res.text();
-    const pre = document.createElement('pre');
-    pre.className = 'txt-view';
-    pre.textContent = text;
-    viewer.appendChild(pre);
-    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-    setInfo(words.toLocaleString(lang === 'it' ? 'it-IT' : 'en-GB') + ' ' + L.words);
-    status.hidden = true;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+      const text = await res.text();
+      const pre = document.createElement('pre');
+      pre.className = 'txt-view';
+      pre.textContent = text;
+      viewer.appendChild(pre);
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      setInfo(words.toLocaleString(lang === 'it' ? 'it-IT' : 'en-GB') + ' ' + L.words);
+      status.hidden = true;
+    } catch (err) {
+      if (location.protocol === 'file:') {
+        const frame = document.createElement('iframe');
+        frame.className = 'txt-frame';
+        frame.src = url;
+        frame.title = title || 'TXT';
+        viewer.appendChild(frame);
+        setInfo('');
+        status.hidden = true;
+        return;
+      }
+      throw err;
+    }
   };
 
   const loadPdf = async () => {
@@ -312,7 +326,8 @@
       else if (type === 'pdf') await loadPdf();
       else await loadEpub();
     } catch (err) {
-      fail(err && err.message ? '(' + err.message + ')' : '');
+      if (location.protocol === 'file:') fail(L.fileError);
+      else fail(err && err.message ? '(' + err.message + ')' : '');
     }
   })();
 })();
