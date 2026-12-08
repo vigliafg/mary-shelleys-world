@@ -30,9 +30,8 @@
 .reader-viewer {
   border: var(--rule-hair) solid var(--color-rule);
   background: var(--color-paper-2);
-  height: calc(100dvh - 188px);
-  min-height: 420px;
-  overflow: auto;
+  min-height: 50dvh;
+  overflow: visible;
   padding: var(--space-md);
 }
 .pdf-page { display: block; margin-inline: auto; background: var(--color-paper); }
@@ -48,7 +47,6 @@
   .reader-bar__inner { flex-wrap: wrap; }
   .reader-heading { order: 3; width: 100%; white-space: normal; }
   .reader-actions { margin-left: 0; }
-  .reader-viewer { height: calc(100dvh - 232px); }
 }
 
 .epub-chapter {
@@ -114,4 +112,4 @@
   .toc-nav { max-height: calc(88dvh - 78px); }
 }
 
-.txt-frame { width: 100%; height: 100%; min-height: 420px; border: 0; background: var(--color-paper); }
+.txt-frame { width: 100%; height: 75dvh; min-height: 420px; border: 0; background: var(--color-paper); }

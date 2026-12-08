@@ -310,6 +310,7 @@
       viewer.appendChild(art);
       setInfo(L.chapter + ' ' + (idx + 1) + ' ' + L.of + ' ' + chapters.length);
       status.hidden = true;
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
     prev.onclick = () => { if (idx > 0) { idx -= 1; render(); } };
     next.onclick = () => { if (idx < chapters.length - 1) { idx += 1; render(); } };
