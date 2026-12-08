@@ -8,7 +8,7 @@ lives under `it/`.
 
 - **15 works in 28 volumes**, from Project Gutenberg, in EPUB and plain text.
 - **153 essays and reviews**, in the public domain or open access.
-- **In-browser readers** for EPUB, TXT and PDF files, with a table of contents for EPUB and font-size controls. TXT files open as static HTML reading pages, split into paragraph chunks for fast scrolling; they work also from `file://`.
+- **In-browser readers** for EPUB, TXT and PDF files, with a table of contents for EPUB, font-size controls and PDF zoom controls. TXT files open as static HTML reading pages, split into paragraph chunks for fast scrolling; they work also from `file://`.
 - **A complete bibliography** from Wikipedia's *Mary Shelley bibliography*.
 - Descriptions, covers, manifests, checksums and RDF metadata.
 
@@ -59,7 +59,8 @@ about 16 MB. The repository has well under 20,000 files.
 ├── it/                         Italian pages
 ├── assets/
 │   ├── covers/                 28 covers extracted from the EPUBs
-│   └── vendor/jszip.min.js     EPUB reader dependency
+│   ├── vendor/jszip.min.js     EPUB reader dependency
+│   └── vendor/pdfjs/           PDF.js viewer
 ├── documenti/
 │   ├── opere/                  28 EPUB + 28 TXT
 │   ├── saggi/                  153 PDF + manifests + checksums

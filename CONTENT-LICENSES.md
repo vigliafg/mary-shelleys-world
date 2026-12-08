@@ -36,3 +36,4 @@ EPUB editions and are public domain with the texts.
 
 - `assets/vendor/jszip.min.js`: JSZip 3.10.1, dual MIT / GPL-3.0-or-later;
   this project uses it under the MIT licence.
+- `assets/vendor/pdfjs/`: PDF.js 3.11.174, Apache-2.0, Mozilla Foundation.

@@ -29,6 +29,10 @@
   const fontDown = document.getElementById('font-down');
   const fontUp = document.getElementById('font-up');
   const fontStatus = document.getElementById('font-status');
+  const zoomOut = document.getElementById('zoom-out');
+  const zoomIn = document.getElementById('zoom-in');
+  const zoomFit = document.getElementById('zoom-fit');
+  const zoomLevel = document.getElementById('zoom-level');
 
   const fail = (msg) => {
     status.hidden = false;
@@ -76,10 +80,18 @@
   if (fontUp) fontUp.addEventListener('click', () => { fontScale += FONT_STEP; applyFont(); });
   applyFont();
   showFont(false);
+  const showZoom = (yes) => {
+    if (zoomOut) zoomOut.hidden = !yes;
+    if (zoomIn) zoomIn.hidden = !yes;
+    if (zoomFit) zoomFit.hidden = !yes;
+    if (zoomLevel) zoomLevel.hidden = !yes;
+  };
+  showZoom(false);
 
   const loadTxt = async () => {
     showNav(false);
     showFont(true);
+    showZoom(false);
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
@@ -107,25 +119,80 @@
   };
 
   const loadPdf = async () => {
-    showNav(false);
+    if (!window.pdfjsLib) throw new Error('PDF.js');
     showFont(false);
-    const note = document.createElement('p');
-    note.className = 'pdf-note';
-    note.append(L.openPdf + ' ');
-    const a = document.createElement('a');
-    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.download = '';
-    a.textContent = 'PDF';
-    note.appendChild(a);
-    const obj = document.createElement('object');
-    obj.className = 'pdf-object';
-    obj.type = 'application/pdf';
-    obj.data = url;
-    const fallback = document.createElement('p');
-    fallback.className = 'pdf-fallback';
-    fallback.textContent = L.openPdf;
-    obj.appendChild(fallback);
-    viewer.append(note, obj);
-    status.hidden = true;
+    showNav(true);
+    showZoom(true);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = root + 'assets/vendor/pdfjs/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument(url).promise;
+    const wrap = document.createElement('div');
+    wrap.className = 'pdf-viewer';
+    const canvas = document.createElement('canvas');
+    canvas.className = 'pdf-page';
+    wrap.appendChild(canvas);
+    viewer.appendChild(wrap);
+    let pageNumber = 1;
+    let mode = 'fit';
+    let zoom = 1.2;
+    let currentScale = 1;
+    let renderTask = null;
+
+    const render = async () => {
+      if (renderTask) { try { renderTask.cancel(); } catch (e) {} renderTask = null; }
+      const page = await pdf.getPage(pageNumber);
+      const base = page.getViewport({ scale: 1 });
+      let scale;
+      if (mode === 'fit') {
+        const avail = Math.max(280, wrap.clientWidth - 32);
+        scale = avail / base.width;
+      } else {
+        scale = zoom;
+      }
+      scale = Math.min(4, Math.max(0.4, scale));
+      currentScale = scale;
+      const viewport = page.getViewport({ scale });
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.floor(viewport.width * dpr);
+      canvas.height = Math.floor(viewport.height * dpr);
+      canvas.style.width = Math.floor(viewport.width) + 'px';
+      canvas.style.height = Math.floor(viewport.height) + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderTask = page.render({ canvasContext: ctx, viewport });
+      await renderTask.promise;
+      renderTask = null;
+      setInfo(L.page + ' ' + pageNumber + ' ' + L.of + ' ' + pdf.numPages);
+      if (zoomLevel) zoomLevel.textContent = Math.round(scale * 100) + '%';
+      status.hidden = true;
+    };
+
+    const go = async (delta) => {
+      const n = pageNumber + delta;
+      if (n < 1 || n > pdf.numPages) return;
+      pageNumber = n;
+      wrap.scrollTop = 0;
+      wrap.scrollLeft = 0;
+      await render();
+    };
+
+    prev.onclick = () => go(-1);
+    next.onclick = () => go(1);
+    zoomIn.onclick = () => { mode = 'zoom'; zoom = Math.min(4, currentScale * 1.2); render(); };
+    zoomOut.onclick = () => { mode = 'zoom'; zoom = Math.max(0.4, currentScale / 1.2); render(); };
+    zoomFit.onclick = () => { mode = 'fit'; render(); };
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') go(-1);
+      if (ev.key === 'ArrowRight') go(1);
+      if (ev.key === '+' || ev.key === '=') { mode = 'zoom'; zoom = Math.min(4, currentScale * 1.2); render(); }
+      if (ev.key === '-') { mode = 'zoom'; zoom = Math.max(0.4, currentScale / 1.2); render(); }
+    });
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      if (mode !== 'fit') return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 150);
+    });
+    await render();
   };
 
   const parseXml = (text) => new DOMParser().parseFromString(text, 'application/xml');
@@ -342,6 +409,7 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     showFont(true);
+    showZoom(false);
     prev.onclick = () => { if (idx > 0) { idx -= 1; render(); } };
     next.onclick = () => { if (idx < chapters.length - 1) { idx += 1; render(); } };
     document.addEventListener('keydown', (ev) => {

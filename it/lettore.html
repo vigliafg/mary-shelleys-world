@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../tokens.css?v=2"><link rel="stylesheet" href="../base.css?v=2"><link rel="stylesheet" href="../site.css?v=2"><link rel="stylesheet" href="../reader.css?v=4">
+<link rel="stylesheet" href="../tokens.css?v=2"><link rel="stylesheet" href="../base.css?v=2"><link rel="stylesheet" href="../site.css?v=2"><link rel="stylesheet" href="../reader.css?v=5">
 </head>
 <body class="reader-page" data-root="../" data-lang="it" data-other-reader="../reader.html" data-works="opere.html" data-essays="saggi.html">
 <a class="skip-link" href="#viewer">Vai al documento</a>
@@ -29,6 +29,10 @@
     <button id="font-down" type="button" class="btn btn--secondary" aria-label="Riduci il testo" hidden>A−</button>
     <button id="font-up" type="button" class="btn btn--secondary" aria-label="Ingrandisci il testo" hidden>A+</button>
     <span id="font-status" class="reader-info" aria-live="polite"></span>
+    <button id="zoom-out" type="button" class="btn btn--secondary" aria-label="Riduci zoom" hidden>−</button>
+    <span id="zoom-level" class="reader-info" aria-live="polite" hidden></span>
+    <button id="zoom-in" type="button" class="btn btn--secondary" aria-label="Aumenta zoom" hidden>+</button>
+    <button id="zoom-fit" type="button" class="btn btn--secondary" aria-label="Adatta alla larghezza" hidden>Adatta alla larghezza</button>
   </div>
   <div id="viewer" class="reader-viewer container" aria-label="Document"></div>
   <p id="reader-status" class="reader-status container" role="status">Caricamento…</p>
@@ -41,6 +45,7 @@
   <nav class="toc-nav" aria-labelledby="toc-title"><ol id="toc-list"></ol></nav>
 </dialog>
 <script src="../assets/vendor/jszip.min.js"></script>
-<script src="../reader.js?v=4"></script>
+<script src="../assets/vendor/pdfjs/pdf.min.js"></script>
+<script src="../reader.js?v=5"></script>
 </body>
 </html>

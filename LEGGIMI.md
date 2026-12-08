@@ -24,8 +24,8 @@ Il cambio lingua è nella navigazione di ogni pagina.
 - **TXT**: ogni testo ha una pagina HTML statica generata dal file, con scorrimento
   nativo della pagina, rendering progressivo dei paragrafi e controlli A− / A+;
   funziona anche da `file://`.
-- **PDF**: il PDF è incorporato con il visualizzatore nativo del browser; se non
-  è disponibile, la pagina offre il collegamento diretto.
+- **PDF**: lettore PDF.js con pagina precedente/successiva, zoom −/+, percentuale
+  e “Adatta alla larghezza”.
 
 Il lettore EPUB richiede HTTP (server locale o Cloudflare Pages). Il lettore TXT
 e il PDF funzionano anche aprendo i file con `file://`: per il TXT il browser usa
