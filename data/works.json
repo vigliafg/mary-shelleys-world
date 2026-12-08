@@ -1,0 +1,406 @@
+[
+ {
+  "id": "frankenstein",
+  "group": "Romanzi",
+  "title": "Frankenstein; or, The Modern Prometheus",
+  "year": "1818 e 1831",
+  "cover": "PG41445.jpg",
+  "desc": "Il romanzo che ha dato forma all'immaginario moderno della creatura artificiale. Victor Frankenstein, scienziato di Ingolstadt, anima un corpo composto di parti di cadaveri e scopre troppo tardi che la creatura ha una coscienza, una voce e una richiesta di riconoscimento. La raccolta comprende le edizioni del 1818 e del 1831, l'edizione Gutenberg storica e la traduzione francese in tre volumi.",
+  "files": [
+   {
+    "label": "Edizione 1818",
+    "pg": "41445",
+    "epub": "documenti/opere/PG41445 - Frankenstein; or, The modern Prometheus.epub",
+    "txt": "documenti/opere/PG41445 - Frankenstein; or, The modern Prometheus.txt",
+    "label_it": "Edizione 1818",
+    "label_en": "1818 edition"
+   },
+   {
+    "label": "Edizione 1831",
+    "pg": "42324",
+    "epub": "documenti/opere/PG42324 - Frankenstein; or, The modern Prometheus.epub",
+    "txt": "documenti/opere/PG42324 - Frankenstein; or, The modern Prometheus.txt",
+    "label_it": "Edizione 1831",
+    "label_en": "1831 edition"
+   },
+   {
+    "label": "Edizione Gutenberg storica",
+    "pg": "0084",
+    "epub": "documenti/opere/PG0084 - Frankenstein; or, The modern Prometheus.epub",
+    "txt": "documenti/opere/PG0084 - Frankenstein; or, The modern Prometheus.txt",
+    "label_it": "Edizione Gutenberg storica",
+    "label_en": "Older Gutenberg edition"
+   },
+   {
+    "label": "Traduzione francese, vol. 1",
+    "pg": "62404",
+    "epub": "documenti/opere/PG62404 - Frankenstein, ou le Prométhée moderne Volume 1 (of 3).epub",
+    "txt": "documenti/opere/PG62404 - Frankenstein, ou le Prométhée moderne Volume 1 (of 3).txt",
+    "label_it": "Traduzione francese, vol. 1",
+    "label_en": "French translation, vol. 1"
+   },
+   {
+    "label": "Traduzione francese, vol. 2",
+    "pg": "62405",
+    "epub": "documenti/opere/PG62405 - Frankenstein, ou le Prométhée moderne Volume 2 (of 3).epub",
+    "txt": "documenti/opere/PG62405 - Frankenstein, ou le Prométhée moderne Volume 2 (of 3).txt",
+    "label_it": "Traduzione francese, vol. 2",
+    "label_en": "French translation, vol. 2"
+   },
+   {
+    "label": "Traduzione francese, vol. 3",
+    "pg": "62406",
+    "epub": "documenti/opere/PG62406 - Frankenstein, ou le Prométhée moderne Volume 3 (of 3).epub",
+    "txt": "documenti/opere/PG62406 - Frankenstein, ou le Prométhée moderne Volume 3 (of 3).txt",
+    "label_it": "Traduzione francese, vol. 3",
+    "label_en": "French translation, vol. 3"
+   }
+  ],
+  "desc_it": "Il romanzo che ha dato forma all'immaginario moderno della creatura artificiale. Victor Frankenstein, scienziato di Ingolstadt, anima un corpo composto di parti di cadaveri e scopre troppo tardi che la creatura ha una coscienza, una voce e una richiesta di riconoscimento. La raccolta comprende le edizioni del 1818 e del 1831, l'edizione Gutenberg storica e la traduzione francese in tre volumi.",
+  "desc_en": "The novel that shaped the modern image of the artificial creature. Victor Frankenstein, a student at Ingolstadt, animates a body assembled from corpses and learns too late that the creature has a consciousness, a voice and a claim to recognition. The collection includes the 1818 and 1831 editions, the older Gutenberg edition and the three-volume French translation."
+ },
+ {
+  "id": "valperga",
+  "group": "Romanzi",
+  "title": "Valperga: or, The Life and Adventures of Castruccio, Prince of Lucca",
+  "year": "1823",
+  "cover": "PG63337.jpg",
+  "desc": "Romanzo storico ambientato nella Lucca del Trecento, sulle tracce del condottiero Castruccio Castracani e di Euthanasia dei Adimari. Mary Shelley intreccia passione, fedeltà repubblicana e riflessione sul potere: è uno dei suoi esperimenti più ambiziosi di romanzo storico.",
+  "files": [
+   {
+    "label": "Volume 1",
+    "pg": "63337",
+    "epub": "documenti/opere/PG63337 - Valperga Volume 1 (of 3) or, The life and adventures of Castruccio, prince of Lucca.epub",
+    "txt": "documenti/opere/PG63337 - Valperga Volume 1 (of 3) or, The life and adventures of Castruccio, prince of Lucca.txt",
+    "label_it": "Volume 1",
+    "label_en": "Volume 1"
+   },
+   {
+    "label": "Volume 2",
+    "pg": "63338",
+    "epub": "documenti/opere/PG63338 - Valperga Volume 2 (of 3) or, The life and adventures of Castruccio, prince of Lucca.epub",
+    "txt": "documenti/opere/PG63338 - Valperga Volume 2 (of 3) or, The life and adventures of Castruccio, prince of Lucca.txt",
+    "label_it": "Volume 2",
+    "label_en": "Volume 2"
+   },
+   {
+    "label": "Volume 3",
+    "pg": "63339",
+    "epub": "documenti/opere/PG63339 - Valperga Volume 3 (of 3) or, The life and adventures of Castruccio, prince of Lucca.epub",
+    "txt": "documenti/opere/PG63339 - Valperga Volume 3 (of 3) or, The life and adventures of Castruccio, prince of Lucca.txt",
+    "label_it": "Volume 3",
+    "label_en": "Volume 3"
+   }
+  ],
+  "desc_it": "Romanzo storico ambientato nella Lucca del Trecento, sulle tracce del condottiero Castruccio Castracani e di Euthanasia dei Adimari. Mary Shelley intreccia passione, fedeltà repubblicana e riflessione sul potere: è uno dei suoi esperimenti più ambiziosi di romanzo storico.",
+  "desc_en": "A historical novel set in fourteenth-century Lucca, around the condottiero Castruccio Castracani and Euthanasia dei Adimari. Mary Shelley intertwines passion, republican loyalty and a reflection on power in one of her most ambitious experiments in historical fiction."
+ },
+ {
+  "id": "last-man",
+  "group": "Romanzi",
+  "title": "The Last Man",
+  "year": "1826",
+  "cover": "PG18247.jpg",
+  "desc": "Romanzo apocalittico: una pestilenza cancella l'umanità e Lionel Verney resta l'ultimo uomo sulla terra. È insieme fantascienza ante litteram, allegoria politica del dopo-Napoleone e meditazione sul lutto.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "18247",
+    "epub": "documenti/opere/PG18247 - The Last Man.epub",
+    "txt": "documenti/opere/PG18247 - The Last Man.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Romanzo apocalittico: una pestilenza cancella l'umanità e Lionel Verney resta l'ultimo uomo sulla terra. È insieme fantascienza ante litteram, allegoria politica del dopo-Napoleone e meditazione sul lutto.",
+  "desc_en": "An apocalyptic novel: a plague wipes out humanity and Lionel Verney becomes the last man on earth. It is at once science fiction before the term existed, a political allegory of the post-Napoleonic world and a meditation on grief."
+ },
+ {
+  "id": "perkin",
+  "group": "Romanzi",
+  "title": "The Fortunes of Perkin Warbeck: A Romance",
+  "year": "1830",
+  "cover": "PG66749.jpg",
+  "desc": "Romanzo storico dedicato a Perkin Warbeck, il pretendente che nel tardo Quattrocento contese il trono d'Inghilterra a Enrico VII. Shelley vi sviluppa il tema dell'identità, della legittimità e della finzione politica.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "66749",
+    "epub": "documenti/opere/PG66749 - The Fortunes of Perkin Warbeck- a romance.epub",
+    "txt": "documenti/opere/PG66749 - The Fortunes of Perkin Warbeck- a romance.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Romanzo storico dedicato a Perkin Warbeck, il pretendente che nel tardo Quattrocento contese il trono d'Inghilterra a Enrico VII. Shelley vi sviluppa il tema dell'identità, della legittimità e della finzione politica.",
+  "desc_en": "A historical novel about Perkin Warbeck, the pretender who challenged Henry VII's title to the English throne in the late fifteenth century. Shelley explores identity, legitimacy and political fiction."
+ },
+ {
+  "id": "lodore",
+  "group": "Romanzi",
+  "title": "Lodore",
+  "year": "1835",
+  "cover": "PG64555.jpg",
+  "desc": "Romanzo sulla famiglia, l'educazione e il matrimonio, costruito intorno alla figura del padre e al destino della figlia Ethel. È la risposta di Mary Shelley al romanzo domestico del suo tempo.",
+  "files": [
+   {
+    "label": "Volume 1",
+    "pg": "64555",
+    "epub": "documenti/opere/PG64555 - Lodore, Vol. 1 (of 3).epub",
+    "txt": "documenti/opere/PG64555 - Lodore, Vol. 1 (of 3).txt",
+    "label_it": "Volume 1",
+    "label_en": "Volume 1"
+   },
+   {
+    "label": "Volume 2",
+    "pg": "64556",
+    "epub": "documenti/opere/PG64556 - Lodore, Vol. 2 (of 3).epub",
+    "txt": "documenti/opere/PG64556 - Lodore, Vol. 2 (of 3).txt",
+    "label_it": "Volume 2",
+    "label_en": "Volume 2"
+   },
+   {
+    "label": "Volume 3",
+    "pg": "64557",
+    "epub": "documenti/opere/PG64557 - Lodore, Vol. 3 (of 3).epub",
+    "txt": "documenti/opere/PG64557 - Lodore, Vol. 3 (of 3).txt",
+    "label_it": "Volume 3",
+    "label_en": "Volume 3"
+   }
+  ],
+  "desc_it": "Romanzo sulla famiglia, l'educazione e il matrimonio, costruito intorno alla figura del padre e al destino della figlia Ethel. È la risposta di Mary Shelley al romanzo domestico del suo tempo.",
+  "desc_en": "A novel about family, education and marriage, built around the figure of the father and the fate of his daughter Ethel. It is Mary Shelley's answer to the domestic novel of her time."
+ },
+ {
+  "id": "falkner",
+  "group": "Romanzi",
+  "title": "Falkner: A Novel",
+  "year": "1837",
+  "cover": "PG64329.jpg",
+  "desc": "Ultimo romanzo pubblicato in vita: una storia di segreti, colpa e redenzione, con al centro la giovane Elizabeth Raby e il misterioso Falkner. Vi ritornano i temi gotici e riformatori cari all'autrice.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "64329",
+    "epub": "documenti/opere/PG64329 - Falkner- A Novel.epub",
+    "txt": "documenti/opere/PG64329 - Falkner- A Novel.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Ultimo romanzo pubblicato in vita: una storia di segreti, colpa e redenzione, con al centro la giovane Elizabeth Raby e il misterioso Falkner. Vi ritornano i temi gotici e riformatori cari all'autrice.",
+  "desc_en": "The last novel published in her lifetime: a story of secrets, guilt and redemption centred on the young Elizabeth Raby and the mysterious Falkner. The Gothic and reformist themes of her earlier work return here."
+ },
+ {
+  "id": "mathilda",
+  "group": "Romanzi",
+  "title": "Mathilda",
+  "year": "1819 e 1959",
+  "cover": "PG15238.png",
+  "desc": "Novella scritta nel 1819 e pubblicata solo nel 1959: Mathilda racconta in prima persona l'amore proibito del padre e la propria vita di solitudine. È il testo più autobiografico e più radicale di Mary Shelley sul lutto e sul desiderio.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "15238",
+    "epub": "documenti/opere/PG15238 - Mathilda.epub",
+    "txt": "documenti/opere/PG15238 - Mathilda.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Novella scritta nel 1819 e pubblicata solo nel 1959: Mathilda racconta in prima persona l'amore proibito del padre e la propria vita di solitudine. È il testo più autobiografico e più radicale di Mary Shelley sul lutto e sul desiderio.",
+  "desc_en": "A novella written in 1819 and published only in 1959: Mathilda narrates in the first person her father's forbidden love and her own life of solitude. It is Mary Shelley's most autobiographical and most radical text on grief and desire."
+ },
+ {
+  "id": "sixweeks",
+  "group": "Viaggi",
+  "title": "History of a Six Weeks' Tour",
+  "year": "1817",
+  "cover": "PG52790.jpg",
+  "desc": "Resoconto del viaggio del 1814 in Francia, Svizzera, Germania e Olanda, scritto con Percy Bysshe Shelley e pubblicato nel 1817. Contiene la prima edizione di Mont Blanc e inaugura la voce di viaggiatrice di Mary Shelley.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "52790",
+    "epub": "documenti/opere/PG52790 - History of a Six Weeks' Tour Through a Part of France, Switzerland, Germany, and Holland- With Letters Descrip.epub",
+    "txt": "documenti/opere/PG52790 - History of a Six Weeks' Tour Through a Part of France, Switzerland, Germany, and Holland- With Letters Descrip.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Resoconto del viaggio del 1814 in Francia, Svizzera, Germania e Olanda, scritto con Percy Bysshe Shelley e pubblicato nel 1817. Contiene la prima edizione di Mont Blanc e inaugura la voce di viaggiatrice di Mary Shelley.",
+  "desc_en": "An account of the 1814 journey through France, Switzerland, Germany and Holland, written with Percy Bysshe Shelley and published in 1817. It contains the first edition of Mont Blanc and inaugurates Mary Shelley's voice as a travel writer."
+ },
+ {
+  "id": "rambles",
+  "group": "Viaggi",
+  "title": "Rambles in Germany and Italy, in 1840, 1842, and 1843",
+  "year": "1844",
+  "cover": "PG74280.jpg",
+  "desc": "Diario di viaggio del 1844, ultimo libro pubblicato in vita: due volumi tra Germania e Italia sulle tracce di paesaggi, arte e memoria. È anche una riflessione sulla perdita e sul viaggio come forma di conoscenza.",
+  "files": [
+   {
+    "label": "Volume 1",
+    "pg": "74280",
+    "epub": "documenti/opere/PG74280 - Rambles in Germany and Italy in 1840, 1842, and 1843, vol. 1 of 2.epub",
+    "txt": "documenti/opere/PG74280 - Rambles in Germany and Italy in 1840, 1842, and 1843, vol. 1 of 2.txt",
+    "label_it": "Volume 1",
+    "label_en": "Volume 1"
+   },
+   {
+    "label": "Volume 2",
+    "pg": "74301",
+    "epub": "documenti/opere/PG74301 - Rambles in Germany and Italy in 1840, 1842, and 1843, vol. 2 of 2.epub",
+    "txt": "documenti/opere/PG74301 - Rambles in Germany and Italy in 1840, 1842, and 1843, vol. 2 of 2.txt",
+    "label_it": "Volume 2",
+    "label_en": "Volume 2"
+   }
+  ],
+  "desc_it": "Diario di viaggio del 1844, ultimo libro pubblicato in vita: due volumi tra Germania e Italia sulle tracce di paesaggi, arte e memoria. È anche una riflessione sulla perdita e sul viaggio come forma di conoscenza.",
+  "desc_en": "A travel diary published in 1844, the last book published in her lifetime: two volumes through Germany and Italy, following landscapes, art and memory. It is also a reflection on loss and on travel as a form of knowledge."
+ },
+ {
+  "id": "proserpine",
+  "group": "Teatro per l'infanzia",
+  "title": "Proserpine and Midas",
+  "year": "1820 e 1832",
+  "cover": "PG6447.png",
+  "desc": "Due drammi mitologici scritti nel 1820 per un pubblico di ragazzi, con due liriche di Percy Bysshe Shelley. Proserpine e Midas rileggono il mito classico con ironia e sensibilità per l'infanzia.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "6447",
+    "epub": "documenti/opere/PG6447 - Proserpine and Midas.epub",
+    "txt": "documenti/opere/PG6447 - Proserpine and Midas.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Due drammi mitologici scritti nel 1820 per un pubblico di ragazzi, con due liriche di Percy Bysshe Shelley. Proserpine e Midas rileggono il mito classico con ironia e sensibilità per l'infanzia.",
+  "desc_en": "Two mythological plays written in 1820 for a young audience, with two lyrics by Percy Bysshe Shelley. Proserpine and Midas retell classical myth with irony and a feeling for childhood."
+ },
+ {
+  "id": "tales",
+  "group": "Racconti",
+  "title": "Tales and Stories",
+  "year": "1891",
+  "cover": "PG56665.jpg",
+  "desc": "Raccolta postuma curata da Richard Garnett: i racconti brevi pubblicati da Mary Shelley su «The Keepsake» e altre riviste, tra gotico, Italia e studi di carattere.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "56665",
+    "epub": "documenti/opere/PG56665 - Tales and Stories Now First Collected.epub",
+    "txt": "documenti/opere/PG56665 - Tales and Stories Now First Collected.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Raccolta postuma curata da Richard Garnett: i racconti brevi pubblicati da Mary Shelley su «The Keepsake» e altre riviste, tra gotico, Italia e studi di carattere.",
+  "desc_en": "A posthumous collection edited by Richard Garnett: the short stories Mary Shelley published in The Keepsake and other magazines, moving between the Gothic, Italy and studies of character."
+ },
+ {
+  "id": "mondolfo",
+  "group": "Racconti",
+  "title": "The Heir of Mondolfo",
+  "year": "1877",
+  "cover": "PG66545.png",
+  "desc": "Racconto gotico tardivo, pubblicato postumo: una storia di eredità, vendetta e rovine italiane, tra le prove narrative più cupe dell'autrice.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "66545",
+    "epub": "documenti/opere/PG66545 - The Heir of Mondolfo.epub",
+    "txt": "documenti/opere/PG66545 - The Heir of Mondolfo.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Racconto gotico tardivo, pubblicato postumo: una storia di eredità, vendetta e rovine italiane, tra le prove narrative più cupe dell'autrice.",
+  "desc_en": "A late Gothic tale published posthumously: a story of inheritance, revenge and Italian ruins, among the darkest of her narrative experiments."
+ },
+ {
+  "id": "notes",
+  "group": "Curatele e biografie",
+  "title": "Notes to the Complete Poetical Works of Percy Bysshe Shelley",
+  "year": "1839–1840",
+  "cover": "PG4695.png",
+  "desc": "Le note con cui Mary Shelley accompagnò l'edizione delle opere poetiche di Percy Bysshe Shelley: un documento biografico e critico fondamentale, scritto dalla curatrice che ne conosceva il laboratorio.",
+  "files": [
+   {
+    "label": "Testo completo",
+    "pg": "4695",
+    "epub": "documenti/opere/PG4695 - Notes to the Complete Poetical Works of Percy Bysshe Shelley.epub",
+    "txt": "documenti/opere/PG4695 - Notes to the Complete Poetical Works of Percy Bysshe Shelley.txt",
+    "label_it": "Testo completo",
+    "label_en": "Complete text"
+   }
+  ],
+  "desc_it": "Le note con cui Mary Shelley accompagnò l'edizione delle opere poetiche di Percy Bysshe Shelley: un documento biografico e critico fondamentale, scritto dalla curatrice che ne conosceva il laboratorio.",
+  "desc_en": "The notes with which Mary Shelley accompanied the edition of Percy Bysshe Shelley's poems: a fundamental biographical and critical document, written by the editor who knew his workshop."
+ },
+ {
+  "id": "lives-italy",
+  "group": "Curatele e biografie",
+  "title": "Lives of the Most Eminent Literary and Scientific Men of Italy, Spain, and Portugal",
+  "year": "1835–1837",
+  "cover": "PG65030.jpg",
+  "desc": "Tre volumi delle vite di letterati e scienziati italiani, spagnoli e portoghesi per la Cabinet Cyclopaedia di Dionysius Lardner. Mary Shelley vi lavorò come biografa e storica della letteratura.",
+  "files": [
+   {
+    "label": "Volume 1",
+    "pg": "65030",
+    "epub": "documenti/opere/PG65030 - Eminent literary and scientific men of Italy, Spain, and Portugal. Vol. 1 (of 3).epub",
+    "txt": "documenti/opere/PG65030 - Eminent literary and scientific men of Italy, Spain, and Portugal. Vol. 1 (of 3).txt",
+    "label_it": "Volume 1",
+    "label_en": "Volume 1"
+   },
+   {
+    "label": "Volume 2",
+    "pg": "65110",
+    "epub": "documenti/opere/PG65110 - Eminent literary and scientific men of Italy, Spain, and Portugal. Vol. 2 (of 3).epub",
+    "txt": "documenti/opere/PG65110 - Eminent literary and scientific men of Italy, Spain, and Portugal. Vol. 2 (of 3).txt",
+    "label_it": "Volume 2",
+    "label_en": "Volume 2"
+   },
+   {
+    "label": "Volume 3",
+    "pg": "65228",
+    "epub": "documenti/opere/PG65228 - Eminent literary and scientific men of Italy, Spain, and Portugal. Vol. 3 (of 3).epub",
+    "txt": "documenti/opere/PG65228 - Eminent literary and scientific men of Italy, Spain, and Portugal. Vol. 3 (of 3).txt",
+    "label_it": "Volume 3",
+    "label_en": "Volume 3"
+   }
+  ],
+  "desc_it": "Tre volumi delle vite di letterati e scienziati italiani, spagnoli e portoghesi per la Cabinet Cyclopaedia di Dionysius Lardner. Mary Shelley vi lavorò come biografa e storica della letteratura.",
+  "desc_en": "Three volumes of lives of Italian, Spanish and Portuguese writers and scientists for Dionysius Lardner's Cabinet Cyclopaedia. Mary Shelley worked on them as biographer and literary historian."
+ },
+ {
+  "id": "lives-france",
+  "group": "Curatele e biografie",
+  "title": "Lives of the Most Eminent Literary and Scientific Men of France",
+  "year": "1838–1839",
+  "cover": "PG65317.jpg",
+  "desc": "Due volumi dedicati ai letterati francesi nella stessa collana di Lardner: una galleria di scrittori e scienziati d'Oltralpe, tra biografia e storia delle idee.",
+  "files": [
+   {
+    "label": "Volume 1",
+    "pg": "65317",
+    "epub": "documenti/opere/PG65317 - Lives of the most eminent literary and scientific men of France, Vol. 1 (of 2).epub",
+    "txt": "documenti/opere/PG65317 - Lives of the most eminent literary and scientific men of France, Vol. 1 (of 2).txt",
+    "label_it": "Volume 1",
+    "label_en": "Volume 1"
+   },
+   {
+    "label": "Volume 2",
+    "pg": "65361",
+    "epub": "documenti/opere/PG65361 - Lives of the most eminent literary and scientific men of France, Vol. 2 (of 2).epub",
+    "txt": "documenti/opere/PG65361 - Lives of the most eminent literary and scientific men of France, Vol. 2 (of 2).txt",
+    "label_it": "Volume 2",
+    "label_en": "Volume 2"
+   }
+  ],
+  "desc_it": "Due volumi dedicati ai letterati francesi nella stessa collana di Lardner: una galleria di scrittori e scienziati d'Oltralpe, tra biografia e storia delle idee.",
+  "desc_en": "Two volumes devoted to French writers in the same Lardner series: a gallery of writers and scientists, between biography and the history of ideas."
+ }
+]

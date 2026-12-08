@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettore, Mary Shelley’s World</title>
+<meta name="description" content="Leggi nel browser un documento della raccolta di Mary Shelley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../reader.css">
+</head>
+<body class="reader-page" data-root="../" data-lang="it" data-other-reader="../reader.html" data-works="opere.html" data-essays="saggi.html">
+<a class="skip-link" href="#viewer">Vai al documento</a>
+<header class="reader-bar">
+  <div class="container reader-bar__inner">
+    <a class="reader-back" id="reader-back" href="opere.html">Torna alle opere</a>
+    <span class="reader-heading" id="reader-title">Lettore</span>
+    <div class="reader-actions"><a id="reader-lang" href="../reader.html" hreflang="en">English</a><a id="reader-download" href="#" download>Scarica</a></div>
+  </div>
+</header>
+<main class="reader-main">
+  <div class="reader-toolbar container">
+    <button id="prev" type="button" class="btn btn--secondary">Precedente</button>
+    <span id="page-info" class="reader-info" aria-live="polite"></span>
+    <button id="next" type="button" class="btn btn--secondary">Successivo</button>
+    <span class="reader-spacer"></span>
+  </div>
+  <div id="viewer" class="reader-viewer container" aria-label="Document"></div>
+  <p id="reader-status" class="reader-status container" role="status">Caricamento…</p>
+</main>
+<script src="../assets/vendor/jszip.min.js"></script>
+<script src="../reader.js"></script>
+</body>
+</html>

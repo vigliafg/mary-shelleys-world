@@ -1,0 +1,54 @@
+# Mary Shelley's World
+
+Biblioteca digitale bilingue delle opere di Mary Wollstonecraft Shelley e della
+critica che le ha accompagnate. L'inglese è la lingua predefinita; la versione
+italiana completa è nella cartella `it/`.
+
+## Pagine
+
+| Inglese | Italiano | Contenuto |
+| --- | --- | --- |
+| `index.html` | `it/index.html` | Apertura |
+| `works.html` | `it/opere.html` | Le opere, 28 volumi |
+| `essays.html` | `it/saggi.html` | I 153 saggi, con ricerca |
+| `bibliography.html` | `it/bibliografia.html` | Bibliografia completa |
+| `reader.html` | `it/lettore.html` | Lettore EPUB / TXT / PDF |
+
+Il cambio lingua è nella navigazione di ogni pagina.
+
+## Lettura dei documenti
+
+- **EPUB**: il lettore estrae capitoli e immagini dall'EPUB e li mostra nel
+  browser, con pulsanti Precedente/Successivo.
+- **TXT**: il testo viene letto in una pagina tipografica, con conteggio parole.
+- **PDF**: il PDF è incorporato con il visualizzatore nativo del browser; se non
+  è disponibile, la pagina offre il collegamento diretto.
+
+I lettori funzionano quando il sito è servito via HTTP (il server locale o
+Cloudflare Pages), non aprendo i file con `file://`.
+
+## Documenti
+
+- `documenti/opere/` — 28 EPUB e 28 TXT da Project Gutenberg
+- `documenti/saggi/` — 153 PDF (pubblico dominio e accesso aperto)
+- `documenti/metadata/` — 30 record RDF di Project Gutenberg
+- `documenti/wikipedia/` — bibliografia in Markdown e wikitext
+- `documenti/saggi/manifest-completo.csv` — metadati, DOI, licenze, SHA-256
+- `documenti/saggi/SHA256SUMS` — checksum dei PDF
+
+## Fonti
+
+- Project Gutenberg, mirror PGLAF: <https://gutenberg.pglaf.org>
+- Internet Archive: <https://archive.org>
+- Wikisource: <https://en.wikisource.org>
+- OpenAlex: <https://openalex.org>
+- Wikipedia, *Mary Shelley bibliography*: <https://en.wikipedia.org/wiki/Mary_Shelley_bibliography>
+
+## Licenze
+
+Il codice del sito è MIT (vedi `LICENSE`). I testi di pubblico dominio sono
+liberi da copyright; gli articoli open access conservano la licenza indicata nel
+manifest. La bibliografia Wikipedia è CC BY-SA 4.0. Dettagli in
+`CONTENT-LICENSES.md`.
+
+Aggiornato l'8 dicembre 2026.

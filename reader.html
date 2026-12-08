@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reader, Mary Shelley’s World</title>
+<meta name="description" content="Read a document from the Mary Shelley collection in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="reader.css">
+</head>
+<body class="reader-page" data-root="" data-lang="en" data-other-reader="it/lettore.html" data-works="works.html" data-essays="essays.html">
+<a class="skip-link" href="#viewer">Skip to the document</a>
+<header class="reader-bar">
+  <div class="container reader-bar__inner">
+    <a class="reader-back" id="reader-back" href="works.html">Back to the works</a>
+    <span class="reader-heading" id="reader-title">Reader</span>
+    <div class="reader-actions"><a id="reader-lang" href="it/lettore.html" hreflang="it">Italiano</a><a id="reader-download" href="#" download>Download</a></div>
+  </div>
+</header>
+<main class="reader-main">
+  <div class="reader-toolbar container">
+    <button id="prev" type="button" class="btn btn--secondary">Previous</button>
+    <span id="page-info" class="reader-info" aria-live="polite"></span>
+    <button id="next" type="button" class="btn btn--secondary">Next</button>
+    <span class="reader-spacer"></span>
+  </div>
+  <div id="viewer" class="reader-viewer container" aria-label="Document"></div>
+  <p id="reader-status" class="reader-status container" role="status">Loading…</p>
+</main>
+<script src="assets/vendor/jszip.min.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>

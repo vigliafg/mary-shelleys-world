@@ -1,0 +1,6 @@
+.hallmark/
+shots/
+before/
+_test_*
+*.part
+.DS_Store

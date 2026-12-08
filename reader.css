@@ -1,0 +1,78 @@
+/* Hallmark · shape: Reader · genre: editorial · theme: Specimen (deal 1/3, seed elegant-literary-archive-mary-a114·1eae2534·2026-12-08·r0) · job: visit · draw: elegant-literary-archive-mary-a114
+ * hero: none · nav: reader bar · footer: none · imagery: the document itself · signature: the page as a plate on oat paper
+ * axes: light/high-contrast-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: V (viewer height), pinned it to the viewport and let the text scroll inside */
+
+.reader-page { min-height: 100dvh; background: var(--color-paper); }
+.reader-bar {
+  background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.reader-bar__inner {
+  display: flex; align-items: center; gap: var(--space-md);
+  min-height: 64px; padding-block: var(--space-xs);
+}
+.reader-back { font-size: var(--text-sm); text-decoration-color: var(--color-accent); white-space: nowrap; }
+.reader-heading {
+  font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display); line-height: 1.1;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.reader-actions { margin-left: auto; display: flex; gap: var(--space-md); font-size: var(--text-sm); white-space: nowrap; }
+.reader-actions a { text-decoration-color: var(--color-accent); }
+.reader-main { padding-block: var(--space-md) var(--space-xl); }
+.reader-toolbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm);
+  padding-block: var(--space-sm);
+}
+.reader-toolbar .btn { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.reader-info { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.reader-spacer { flex: 1; }
+.reader-viewer {
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+  height: calc(100dvh - 188px);
+  min-height: 420px;
+  overflow: auto;
+  padding: var(--space-md);
+}
+.pdf-page { display: block; margin-inline: auto; background: var(--color-paper); }
+.txt-view {
+  width: 100%; max-width: 72ch; margin: 0 auto; padding: var(--space-xl);
+  background: var(--color-paper); color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.7;
+  white-space: pre-wrap; overflow-wrap: break-word;
+}
+.reader-status { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 60rem) {
+  .reader-bar__inner { flex-wrap: wrap; }
+  .reader-heading { order: 3; width: 100%; white-space: normal; }
+  .reader-actions { margin-left: 0; }
+  .reader-viewer { height: calc(100dvh - 232px); }
+}
+
+.epub-chapter {
+  width: 100%; max-width: 72ch; margin: 0 auto; padding: var(--space-xl);
+  background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule);
+  font-size: 1.0625rem; line-height: 1.65;
+}
+.epub-chapter h1,
+.epub-chapter h2,
+.epub-chapter h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.1; margin: 1.2em 0 0.6em; }
+.epub-chapter h1 { font-size: var(--text-2xl); }
+.epub-chapter h2 { font-size: var(--text-xl); }
+.epub-chapter h3 { font-size: var(--text-lg); }
+.epub-chapter p { margin: 0 0 1em; max-width: none; }
+.epub-chapter blockquote { margin: 1.2em 0; padding-left: var(--space-md); border-left: 2px solid var(--color-rule-2); color: var(--color-ink-2); }
+.epub-chapter img { max-width: 100%; height: auto; margin: 1em auto; }
+.epub-chapter ul,
+.epub-chapter ol { margin: 1em 0; padding-left: var(--space-lg); }
+.pdf-note { margin: 0 0 var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
+.pdf-note a { text-decoration-color: var(--color-accent); }
+.pdf-object { width: 100%; height: calc(100dvh - 240px); min-height: 420px; border: 0; background: var(--color-paper); }
+.pdf-fallback { padding: var(--space-lg); }
+@media (max-width: 60rem) {
+  .pdf-object { height: calc(100dvh - 280px); }
+}
+
+.epub-chapter img { max-height: 72vh; object-fit: contain; }
