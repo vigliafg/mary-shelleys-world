@@ -57,7 +57,9 @@
    }
   ],
   "desc_it": "Il romanzo che ha dato forma all'immaginario moderno della creatura artificiale. Victor Frankenstein, scienziato di Ingolstadt, anima un corpo composto di parti di cadaveri e scopre troppo tardi che la creatura ha una coscienza, una voce e una richiesta di riconoscimento. La raccolta comprende le edizioni del 1818 e del 1831, l'edizione Gutenberg storica e la traduzione francese in tre volumi.",
-  "desc_en": "The novel that shaped the modern image of the artificial creature. Victor Frankenstein, a student at Ingolstadt, animates a body assembled from corpses and learns too late that the creature has a consciousness, a voice and a claim to recognition. The collection includes the 1818 and 1831 editions, the older Gutenberg edition and the three-volume French translation."
+  "desc_en": "The novel that shaped the modern image of the artificial creature. Victor Frankenstein, a student at Ingolstadt, animates a body assembled from corpses and learns too late that the creature has a consciousness, a voice and a claim to recognition. The collection includes the 1818 and 1831 editions, the older Gutenberg edition and the three-volume French translation.",
+  "year_it": "1818 e 1831",
+  "year_en": "1818 and 1831"
  },
  {
   "id": "valperga",
@@ -93,7 +95,9 @@
    }
   ],
   "desc_it": "Romanzo storico ambientato nella Lucca del Trecento, sulle tracce del condottiero Castruccio Castracani e di Euthanasia dei Adimari. Mary Shelley intreccia passione, fedeltà repubblicana e riflessione sul potere: è uno dei suoi esperimenti più ambiziosi di romanzo storico.",
-  "desc_en": "A historical novel set in fourteenth-century Lucca, around the condottiero Castruccio Castracani and Euthanasia dei Adimari. Mary Shelley intertwines passion, republican loyalty and a reflection on power in one of her most ambitious experiments in historical fiction."
+  "desc_en": "A historical novel set in fourteenth-century Lucca, around the condottiero Castruccio Castracani and Euthanasia dei Adimari. Mary Shelley intertwines passion, republican loyalty and a reflection on power in one of her most ambitious experiments in historical fiction.",
+  "year_it": "1823",
+  "year_en": "1823"
  },
  {
   "id": "last-man",
@@ -113,7 +117,9 @@
    }
   ],
   "desc_it": "Romanzo apocalittico: una pestilenza cancella l'umanità e Lionel Verney resta l'ultimo uomo sulla terra. È insieme fantascienza ante litteram, allegoria politica del dopo-Napoleone e meditazione sul lutto.",
-  "desc_en": "An apocalyptic novel: a plague wipes out humanity and Lionel Verney becomes the last man on earth. It is at once science fiction before the term existed, a political allegory of the post-Napoleonic world and a meditation on grief."
+  "desc_en": "An apocalyptic novel: a plague wipes out humanity and Lionel Verney becomes the last man on earth. It is at once science fiction before the term existed, a political allegory of the post-Napoleonic world and a meditation on grief.",
+  "year_it": "1826",
+  "year_en": "1826"
  },
  {
   "id": "perkin",
@@ -133,7 +139,9 @@
    }
   ],
   "desc_it": "Romanzo storico dedicato a Perkin Warbeck, il pretendente che nel tardo Quattrocento contese il trono d'Inghilterra a Enrico VII. Shelley vi sviluppa il tema dell'identità, della legittimità e della finzione politica.",
-  "desc_en": "A historical novel about Perkin Warbeck, the pretender who challenged Henry VII's title to the English throne in the late fifteenth century. Shelley explores identity, legitimacy and political fiction."
+  "desc_en": "A historical novel about Perkin Warbeck, the pretender who challenged Henry VII's title to the English throne in the late fifteenth century. Shelley explores identity, legitimacy and political fiction.",
+  "year_it": "1830",
+  "year_en": "1830"
  },
  {
   "id": "lodore",
@@ -169,7 +177,9 @@
    }
   ],
   "desc_it": "Romanzo sulla famiglia, l'educazione e il matrimonio, costruito intorno alla figura del padre e al destino della figlia Ethel. È la risposta di Mary Shelley al romanzo domestico del suo tempo.",
-  "desc_en": "A novel about family, education and marriage, built around the figure of the father and the fate of his daughter Ethel. It is Mary Shelley's answer to the domestic novel of her time."
+  "desc_en": "A novel about family, education and marriage, built around the figure of the father and the fate of his daughter Ethel. It is Mary Shelley's answer to the domestic novel of her time.",
+  "year_it": "1835",
+  "year_en": "1835"
  },
  {
   "id": "falkner",
@@ -189,7 +199,9 @@
    }
   ],
   "desc_it": "Ultimo romanzo pubblicato in vita: una storia di segreti, colpa e redenzione, con al centro la giovane Elizabeth Raby e il misterioso Falkner. Vi ritornano i temi gotici e riformatori cari all'autrice.",
-  "desc_en": "The last novel published in her lifetime: a story of secrets, guilt and redemption centred on the young Elizabeth Raby and the mysterious Falkner. The Gothic and reformist themes of her earlier work return here."
+  "desc_en": "The last novel published in her lifetime: a story of secrets, guilt and redemption centred on the young Elizabeth Raby and the mysterious Falkner. The Gothic and reformist themes of her earlier work return here.",
+  "year_it": "1837",
+  "year_en": "1837"
  },
  {
   "id": "mathilda",
@@ -209,7 +221,9 @@
    }
   ],
   "desc_it": "Novella scritta nel 1819 e pubblicata solo nel 1959: Mathilda racconta in prima persona l'amore proibito del padre e la propria vita di solitudine. È il testo più autobiografico e più radicale di Mary Shelley sul lutto e sul desiderio.",
-  "desc_en": "A novella written in 1819 and published only in 1959: Mathilda narrates in the first person her father's forbidden love and her own life of solitude. It is Mary Shelley's most autobiographical and most radical text on grief and desire."
+  "desc_en": "A novella written in 1819 and published only in 1959: Mathilda narrates in the first person her father's forbidden love and her own life of solitude. It is Mary Shelley's most autobiographical and most radical text on grief and desire.",
+  "year_it": "1819 e 1959",
+  "year_en": "1819 and 1959"
  },
  {
   "id": "sixweeks",
@@ -229,7 +243,9 @@
    }
   ],
   "desc_it": "Resoconto del viaggio del 1814 in Francia, Svizzera, Germania e Olanda, scritto con Percy Bysshe Shelley e pubblicato nel 1817. Contiene la prima edizione di Mont Blanc e inaugura la voce di viaggiatrice di Mary Shelley.",
-  "desc_en": "An account of the 1814 journey through France, Switzerland, Germany and Holland, written with Percy Bysshe Shelley and published in 1817. It contains the first edition of Mont Blanc and inaugurates Mary Shelley's voice as a travel writer."
+  "desc_en": "An account of the 1814 journey through France, Switzerland, Germany and Holland, written with Percy Bysshe Shelley and published in 1817. It contains the first edition of Mont Blanc and inaugurates Mary Shelley's voice as a travel writer.",
+  "year_it": "1817",
+  "year_en": "1817"
  },
  {
   "id": "rambles",
@@ -257,7 +273,9 @@
    }
   ],
   "desc_it": "Diario di viaggio del 1844, ultimo libro pubblicato in vita: due volumi tra Germania e Italia sulle tracce di paesaggi, arte e memoria. È anche una riflessione sulla perdita e sul viaggio come forma di conoscenza.",
-  "desc_en": "A travel diary published in 1844, the last book published in her lifetime: two volumes through Germany and Italy, following landscapes, art and memory. It is also a reflection on loss and on travel as a form of knowledge."
+  "desc_en": "A travel diary published in 1844, the last book published in her lifetime: two volumes through Germany and Italy, following landscapes, art and memory. It is also a reflection on loss and on travel as a form of knowledge.",
+  "year_it": "1844",
+  "year_en": "1844"
  },
  {
   "id": "proserpine",
@@ -277,7 +295,9 @@
    }
   ],
   "desc_it": "Due drammi mitologici scritti nel 1820 per un pubblico di ragazzi, con due liriche di Percy Bysshe Shelley. Proserpine e Midas rileggono il mito classico con ironia e sensibilità per l'infanzia.",
-  "desc_en": "Two mythological plays written in 1820 for a young audience, with two lyrics by Percy Bysshe Shelley. Proserpine and Midas retell classical myth with irony and a feeling for childhood."
+  "desc_en": "Two mythological plays written in 1820 for a young audience, with two lyrics by Percy Bysshe Shelley. Proserpine and Midas retell classical myth with irony and a feeling for childhood.",
+  "year_it": "1820 e 1832",
+  "year_en": "1820 and 1832"
  },
  {
   "id": "tales",
@@ -297,7 +317,9 @@
    }
   ],
   "desc_it": "Raccolta postuma curata da Richard Garnett: i racconti brevi pubblicati da Mary Shelley su «The Keepsake» e altre riviste, tra gotico, Italia e studi di carattere.",
-  "desc_en": "A posthumous collection edited by Richard Garnett: the short stories Mary Shelley published in The Keepsake and other magazines, moving between the Gothic, Italy and studies of character."
+  "desc_en": "A posthumous collection edited by Richard Garnett: the short stories Mary Shelley published in The Keepsake and other magazines, moving between the Gothic, Italy and studies of character.",
+  "year_it": "1891",
+  "year_en": "1891"
  },
  {
   "id": "mondolfo",
@@ -317,7 +339,9 @@
    }
   ],
   "desc_it": "Racconto gotico tardivo, pubblicato postumo: una storia di eredità, vendetta e rovine italiane, tra le prove narrative più cupe dell'autrice.",
-  "desc_en": "A late Gothic tale published posthumously: a story of inheritance, revenge and Italian ruins, among the darkest of her narrative experiments."
+  "desc_en": "A late Gothic tale published posthumously: a story of inheritance, revenge and Italian ruins, among the darkest of her narrative experiments.",
+  "year_it": "1877",
+  "year_en": "1877"
  },
  {
   "id": "notes",
@@ -337,7 +361,9 @@
    }
   ],
   "desc_it": "Le note con cui Mary Shelley accompagnò l'edizione delle opere poetiche di Percy Bysshe Shelley: un documento biografico e critico fondamentale, scritto dalla curatrice che ne conosceva il laboratorio.",
-  "desc_en": "The notes with which Mary Shelley accompanied the edition of Percy Bysshe Shelley's poems: a fundamental biographical and critical document, written by the editor who knew his workshop."
+  "desc_en": "The notes with which Mary Shelley accompanied the edition of Percy Bysshe Shelley's poems: a fundamental biographical and critical document, written by the editor who knew his workshop.",
+  "year_it": "1839–1840",
+  "year_en": "1839–1840"
  },
  {
   "id": "lives-italy",
@@ -373,7 +399,9 @@
    }
   ],
   "desc_it": "Tre volumi delle vite di letterati e scienziati italiani, spagnoli e portoghesi per la Cabinet Cyclopaedia di Dionysius Lardner. Mary Shelley vi lavorò come biografa e storica della letteratura.",
-  "desc_en": "Three volumes of lives of Italian, Spanish and Portuguese writers and scientists for Dionysius Lardner's Cabinet Cyclopaedia. Mary Shelley worked on them as biographer and literary historian."
+  "desc_en": "Three volumes of lives of Italian, Spanish and Portuguese writers and scientists for Dionysius Lardner's Cabinet Cyclopaedia. Mary Shelley worked on them as biographer and literary historian.",
+  "year_it": "1835–1837",
+  "year_en": "1835–1837"
  },
  {
   "id": "lives-france",
@@ -401,6 +429,8 @@
    }
   ],
   "desc_it": "Due volumi dedicati ai letterati francesi nella stessa collana di Lardner: una galleria di scrittori e scienziati d'Oltralpe, tra biografia e storia delle idee.",
-  "desc_en": "Two volumes devoted to French writers in the same Lardner series: a gallery of writers and scientists, between biography and the history of ideas."
+  "desc_en": "Two volumes devoted to French writers in the same Lardner series: a gallery of writers and scientists, between biography and the history of ideas.",
+  "year_it": "1838–1839",
+  "year_en": "1838–1839"
  }
 ]
