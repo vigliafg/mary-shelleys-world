@@ -238,16 +238,23 @@
 
     let tocEntries;
     if (tocRaw.length) {
-      const byPath = new Map(chapters.map((c) => [c.path, c]));
-      const sections = [];
+      const byPath = new Map();
       for (const entry of tocRaw) {
-        const source = byPath.get(entry.path);
-        if (!source) continue;
-        sections.push({ body: source.body, heading: entry.label, fragment: entry.fragment, depth: entry.depth });
+        if (!byPath.has(entry.path)) byPath.set(entry.path, []);
+        byPath.get(entry.path).push(entry);
+      }
+      const sections = [];
+      for (const chapter of chapters) {
+        const entries = byPath.get(chapter.path);
+        if (entries && entries.length) {
+          for (const entry of entries) sections.push({ body: chapter.body, heading: entry.label, fragment: entry.fragment, depth: entry.depth });
+        } else {
+          sections.push({ body: chapter.body, heading: chapter.heading, fragment: '', depth: 0 });
+        }
       }
       if (sections.length) {
         chapters = sections;
-        tocEntries = sections.map((s, i) => ({ label: s.heading, index: i, fragment: s.fragment, depth: s.depth }));
+        tocEntries = sections.map((s, i) => ({ label: s.heading || (L.chapter + ' ' + (i + 1)), index: i, fragment: s.fragment, depth: s.depth }));
       }
     }
     if (!tocEntries || !tocEntries.length) {
