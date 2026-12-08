@@ -21,7 +21,8 @@ Il cambio lingua è nella navigazione di ogni pagina.
 - **EPUB**: il lettore estrae capitoli e immagini dall'EPUB, mostra l'indice
   (TOC, sia EPUB3 sia NCX) e permette di saltare a capitoli e sezioni.
 - **TXT**: ogni testo ha una pagina HTML statica generata dal file, con scorrimento
-  nativo della pagina; funziona anche da `file://`.
+  nativo della pagina e rendering progressivo dei paragrafi; funziona anche da
+  `file://`.
 - **PDF**: il PDF è incorporato con il visualizzatore nativo del browser; se non
   è disponibile, la pagina offre il collegamento diretto.
 

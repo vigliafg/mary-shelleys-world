@@ -8,7 +8,7 @@ lives under `it/`.
 
 - **15 works in 28 volumes**, from Project Gutenberg, in EPUB and plain text.
 - **153 essays and reviews**, in the public domain or open access.
-- **In-browser readers** for EPUB, TXT and PDF files, with a table of contents for EPUB. TXT files open as static HTML reading pages, so they scroll and work also from `file://`.
+- **In-browser readers** for EPUB, TXT and PDF files, with a table of contents for EPUB. TXT files open as static HTML reading pages, split into paragraph chunks for fast scrolling; they work also from `file://`.
 - **A complete bibliography** from Wikipedia's *Mary Shelley bibliography*.
 - Descriptions, covers, manifests, checksums and RDF metadata.
 
