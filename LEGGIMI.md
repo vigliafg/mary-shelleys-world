@@ -18,8 +18,8 @@ Il cambio lingua è nella navigazione di ogni pagina.
 
 ## Lettura dei documenti
 
-- **EPUB**: il lettore estrae capitoli e immagini dall'EPUB e li mostra nel
-  browser, con pulsanti Precedente/Successivo.
+- **EPUB**: il lettore estrae capitoli e immagini dall'EPUB, mostra l'indice
+  (TOC, sia EPUB3 sia NCX) e permette di saltare a capitoli e sezioni.
 - **TXT**: il testo viene letto in una pagina tipografica, con conteggio parole.
 - **PDF**: il PDF è incorporato con il visualizzatore nativo del browser; se non
   è disponibile, la pagina offre il collegamento diretto.

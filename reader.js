@@ -101,6 +101,25 @@
   };
   const tags = (doc, name) => Array.from(doc.getElementsByTagName('*')).filter((n) => n.localName === name);
 
+  const cutBody = (body, fragment) => {
+    const clone = body.cloneNode(true);
+    if (!fragment) return clone;
+    let target = null;
+    try { target = clone.querySelector('#' + CSS.escape(fragment)); } catch (e) { target = null; }
+    if (!target) return clone;
+    let node = target;
+    while (node && node.parentNode && node.parentNode !== clone) {
+      let sib = node.previousSibling;
+      while (sib) { const prev = sib.previousSibling; sib.remove(); sib = prev; }
+      node = node.parentNode;
+    }
+    if (node && node !== clone) {
+      let sib = node.previousSibling;
+      while (sib) { const prev = sib.previousSibling; sib.remove(); sib = prev; }
+    }
+    return clone;
+  };
+
   const loadEpub = async () => {
     if (!window.JSZip) throw new Error('JSZip');
     const res = await fetch(url);
@@ -118,8 +137,8 @@
     const opf = parseXml(await opfFile.async('string'));
     const manifest = {};
     for (const it of tags(opf, 'item')) manifest[it.getAttribute('id')] = { id: it.getAttribute('id'), href: it.getAttribute('href'), type: it.getAttribute('media-type') };
-    const spine = tags(opf, 'itemref').map((x) => manifest[x.getAttribute('idref')]).filter((x) => x && !/^pg-(header|footer)$/i.test(x.id || ''));
-    const chapters = [];
+    const spine = tags(opf, 'itemref').map((x) => manifest[x.getAttribute('idref')]).filter(Boolean);
+    let chapters = [];
     for (const item of spine) {
       if (!item.href) continue;
       const path = normalizePath(opfDir, item.href);
@@ -127,6 +146,11 @@
       if (!zf) continue;
       const doc = new DOMParser().parseFromString(await zf.async('string'), 'text/html');
       doc.querySelectorAll('script,style,link,iframe,object,embed').forEach((n) => n.remove());
+      doc.querySelectorAll('.pg-boilerplate, #pg-header, #pg-footer, #pg-machine-header, #pg-end-separator, header.pgheader, footer.pgheader').forEach((n) => n.remove());
+      for (const el of Array.from(doc.body.querySelectorAll('div,section,header,footer,p'))) {
+        const tx = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (/^(The Project Gutenberg eBook of|This eBook is for the use of anyone|\*\*\* END OF THE PROJECT GUTENBERG|THE FULL PROJECT GUTENBERG|Updated editions will replace)/i.test(tx)) el.remove();
+      }
       const chapterDir = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '';
       for (const img of Array.from(doc.querySelectorAll('img'))) {
         const src = img.getAttribute('src');
@@ -144,10 +168,10 @@
       }
       doc.querySelectorAll('a[href]').forEach((a) => { if (!/^https?:/i.test(a.getAttribute('href'))) a.removeAttribute('href'); });
       const bodyText = (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/project gutenberg|gutenberg license|distributed proofreading/i.test(bodyText.slice(0, 500))) continue;
       const hasImage = !!doc.body.querySelector('img');
       if (!bodyText && !hasImage) continue;
       if ((/^cover$/i.test((doc.title || '').trim()) || bodyText.length < 20) && hasImage) continue;
+      if (/^(the full project gutenberg|project gutenberg license)/i.test(bodyText)) continue;
       const headingEl = doc.body.querySelector('h1,h2,h3');
       chapters.push({ path: path.toLowerCase(), heading: headingEl ? headingEl.textContent.trim() : '', body: doc.body });
     }
@@ -155,14 +179,16 @@
 
     const pathDir = (p) => p.includes('/') ? p.slice(0, p.lastIndexOf('/') + 1) : '';
     const pathToIndex = new Map(chapters.map((c, i) => [c.path, i]));
-    let tocEntries = [];
+    const tocRaw = [];
+
     const navItem = tags(opf, 'item').find((it) => (it.getAttribute('properties') || '').split(/\s+/).includes('nav'));
     if (navItem) {
-      const navPath = normalizePath(opfDir, navItem.href);
+      const navPath = normalizePath(opfDir, navItem.getAttribute('href'));
       const navFile = zip.file(navPath);
       if (navFile) {
         const navDoc = new DOMParser().parseFromString(await navFile.async('string'), 'text/html');
-        const navEl = navDoc.querySelector('nav[epub\\:type="toc"], nav[role="doc-toc"], nav');
+        const navs = Array.from(navDoc.querySelectorAll('nav'));
+        const navEl = navs.find((n) => ((n.getAttribute('epub:type') || '') + ' ' + (n.getAttribute('role') || '')).toLowerCase().includes('toc')) || navs[0];
         if (navEl) {
           const navDir = pathDir(navPath);
           for (const a of Array.from(navEl.querySelectorAll('a[href]'))) {
@@ -172,20 +198,20 @@
             const hrefPath = hash >= 0 ? href.slice(0, hash) : href;
             const fragment = hash >= 0 ? href.slice(hash + 1) : '';
             const resolved = normalizePath(navDir, hrefPath);
-            const index = pathToIndex.get(resolved.toLowerCase());
-            if (!label || index === undefined) continue;
+            if (!label || !pathToIndex.has(resolved.toLowerCase())) continue;
             let depth = 0;
             let par = a.parentElement;
             while (par && par !== navEl) { if (par.tagName === 'OL') depth += 1; par = par.parentElement; }
-            tocEntries.push({ label, index, fragment, depth: Math.max(0, depth - 1) });
+            tocRaw.push({ label, path: resolved.toLowerCase(), fragment, depth: Math.max(0, depth - 1) });
           }
         }
       }
     }
-    if (!tocEntries.length) {
+
+    if (!tocRaw.length) {
       const ncxItem = tags(opf, 'item').find((it) => /dtbncx/i.test(it.getAttribute('media-type') || '') || /\.ncx$/i.test(it.getAttribute('href') || ''));
       if (ncxItem) {
-        const ncxPath = normalizePath(opfDir, ncxItem.href);
+        const ncxPath = normalizePath(opfDir, ncxItem.getAttribute('href'));
         const ncxFile = zip.file(ncxPath);
         if (ncxFile) {
           const ncx = parseXml(await ncxFile.async('string'));
@@ -200,19 +226,34 @@
             const srcPath = hash >= 0 ? src.slice(0, hash) : src;
             const fragment = hash >= 0 ? src.slice(hash + 1) : '';
             const resolved = normalizePath(ncxDir, srcPath);
-            const index = pathToIndex.get(resolved.toLowerCase());
-            if (!label || index === undefined) continue;
+            if (!label || !pathToIndex.has(resolved.toLowerCase())) continue;
             let depth = 0;
             let par = np.parentNode;
             while (par && par.localName === 'navPoint') { depth += 1; par = par.parentNode; }
-            tocEntries.push({ label, index, fragment, depth });
+            tocRaw.push({ label, path: resolved.toLowerCase(), fragment, depth });
           }
         }
       }
     }
-    if (!tocEntries.length) {
-      chapters.forEach((c, i) => tocEntries.push({ label: c.heading || (L.chapter + ' ' + (i + 1)), index: i, fragment: '', depth: 0 }));
+
+    let tocEntries;
+    if (tocRaw.length) {
+      const byPath = new Map(chapters.map((c) => [c.path, c]));
+      const sections = [];
+      for (const entry of tocRaw) {
+        const source = byPath.get(entry.path);
+        if (!source) continue;
+        sections.push({ body: source.body, heading: entry.label, fragment: entry.fragment, depth: entry.depth });
+      }
+      if (sections.length) {
+        chapters = sections;
+        tocEntries = sections.map((s, i) => ({ label: s.heading, index: i, fragment: s.fragment, depth: s.depth }));
+      }
     }
+    if (!tocEntries || !tocEntries.length) {
+      tocEntries = chapters.map((c, i) => ({ label: c.heading || (L.chapter + ' ' + (i + 1)), index: i, fragment: '', depth: 0 }));
+    }
+
     tocList.innerHTML = '';
     for (const entry of tocEntries) {
       const li = document.createElement('li');
@@ -223,14 +264,6 @@
       btn.addEventListener('click', () => {
         idx = entry.index;
         render();
-        if (entry.fragment) {
-          requestAnimationFrame(() => {
-            try {
-              const target = viewer.querySelector('#' + CSS.escape(entry.fragment));
-              if (target) target.scrollIntoView({ block: 'start' });
-            } catch (e) {}
-          });
-        }
         tocDialog.close();
       });
       li.appendChild(btn);
@@ -246,7 +279,8 @@
       viewer.innerHTML = '';
       const art = document.createElement('article');
       art.className = 'epub-chapter';
-      for (const node of Array.from(chapters[idx].body.childNodes)) art.appendChild(document.importNode(node, true));
+      const body = cutBody(chapters[idx].body, chapters[idx].fragment);
+      for (const node of Array.from(body.childNodes)) art.appendChild(document.importNode(node, true));
       if (!art.querySelector('h1,h2,h3')) {
         const head = document.createElement('h1');
         head.textContent = chapters[idx].heading || (L.chapter + ' ' + (idx + 1));
