@@ -243,171 +243,201 @@
     showZoom(false);
     showNav(true);
 
-    const book = ePub(url);
-    const rendition = book.renderTo('#viewer', {
-      width: '100%',
-      height: '100%',
-      spread: 'none',
-      minSpreadWidth: 800,
-      manager: 'default',
-      styles: {
-        body: 'font-family: inherit; line-height: 1.6;'
-      }
-    });
+    try {
+      const book = ePub(url);
+      const rendition = book.renderTo('#viewer', {
+        width: '100%',
+        height: '100%',
+        spread: 'none',
+        minSpreadWidth: 800,
+        manager: 'default',
+        styles: {
+          body: 'font-family: inherit; line-height: 1.6;'
+        }
+      });
 
-    // Load book metadata and navigation
-    await book.ready;
-    
-    // Build TOC from book navigation
-    const navigation = book.navigation;
-    const tocEntries = [];
-    
-    if (navigation && navigation.toc) {
-      const processToc = (items, depth = 0) => {
-        for (const item of items) {
-          if (item.href) {
+      // Load book metadata and navigation
+      await book.ready;
+      
+      // Build TOC from book navigation
+      const navigation = book.navigation;
+      const tocEntries = [];
+      
+      if (navigation && navigation.toc) {
+        const processToc = (items, depth = 0) => {
+          for (const item of items) {
+            if (item.href) {
+              tocEntries.push({
+                label: item.label || (L.chapter + ' ' + (tocEntries.length + 1)),
+                href: item.href,
+                depth: depth
+              });
+            }
+            if (item.subitems && item.subitems.length) {
+              processToc(item.subitems, depth + 1);
+            }
+          }
+        };
+        processToc(navigation.toc);
+      }
+
+      // Fallback TOC if no navigation
+      if (!tocEntries.length) {
+        const spine = book.spine;
+        if (spine && spine.length) {
+          spine.forEach((item, i) => {
             tocEntries.push({
-              label: item.label || (L.chapter + ' ' + (tocEntries.length + 1)),
+              label: item.label || (L.chapter + ' ' + (i + 1)),
               href: item.href,
-              depth: depth
+              depth: 0
             });
-          }
-          if (item.subitems && item.subitems.length) {
-            processToc(item.subitems, depth + 1);
-          }
+          });
+        }
+      }
+
+      // Build TOC UI
+      tocList.innerHTML = '';
+      for (const entry of tocEntries) {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = entry.label;
+        btn.style.setProperty('--depth', String(entry.depth || 0));
+        btn.addEventListener('click', () => {
+          rendition.display(entry.href);
+          tocDialog.close();
+        });
+        li.appendChild(btn);
+        tocList.appendChild(li);
+      }
+      tocOpen.hidden = false;
+      tocOpen.onclick = () => tocDialog.showModal();
+      tocClose.onclick = () => tocDialog.close();
+      tocDialog.addEventListener('click', (ev) => { if (ev.target === tocDialog) tocDialog.close(); });
+
+      // Navigation
+      let currentLocation = null;
+      
+      const go = (delta) => {
+        const spine = book.spine;
+        if (!spine || !spine.length) return;
+        let currentIndex = 0;
+        if (currentLocation) {
+          currentIndex = spine.findIndex(item => item.href === currentLocation);
+        }
+        const newIndex = Math.max(0, Math.min(spine.length - 1, currentIndex + delta));
+        if (newIndex !== currentIndex) {
+          const item = spine[newIndex];
+          rendition.display(item.href);
         }
       };
-      processToc(navigation.toc);
-    }
 
-    // Fallback TOC if no navigation
-    if (!tocEntries.length) {
-      const spine = book.spine;
-      if (spine && spine.length) {
-        spine.forEach((item, i) => {
-          tocEntries.push({
-            label: item.label || (L.chapter + ' ' + (i + 1)),
-            href: item.href,
-            depth: 0
-          });
+      prev.onclick = () => go(-1);
+      next.onclick = () => go(1);
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowLeft') go(-1);
+        if (ev.key === 'ArrowRight') go(1);
+      });
+
+      // Rendition events
+      rendition.on('rendered', (section) => {
+        currentLocation = section.href;
+        
+        // Update TOC highlight
+        const tocButtons = tocList.querySelectorAll('button');
+        tocButtons.forEach(btn => btn.classList.remove('active'));
+        const activeBtn = Array.from(tocButtons).find(btn => {
+          const entry = tocEntries.find(e => e.label === btn.textContent);
+          return entry && entry.href === currentLocation;
         });
-      }
-    }
+        if (activeBtn) activeBtn.classList.add('active');
 
-    // Build TOC UI
-    tocList.innerHTML = '';
-    for (const entry of tocEntries) {
-      const li = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = entry.label;
-      btn.style.setProperty('--depth', String(entry.depth || 0));
-      btn.addEventListener('click', () => {
-        rendition.display(entry.href);
-        tocDialog.close();
+        // Update page info
+        let index = 0;
+        const spine = book.spine;
+        if (spine && spine.length) {
+          index = spine.findIndex(item => item.href === currentLocation);
+          if (index < 0) index = 0;
+        }
+        setInfo(L.chapter + ' ' + (index + 1) + ' ' + L.of + ' ' + (book.spine?.length || 0));
+        status.hidden = true;
+        window.scrollTo({ top: 0, behavior: 'auto' });
       });
-      li.appendChild(btn);
-      tocList.appendChild(li);
-    }
-    tocOpen.hidden = false;
-    tocOpen.onclick = () => tocDialog.showModal();
-    tocClose.onclick = () => tocDialog.close();
-    tocDialog.addEventListener('click', (ev) => { if (ev.target === tocDialog) tocDialog.close(); });
 
-    // Navigation
-    let currentLocation = null;
-    
-    const go = (delta) => {
-      const spine = book.spine;
-      if (!spine || !spine.length) return;
-      let currentIndex = 0;
-      if (currentLocation) {
-        currentIndex = spine.findIndex(item => item.href === currentLocation);
-      }
-      const newIndex = Math.max(0, Math.min(spine.length - 1, currentIndex + delta));
-      if (newIndex !== currentIndex) {
-        const item = spine[newIndex];
-        rendition.display(item.href);
-      }
-    };
+      // Font scaling - apply to rendition iframe
+      const applyFont = () => {
+        const iframe = document.querySelector('#viewer iframe');
+        if (iframe && iframe.contentDocument) {
+          iframe.contentDocument.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
+        }
+      };
 
-    prev.onclick = () => go(-1);
-    next.onclick = () => go(1);
-
-    document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'ArrowLeft') go(-1);
-      if (ev.key === 'ArrowRight') go(1);
-    });
-
-    // Rendition events
-    rendition.on('rendered', (section) => {
-      currentLocation = section.href;
-      
-      // Update TOC highlight
-      const tocButtons = tocList.querySelectorAll('button');
-      tocButtons.forEach(btn => btn.classList.remove('active'));
-      const activeBtn = Array.from(tocButtons).find(btn => {
-        const entry = tocEntries.find(e => e.label === btn.textContent);
-        return entry && entry.href === currentLocation;
+      // Keyboard navigation
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowLeft') go(-1);
+        if (ev.key === 'ArrowRight') go(1);
       });
-      if (activeBtn) activeBtn.classList.add('active');
 
-      // Update page info
-      let index = 0;
-      const spine = book.spine;
-      if (spine && spine.length) {
-        index = spine.findIndex(item => item.href === currentLocation);
-        if (index < 0) index = 0;
+      prev.onclick = () => go(-1);
+      next.onclick = () => go(1);
+
+      // Font controls
+      showFont(true);
+      showZoom(false);
+      showNav(true);
+
+      // Font controls (reuse existing)
+      if (fontDown) fontDown.addEventListener('click', () => { fontScale -= FONT_STEP; applyFont(); });
+      if (fontUp) fontUp.addEventListener('click', () => { fontScale += FONT_STEP; applyFont(); });
+      applyFont();
+      showFont(true);
+      showZoom(false);
+      showNav(true);
+
+      // Initial render - display first spine item
+      try {
+        const spine = book.spine;
+        if (spine && spine.length) {
+          await rendition.display(spine[0].href);
+        } else {
+          await rendition.display();
+        }
+      } catch (err) {
+        console.error('Initial display failed:', err);
+        await rendition.display();
       }
-      setInfo(L.chapter + ' ' + (index + 1) + ' ' + L.of + ' ' + (book.spine?.length || 0));
+
+      // Handle font scaling on rendition
+      const applyFont = () => {
+        const iframe = document.querySelector('#viewer iframe');
+        if (iframe && iframe.contentDocument) {
+          iframe.contentDocument.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
+        }
+      };
+
+      // Handle font scaling on rendition
+      const observer = new MutationObserver(() => {
+        const iframe = document.querySelector('#viewer iframe');
+        if (iframe && iframe.contentDocument) {
+          iframe.contentDocument.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
+        }
+      });
+      observer.observe(document.getElementById('viewer'), { childList: true, subtree: true });
+
+      // Handle errors from rendition
+      rendition.on('error', (err) => {
+        console.error('Rendition error:', err);
+        fail(err && err.message ? err.message : 'EPUB rendering error');
+      });
+
       status.hidden = true;
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    });
-
-    // Font scaling - apply to rendition iframe
-    const applyFont = () => {
-      const iframe = document.querySelector('#viewer iframe');
-      if (iframe && iframe.contentDocument) {
-        iframe.contentDocument.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
-      }
-    };
-
-    // Keyboard navigation
-    document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'ArrowLeft') go(-1);
-      if (ev.key === 'ArrowRight') go(1);
-    });
-
-    prev.onclick = () => go(-1);
-    next.onclick = () => go(1);
-
-    // Font controls
-    showFont(true);
-    showZoom(false);
-    showNav(true);
-
-    // Font controls (reuse existing)
-    if (fontDown) fontDown.addEventListener('click', () => { fontScale -= FONT_STEP; applyFont(); });
-    if (fontUp) fontUp.addEventListener('click', () => { fontScale += FONT_STEP; applyFont(); });
-    applyFont();
-    showFont(true);
-    showZoom(false);
-    showNav(true);
-
-    // Initial render
-    await rendition.display();
-
-    // Handle font scaling on rendition
-    const observer = new MutationObserver(() => {
-      const iframe = document.querySelector('#viewer iframe');
-      if (iframe && iframe.contentDocument) {
-        iframe.contentDocument.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
-      }
-    });
-    observer.observe(document.getElementById('viewer'), { childList: true, subtree: true });
-
-    status.hidden = true;
-  };;
+    } catch (err) {
+      console.error('EPUB load failed:', err);
+      if (location.protocol === 'file:') fail(L.fileError);
+      else fail(err && err.message ? '(' + err.message + ')' : '');
+    }
+  }
 
   (async () => {
     try {
