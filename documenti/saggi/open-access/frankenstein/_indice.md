@@ -1,7 +1,23 @@
 # Saggi open access — frankenstein
 
-90 contributi, ordinati per anno.
+109 contributi, ordinati per anno.
 
+- **1979** — George Levine — *The Ambiguous Heritage of Frankenstein*, in *The Endurance of Frankenstein: Essays on Mary Shelley's Novel*, ed. George Levine and U. C. Knoepflmacher (Berkeley: University of California Press) — https://knarf.english.upenn.edu/Articles/levine.html  
+  `1979 - Levine - The Ambiguous Heritage of Frankenstein.pdf`
+- **1979** — Lee Sterrenburg — *Mary Shelley's Monster: Politics and Psyche in Frankenstein*, in *The Endurance of Frankenstein: Essays on Mary Shelley's Novel*, ed. George Levine and U. C. Knoepflmacher (Berkeley: University of California Press) — https://knarf.english.upenn.edu/Articles/sterren.html  
+  `1979 - Sterrenburg - Politics and Psyche in Frankenstein.pdf`
+- **1981** — Paul Sherwin — *A Psychoaesthetic Reading of Mary Shelley's Frankenstein*, PMLA 96(5) — https://knarf.english.upenn.edu/Articles/sherwin.html  
+  `1981 - Sherwin - A Psychoaesthetic Reading.pdf`
+- **1981** — Paul Sherwin — *Frankenstein: Creation as Catastrophe*, PMLA 96(5) — https://knarf.english.upenn.edu/Articles/sherwin2.html  
+  `1981 - Sherwin - Creation as Catastrophe.pdf`
+- **1987** — Anne K. Mellor — *Frankenstein: A Feminist Critique of Science*, in *One Culture: Essays in Science and Literature*, ed. George Levine and Alan Rauch (Madison: University of Wisconsin Press) — https://knarf.english.upenn.edu/Articles/mellor1.html  
+  `1987 - Mellor - A Feminist Critique of Science.pdf`
+- **1989** — J. Hillis Miller — *The Being and Becoming of Frankenstein*, SubStance 60 — https://knarf.english.upenn.edu/Articles/miller.html  
+  `1989 - Miller - The Being and Becoming of Frankenstein.pdf`
+- **1991** — Paul Youngquist — *Frankenstein: The Mother, the Daughter, and the Monster*, Philological Quarterly 70:3 — https://knarf.english.upenn.edu/Articles/youngq.html  
+  `1991 - Youngquist - The Mother, the Daughter, and the Monster.pdf`
+- **1993** — Jane Blumberg — *Frankenstein and the "Good Cause"*, in *Mary Shelley's Early Novels* (Iowa City: University of Iowa Press) — https://knarf.english.upenn.edu/Articles/blumberg.html  
+  `1993 - Blumberg - Frankenstein and the Good Cause.pdf`
 - **1996** — Luisa Fernanda Rodríguez Palomero — *Frankenstein Bound and Unbound: from Mary Shelley to Brian Aldiss*, Estudios Humanísticos Filología — https://doi.org/10.18002/ehf.v0i18.4079  
   `1996 - Palomero - Frankenstein Bound and Unbound- from Mary Shelley to Brian Aldiss.pdf`
 - **1998** — Michael Laplace-Sinatra — *Science, gender and otherness in Shelley's Frankenstein and Kenneth Branagh's film adaptation*, European Romantic Review — https://doi.org/10.1080/10509589808570051  
@@ -20,24 +36,34 @@
   `2010 - Cristófano - O diálogo entre cinema e literatura em «Frankenstein».pdf`
 - **2011** — Abigial Ruth Heiniger — *Ragnok in Mary Shelley’s Frankenstein: The Revenge of the Hrimthursar*, The journal of ecocriticism  
   `2011 - Heiniger - Ragnok in Mary Shelley’s Frankenstein- The Revenge of the Hrimthursar.pdf`
-- **2013** — Kayleigh Setoda — *Intertextuality within Mary Shelley’s Frankenstein Structures and Stabilizes Language Countering Male Romantic-Era Writers’ Subjectification of the World*, eScholarship (California Digital Library)  
-  `2013 - Setoda - Intertextuality within Mary Shelley’s Frankenstein Structures and Stabilizes Language Coun.pdf`
-- **2015** — Brittany J. Barron — *“For What Crime Was I Driven from Society?” Material Bodies in Hays’s The Victim of Prejudice and Shelley’s Frankenstein*, Gender forum — https://doi.org/10.18716/ojs/gefo/2015.2676  
-  `2015 - Barron - “For What Crime Was I Driven from Society-” Material Bodies in Hays’s The Victim of Prejud.pdf`
+- **2013** — Andrew C. Hageman — *Dismembering the Cautionary Cliché: Re-Reading the Techno-Science Ethics in Mary Shelley's Frankenstein*, Excursions — https://doi.org/10.46608/leaves.vi9.339  
+  `2013 - Hageman - Dismembering the Cautionary Cliche_2013.pdf`
+- **2013** — Kayleigh Setoda — *Intertextuality within Mary Shelley's Frankenstein Structures and Stabilizes Language Countering Male Romantic-Era Writers' Subjectification of the World*, eScholarship (California Digital Library)  
+  `2013 - Setoda - Intertextuality within Mary Shelley's Frankenstein Structures and Stabilizes Language Coun.pdf`
+- **2015** — Sharon Ruston — *The Science of Life and Death in Mary Shelley's Frankenstein*, The Public Domain Review — https://publicdomainreview.org/essay/the-science-of-life-and-death-in-mary-shelleys-frankenstein/  
+  `2015 - Ruston - Science_Life_Death_Frankenstein.pdf`
+- **2015** — Brittany J. Barron — *“For What Crime Was I Driven from Society?” Material Bodies in Hays's The Victim of Prejudice and Shelley's Frankenstein*, Gender forum — https://doi.org/10.18716/ojs/gefo/2015.2676  
+  `2015 - Barron - “For What Crime Was I Driven from Society-” Material Bodies in Hays's The Victim of Prejud.pdf`
 - **2016** — Antonella Braida — *Beyond the Picturesque and the Sublime : Mary Shelley’s Approach to Nature n the Novels Frankenstein and Lodore*, Eger Journal of English Studies  
   `2016 - Braida - Beyond the Picturesque and the Sublime - Mary Shelley’s Approach to Nature n the Novels Fr.pdf`
 - **2016** — Katarzyna Filutowska — *The Narrator’s Identity and the Pursuit of Trespassing Boundaries in Mary Shelley’s Frankenstein*, Analyses/Rereadings/Theories A Journal Devoted to Literature Film and Theatre — https://doi.org/10.18778/2353-6098.4.02  
   `2016 - Filutowska - The Narrator’s Identity and the Pursuit of Trespassing Boundaries in Mary Shelley’s Franke.pdf`
 - **2016** — Russell Smith — *Global Modernity, Anthropogenic Extinction, and the Future of Sexual Difference: From Mary Shelley’s Frankenstein to Julia Leigh’s The Hunter*, Annual report — https://doi.org/10.57009/am.39  
   `2016 - Smith - Global Modernity, Anthropogenic Extinction, and the Future of Sexual Difference- From Mary.pdf`
+- **2017** — Friederike Danebrock — *On Making Fiction: Frankenstein and the Life of Stories*, Literaturtheorie — https://doi.org/10.14361/9783839465509  
+  `2017 - Danebrock - On Making Fiction- Frankenstein and the Life of Stories.pdf`
+- **2017** — MIT Press (David H. Guston, Ed Finn, Jason Scott Robert, eds.) — *Frankenstein: Annotated for Scientists, Engineers, and Creators of All Kinds*, The MIT Press — https://doi.org/10.7551/mitpress/10815.001.0001  
+  `2017 - MIT_Press_Frankenstein_Annotated_2017.pdf`
 - **2017** — Luiz Fernando Ferreira Sá; Talita Cassemiro Paiva Alves — *Living on or Textual Afterlife: "Frankenstein" and "Paradise Lost"*, Em Tese — https://doi.org/10.17851/1982-0739.22.3.263-278  
   `2017 - Sá - Living on or Textual Afterlife- -Frankenstein- and -Paradise Lost.pdf`
-- **2017** — Marta Miquel-Baldellou — *“Are you being serious, Frankenstein?” Transtextuality and Postmodern Tenets in Peter Ackroyd’s "The Casebook of Victor Frankenstein"*, Estudios Ingleses de la Universidad Complutense — https://doi.org/10.5209/cjes.53353  
+- **2017** — Marta Miquel-Baldellou — *“Are you being serious, Frankenstein?” Transtextuality and Postmodern Tenets in Peter Ackroyd's "The Casebook of Victor Frankenstein"*, Estudios Ingleses de la Universidad Complutense — https://doi.org/10.5209/cjes.53353  
   `2017 - Miquel-Baldellou - “Are you being serious, Frankenstein-” Transtextuality and Postmodern Tenets in Peter Ackr.pdf`
 - **2017** — Ricardo Jorge de Lucena Lucas; Felipe Lima Rodrigues — *Frankenstein: a trajetória errante de um monstro narrativo*, Passagens Revista do Programa de Pós-Graduação em Comunicação da Universidade Federal do Ceará — https://doi.org/10.36517/psg.v8i1.20249  
   `2017 - Lucas - Frankenstein- a trajetória errante de um monstro narrativo.pdf`
 - **2017** — Tymon Adamczewski — *The Experience of Difference: (in)Tension and Realisation in Theodore Roszak’s The Memoirs of Elizabeth Frankenstein*, Heteroglossia – studia kulturoznawczo-filologiczne — https://doi.org/10.34767/hg.2017.07.02  
   `2017 - Adamczewski - The Experience of Difference- (in)Tension and Realisation in Theodore Roszak’s The Memoirs.pdf`
+- **2018** — Mark A. McCutcheon — *The Medium Is the Monster: Canadian Adaptations of Frankenstein and the Discourse of Technology*, AU Press — ISBN 978-1-77199-225-1  
+  `2018 - McCutcheon - Medium_Is_Monster_2018.pdf`
 - **2018** — Elisa Seerig; Cecil Jeanine Albert Zinani — *A intertextualidade e sua importância na atribuição de sentido à adaptação: Frankenstein e a série Penny Dreadful*, Polifonia  
   `2018 - Seerig - A intertextualidade e sua importância na atribuição de sentido à adaptação- Frankenstein e.pdf`
 - **2018** — Ida Marie Olsen — *Do Androids Have Nightmares About Electric Sheep? Science Fiction Portrayals of Trauma Manifestations in the Posthuman Subject in Frankenstein, Do Androids Dream of Electric Sheep?, and ‘Nine Lives’*, New Horizons in English Studies — https://doi.org/10.17951/nh.2018.3.100  
@@ -100,6 +126,10 @@
   `2023 - AYYILDIZ - The problematisation of Romantic genius in Peter Ackroyd’s The Casebook of Victor Frankens.pdf`
 - **2023** — Friederike Danebrock — *On Making Fiction: Frankenstein and the Life of Stories*, Literaturtheorie — https://doi.org/10.14361/9783839465509  
   `2023 - Danebrock - On Making Fiction- Frankenstein and the Life of Stories.pdf`
+- **2023** — Deirdre Byrne — *The Meaning(s) of Frankenstein*, Journal of Literary Studies — https://unisapressjournals.co.za/index.php/jls/article/view/20391  
+  `2023 - Byrne - The Meaning(s) of Frankenstein.pdf`
+- **2023** — Philip V. Allingham — *Mary Shelley's "Frankenstein" (1818) — A Summary of Modern Criticism*, Victorian Web — https://victorianweb.org/victorian/previctorian/mshelley/pva229.html  
+  `2023 - Allingham - Summary of Modern Criticism.pdf`
 - **2023** — Luana S. Souza — *ADAPTAÇÃO LITERÁRIA PARA TELEVISÃO. UMA ANÁLISE DA OBRA FRANKENSTEIN, OU O PROMETEU MODERNO DE MARY SHELLEY, PARA A SÉRIE TELEVISIVA PENNY DREADFUL*, Editora Científica Digital eBooks — https://doi.org/10.37885/230111886  
   `2023 - Souza - ADAPTAÇÃO LITERÁRIA PARA TELEVISÃO. UMA ANÁLISE DA OBRA FRANKENSTEIN, OU O PROMETEU MODERN.pdf`
 - **2023** — Muzaffer Derya NAZLIPINAR SUBAŞI; Berrin DEMİR — *A vegetarian ecofeminist reading of Mary Shelley’s Frankenstein*, RumeliDE Dil ve Edebiyat Araştırmaları Dergisi :/RumeliDe Dil ve Edebiyat Araştırmaları Dergisi — https://doi.org/10.29000/rumelide.1379339  
