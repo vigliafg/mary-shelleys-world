@@ -70,6 +70,7 @@
   const FONT_STEP = 0.1;
   let fontScale = 1;
   try { fontScale = parseFloat(localStorage.getItem(FONT_KEY)) || 1; } catch (e) {}
+  let fontHook = null;
   const applyFont = () => {
     fontScale = Math.min(FONT_MAX, Math.max(FONT_MIN, Math.round(fontScale * 10) / 10));
     document.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
@@ -77,6 +78,7 @@
     if (fontUp) fontUp.disabled = fontScale >= FONT_MAX;
     if (fontStatus) fontStatus.textContent = Math.round(fontScale * 100) + '%';
     try { localStorage.setItem(FONT_KEY, String(fontScale)); } catch (e) {}
+    if (fontHook) fontHook(fontScale);
   };
   const showFont = (yes) => {
     if (fontDown) fontDown.hidden = !yes;
@@ -202,242 +204,218 @@
     await render();
   };
 
-  const parseXml = (text) => new DOMParser().parseFromString(text, 'application/xml');
-  const normalizePath = (base, rel) => {
-    let p = rel;
-    try { p = decodeURIComponent(rel); } catch (e) {}
-    const parts = (base + p).split('/');
-    const out = [];
-    for (const part of parts) {
-      if (part === '' && out.length === 0) continue;
-      if (part === '.' || part === '') continue;
-      if (part === '..') { out.pop(); continue; }
-      out.push(part);
-    }
-    return out.join('/');
-  };
-  const tags = (doc, name) => Array.from(doc.getElementsByTagName('*')).filter((n) => n.localName === name);
-
-  const cutBody = (body, fragment) => {
-    const clone = body.cloneNode(true);
-    if (!fragment) return clone;
-    let target = null;
-    try { target = clone.querySelector('#' + CSS.escape(fragment)); } catch (e) { target = null; }
-    if (!target) return clone;
-    let node = target;
-    while (node && node.parentNode && node.parentNode !== clone) {
-      let sib = node.previousSibling;
-      while (sib) { const prev = sib.previousSibling; sib.remove(); sib = prev; }
-      node = node.parentNode;
-    }
-    if (node && node !== clone) {
-      let sib = node.previousSibling;
-      while (sib) { const prev = sib.previousSibling; sib.remove(); sib = prev; }
-    }
-    return clone;
-  };
-
   const loadEpub = async () => {
     if (!window.ePub) throw new Error('epub.js not loaded');
+    showNav(true);
     showFont(true);
     showZoom(false);
-    showNav(true);
 
-    try {
-      const book = ePub(url);
-      const rendition = book.renderTo('#viewer', {
-        width: '100%',
-        height: '100%',
-        spread: 'none',
-        minSpreadWidth: 800,
-        manager: 'default',
-        styles: {
-          body: 'font-family: inherit; line-height: 1.6;'
-        }
-      });
+    // epub.js sizes its iframe against the container: without a real height the
+    // viewport collapses and the book never becomes visible. The container also
+    // has to scroll, because the reader uses the scrolled-doc flow.
+    viewer.classList.add('epub-viewer');
+    viewer.style.height = 'calc(100dvh - 260px)';
+    viewer.style.minHeight = '420px';
+    viewer.style.padding = '0';
+    viewer.style.overflow = 'auto';
+    viewer.style.overflowX = 'hidden';
+    viewer.style.background = 'var(--color-paper)';
 
-      // Load book metadata and navigation
-      await book.ready;
-      
-      // Build TOC from book navigation
-      const navigation = book.navigation;
-      const tocEntries = [];
-      
-      if (navigation && navigation.toc) {
-        const processToc = (items, depth = 0) => {
-          for (const item of items) {
-            if (item.href) {
-              tocEntries.push({
-                label: item.label || (L.chapter + ' ' + (tocEntries.length + 1)),
-                href: item.href,
-                depth: depth
-              });
-            }
-            if (item.subitems && item.subitems.length) {
-              processToc(item.subitems, depth + 1);
-            }
-          }
-        };
-        processToc(navigation.toc);
+    const book = ePub(url);
+    const rendition = book.renderTo(viewer, {
+      width: '100%',
+      height: '100%',
+      spread: 'none',
+      flow: 'scrolled-doc',
+      manager: 'default',
+      allowScriptedContent: false
+    });
+
+    // Note: paginated flow in this epub.js build doubles the view width on the
+    // first page turn, clipping text and centred images, so we scroll instead.
+    rendition.themes.default({
+      'html': { 'overflow-x': 'hidden' },
+      'body': {
+        'font-family': "'Geist', ui-sans-serif, system-ui, sans-serif",
+        'line-height': '1.75',
+        'color': '#231f1b',
+        'background': '#f7f2e8',
+        'box-sizing': 'border-box',
+        'max-width': '72ch !important',
+        'margin': '0 auto !important',
+        'padding': '2.5rem 1.5rem !important',
+        'overflow-x': 'hidden'
+      },
+      'p': { 'max-width': 'none' },
+      'img': { 'max-width': '100% !important', 'height': 'auto !important' }
+    });
+
+    // epub.js clips its stage; in scrolled-doc the stage itself has to scroll.
+    rendition.on('attached', () => {
+      const stage = viewer.querySelector('.epub-container');
+      if (stage) {
+        stage.style.overflowY = 'auto';
+        stage.style.overflowX = 'hidden';
       }
+    });
 
-      // Fallback TOC if no navigation
-      if (!tocEntries.length) {
-        const spine = book.spine;
-        if (spine && spine.length) {
-          spine.forEach((item, i) => {
-            tocEntries.push({
-              label: item.label || (L.chapter + ' ' + (i + 1)),
-              href: item.href,
-              depth: 0
-            });
-          });
-        }
-      }
-
-      // Build TOC UI
-      tocList.innerHTML = '';
-      for (const entry of tocEntries) {
-        const li = document.createElement('li');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = entry.label;
-        btn.style.setProperty('--depth', String(entry.depth || 0));
-        btn.addEventListener('click', () => {
-          rendition.display(entry.href);
-          tocDialog.close();
-        });
-        li.appendChild(btn);
-        tocList.appendChild(li);
-      }
-      tocOpen.hidden = false;
-      tocOpen.onclick = () => tocDialog.showModal();
-      tocClose.onclick = () => tocDialog.close();
-      tocDialog.addEventListener('click', (ev) => { if (ev.target === tocDialog) tocDialog.close(); });
-
-      // Navigation
-      let currentLocation = null;
-      
-      const go = (delta) => {
-        const spine = book.spine;
-        if (!spine || !spine.length) return;
-        let currentIndex = 0;
-        if (currentLocation) {
-          currentIndex = spine.findIndex(item => item.href === currentLocation);
-        }
-        const newIndex = Math.max(0, Math.min(spine.length - 1, currentIndex + delta));
-        if (newIndex !== currentIndex) {
-          const item = spine[newIndex];
-          rendition.display(item.href);
-        }
-      };
-
-      prev.onclick = () => go(-1);
-      next.onclick = () => go(1);
-
-      document.addEventListener('keydown', (ev) => {
-        if (ev.key === 'ArrowLeft') go(-1);
-        if (ev.key === 'ArrowRight') go(1);
-      });
-
-      // Rendition events
-      rendition.on('rendered', (section) => {
-        currentLocation = section.href;
-        
-        // Update TOC highlight
-        const tocButtons = tocList.querySelectorAll('button');
-        tocButtons.forEach(btn => btn.classList.remove('active'));
-        const activeBtn = Array.from(tocButtons).find(btn => {
-          const entry = tocEntries.find(e => e.label === btn.textContent);
-          return entry && entry.href === currentLocation;
-        });
-        if (activeBtn) activeBtn.classList.add('active');
-
-        // Update page info
-        let index = 0;
-        const spine = book.spine;
-        if (spine && spine.length) {
-          index = spine.findIndex(item => item.href === currentLocation);
-          if (index < 0) index = 0;
-        }
-        setInfo(L.chapter + ' ' + (index + 1) + ' ' + L.of + ' ' + (book.spine?.length || 0));
-        status.hidden = true;
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      });
-
-      // Font scaling - apply to rendition iframe
-      const applyFont = () => {
-        const iframe = document.querySelector('#viewer iframe');
-        if (iframe && iframe.contentDocument) {
-          iframe.contentDocument.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
-        }
-      };
-
-      // Keyboard navigation
-      document.addEventListener('keydown', (ev) => {
-        if (ev.key === 'ArrowLeft') go(-1);
-        if (ev.key === 'ArrowRight') go(1);
-      });
-
-      prev.onclick = () => go(-1);
-      next.onclick = () => go(1);
-
-      // Font controls
-      showFont(true);
-      showZoom(false);
-      showNav(true);
-
-      // Font controls (reuse existing)
-      if (fontDown) fontDown.addEventListener('click', () => { fontScale -= FONT_STEP; applyFont(); });
-      if (fontUp) fontUp.addEventListener('click', () => { fontScale += FONT_STEP; applyFont(); });
-      applyFont();
-      showFont(true);
-      showZoom(false);
-      showNav(true);
-
-      // Initial render - display first spine item
+    const setEpubFont = (scale) => {
       try {
-        const spine = book.spine;
-        if (spine && spine.length) {
-          await rendition.display(spine[0].href);
-        } else {
-          await rendition.display();
-        }
-      } catch (err) {
-        console.error('Initial display failed:', err);
-        await rendition.display();
-      }
+        rendition.themes.fontSize(Math.round(scale * 100) + '%');
+      } catch (e) {}
+    };
+    fontHook = setEpubFont;
+    setEpubFont(fontScale);
 
-      // Handle font scaling on rendition
-      const applyFont = () => {
-        const iframe = document.querySelector('#viewer iframe');
-        if (iframe && iframe.contentDocument) {
-          iframe.contentDocument.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
+    // book.ready only settles when the archive, package and navigation are all
+    // parsed; surface an archive failure instead of waiting forever.
+    const openFailed = new Promise((resolve, reject) => {
+      book.on('openFailed', (err) => reject(err instanceof Error ? err : new Error('EPUB open failed')));
+    });
+    await Promise.race([book.ready, openFailed]);
+
+    const spineItems = (book.spine && book.spine.spineItems) || [];
+    const sections = spineItems.length || 1;
+    const stripHash = (href) => String(href || '').split('#')[0];
+
+    // Flatten the navigation document into a single list with depth levels.
+    const tocEntries = [];
+    const walk = (items, depth) => {
+      for (const item of items || []) {
+        tocEntries.push({
+          label: String(item.label || '').trim() || (L.chapter + ' ' + (tocEntries.length + 1)),
+          href: item.href || '',
+          depth
+        });
+        if (item.subitems && item.subitems.length) walk(item.subitems, depth + 1);
+      }
+    };
+    walk(book.navigation && book.navigation.toc, 0);
+
+    if (!tocEntries.length) {
+      spineItems.forEach((item, i) => {
+        tocEntries.push({ label: L.chapter + ' ' + (i + 1), href: item.href, depth: 0 });
+      });
+    }
+
+    tocList.innerHTML = '';
+    for (const entry of tocEntries) {
+      if (!entry.href) continue;
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = entry.label;
+      btn.dataset.href = stripHash(entry.href);
+      btn.style.setProperty('--depth', String(entry.depth || 0));
+      btn.addEventListener('click', () => {
+        tocDialog.close();
+        rendition.display(entry.href).catch((err) => console.error('EPUB display failed', err));
+      });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    }
+    tocOpen.hidden = !tocList.children.length;
+    tocOpen.onclick = () => tocDialog.showModal();
+    tocClose.onclick = () => tocDialog.close();
+    tocDialog.addEventListener('click', (ev) => { if (ev.target === tocDialog) tocDialog.close(); });
+
+    // The stage scrolls, so page turns are scroll steps; at the edges the
+    // rendition moves to the neighbouring section.
+    const stageEl = () => viewer.querySelector('.epub-container');
+    const go = (delta) => {
+      const stage = stageEl();
+      if (stage) {
+        const max = stage.scrollHeight - stage.clientHeight;
+        const step = Math.max(160, stage.clientHeight - 64);
+        if (delta > 0 && stage.scrollTop < max - 4) {
+          stage.scrollTop = Math.min(max, stage.scrollTop + step);
+          return;
         }
+        if (delta < 0 && stage.scrollTop > 4) {
+          stage.scrollTop = Math.max(0, stage.scrollTop - step);
+          return;
+        }
+      }
+      const action = delta < 0 ? rendition.prev : rendition.next;
+      Promise.resolve(action.call(rendition)).catch((err) => console.error('EPUB navigation failed', err));
+    };
+    prev.onclick = () => go(-1);
+    next.onclick = () => go(1);
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(-1); }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); go(1); }
+    });
+
+    let currentHref = '';
+    rendition.on('relocated', (location) => {
+      const start = (location && location.start) || {};
+      const href = stripHash(start.href);
+      if (href && href !== currentHref) {
+        currentHref = href;
+        const stage = viewer.querySelector('.epub-container');
+        if (stage) stage.scrollTop = 0;
+        tocList.querySelectorAll('button').forEach((btn) => {
+          if (btn.dataset.href === href) btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+      }
+      const index = typeof start.index === 'number' ? start.index : 0;
+      setInfo(L.chapter + ' ' + (index + 1) + ' ' + L.of + ' ' + sections);
+      status.hidden = true;
+    });
+    rendition.on('rendered', () => { status.hidden = true; });
+
+    // The text lives in an iframe whose document cannot scroll on its own, so
+    // wheel and touch have to be forwarded to the scrolling stage.
+    rendition.on('rendered', (section, view) => {
+      const doc = (view && view.contents && view.contents.document)
+        || (rendition.getContents()[0] && rendition.getContents()[0].document);
+      if (!doc || doc.__msReaderScroll) return;
+      doc.__msReaderScroll = true;
+
+      const scrollBy = (dy) => {
+        const stage = stageEl();
+        if (!stage) return;
+        const max = stage.scrollHeight - stage.clientHeight;
+        const next = Math.max(0, Math.min(max, stage.scrollTop + dy));
+        if (next !== stage.scrollTop) stage.scrollTop = next;
       };
 
-      // Handle font scaling on rendition
-      const observer = new MutationObserver(() => {
-        const iframe = document.querySelector('#viewer iframe');
-        if (iframe && iframe.contentDocument) {
-          iframe.contentDocument.documentElement.style.setProperty('--reader-font-scale', String(fontScale));
+      doc.addEventListener('wheel', (ev) => {
+        const stage = stageEl();
+        if (!stage) return;
+        const max = stage.scrollHeight - stage.clientHeight;
+        if ((ev.deltaY > 0 && stage.scrollTop < max - 1) || (ev.deltaY < 0 && stage.scrollTop > 1)) {
+          ev.preventDefault();
+          scrollBy(ev.deltaY);
         }
-      });
-      observer.observe(document.getElementById('viewer'), { childList: true, subtree: true });
+      }, { passive: false });
 
-      // Handle errors from rendition
-      rendition.on('error', (err) => {
-        console.error('Rendition error:', err);
-        fail(err && err.message ? err.message : 'EPUB rendering error');
-      });
+      let lastY = null;
+      doc.addEventListener('touchstart', (ev) => { lastY = ev.touches[0].clientY; }, { passive: true });
+      doc.addEventListener('touchmove', (ev) => {
+        if (lastY === null) return;
+        const y = ev.touches[0].clientY;
+        const dy = lastY - y;
+        lastY = y;
+        const stage = stageEl();
+        if (!stage) return;
+        const max = stage.scrollHeight - stage.clientHeight;
+        if ((dy > 0 && stage.scrollTop < max - 1) || (dy < 0 && stage.scrollTop > 1)) {
+          ev.preventDefault();
+          scrollBy(dy);
+        }
+      }, { passive: false });
+      doc.addEventListener('touchend', () => { lastY = null; }, { passive: true });
+    });
+    rendition.on('error', (err) => {
+      console.error('EPUB rendition error', err);
+      fail(err && err.message ? '(' + err.message + ')' : '');
+    });
 
-      status.hidden = true;
-    } catch (err) {
-      console.error('EPUB load failed:', err);
-      if (location.protocol === 'file:') fail(L.fileError);
-      else fail(err && err.message ? '(' + err.message + ')' : '');
-    }
-  }
+    await rendition.display();
+    status.hidden = true;
+  };
 
   (async () => {
     try {
