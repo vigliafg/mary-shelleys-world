@@ -82,6 +82,7 @@ The catalogue pages and the work/essay detail pages are generated from the JSON 
 python3 tools/normalize_data.py   # normalize and deduplicate essays.json
 python3 tools/build_fulltext.py   # rebuild data/fulltext.json.gz from local documents (OCR fallback for scans)
 python3 tools/build_site.py       # regenerate pages and validate local links
+python3 tools/polish_reading_pages.py  # clean static text pages and add favicon
 ```
 
 `tools/build_site.py` also validates that every referenced document exists, that reading paths and dossier slugs resolve, and that local links work. `data/paths.json` contains the reading paths and `data/dossiers.json` the curated critical selections for each work.

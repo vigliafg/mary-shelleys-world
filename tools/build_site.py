@@ -24,7 +24,11 @@ METRICS_ENDPOINT = os.environ.get("METRICS_ENDPOINT", "https://mary-shelleys-wor
 
 
 def abs_url(page_path: str) -> str:
-    clean = page_path[:-len("index.html")] if page_path.endswith("index.html") else page_path
+    clean = page_path
+    if clean.endswith("index.html"):
+        clean = clean[:-len("index.html")]
+    elif clean.endswith(".html"):
+        clean = clean[:-len(".html")]
     return SITE_URL + "/" + clean.lstrip("/")
 
 WORKS = json.loads((ROOT / "data" / "works.json").read_text(encoding="utf-8"))
@@ -403,7 +407,8 @@ def essay_authors(essay: dict, lang: str) -> str:
 
 def essay_desc(essay: dict, lang: str) -> str:
     if lang == "it":
-        return ABSTRACT_TRANSLATIONS.get(essay.get("slug", "")) or essay.get("desc_it") or essay.get("desc_en") or essay.get("desc", "")
+        base = essay.get("desc_it") or essay.get("desc_en") or essay.get("desc", "")
+        return (ABSTRACT_TRANSLATIONS.get(essay.get("slug", "")) or base) if base.strip() else ""
     return essay.get("desc_en") or essay.get("desc") or essay.get("desc_it", "")
 
 
@@ -565,11 +570,11 @@ def write_page(page_path: str, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def reader_file_links(essay: dict, lang: str, root: str, back: str = "essays") -> str:
+def reader_file_links(essay: dict, lang: str, root: str, back: str = "essays", buttons: bool = False) -> str:
     file_value = essay.get("file", "")
     label = essay_title(essay, lang)
     if file_value.startswith(("http://", "https://")):
-        return f'<a href="{esc(file_value)}" target="_blank" rel="noopener">{esc(t(lang, "open_resource"))}</a>'
+        return f'<a href="{esc(file_value)}" target="_blank" rel="noopener" aria-label="{esc(t(lang, "open_resource") + ": " + label)}">{esc(t(lang, "open_resource"))}</a>'
     ext = Path(file_value).suffix.lower().lstrip(".")
     reader_page = root + p_path(lang, "reader")
     params = {"file": file_value, "type": ext, "title": label, "back": back, "lang": lang}
@@ -578,30 +583,37 @@ def reader_file_links(essay: dict, lang: str, root: str, back: str = "essays") -
     read_label = {"pdf": t(lang, "read_pdf"), "epub": t(lang, "read_epub"), "txt": t(lang, "read_txt")}.get(ext, t(lang, "read"))
     dl_label = {"pdf": t(lang, "download_pdf"), "epub": t(lang, "download_epub"), "txt": t(lang, "download_txt")}.get(ext, t(lang, "download"))
     track_attrs = f' data-track="text-first-click" data-essay="{esc(essay.get("slug", ""))}"'
-    return f'<a href="{esc(read_href)}"{track_attrs}>{esc(read_label)}</a><br><a href="{esc(dl_href)}" download>{esc(dl_label)}</a>'
+    read_aria = f' aria-label="{esc(read_label + ": " + label)}"'
+    dl_aria = f' aria-label="{esc(dl_label + ": " + label)}"'
+    if buttons:
+        return (
+            f'<a class="btn btn--primary" href="{esc(read_href)}"{track_attrs}{read_aria}>{esc(read_label)}</a>'
+            f'<a class="btn btn--secondary" href="{esc(dl_href)}" download{dl_aria}>{esc(dl_label)}</a>'
+        )
+    return f'<a href="{esc(read_href)}"{track_attrs}{read_aria}>{esc(read_label)}</a><br><a href="{esc(dl_href)}" download{dl_aria}>{esc(dl_label)}</a>'
 
 
 def work_files_html(work: dict, lang: str, root: str) -> str:
     tags = []
     wid = work.get("id", "")
+    work_label = work_title(work, lang)
     track_attrs = f' data-track="text-first-click" data-work="{esc(wid)}"'
     for f in work.get("files", []):
         label = f.get(f"label_{lang}") or f.get("label", "")
         epub = f.get("epub", "")
         txt = f.get("txt", "")
         pg = f.get("pg", "")
-        work_label = work_title(work, lang)
         links = []
         if epub:
             params = {"file": epub, "type": "epub", "title": work_label, "back": "works", "lang": lang, "work": wid, "edition": label}
             read_href = root + p_path(lang, "reader") + "?" + urlencode(params, quote_via=quote)
-            links.append(f'<a href="{esc(read_href)}"{track_attrs}>{esc(t(lang, "read_epub"))}</a>')
-            links.append(f'<a href="{esc(root + quote(epub, safe="/"))}" download>{esc(t(lang, "download_epub"))}</a>')
+            links.append(f'<a href="{esc(read_href)}"{track_attrs} aria-label="{esc(t(lang, "read_epub") + ": " + label + " — " + work_label)}">{esc(t(lang, "read_epub"))}</a>')
+            links.append(f'<a href="{esc(root + quote(epub, safe="/"))}" download aria-label="{esc(t(lang, "download_epub") + ": " + label + " — " + work_label)}">{esc(t(lang, "download_epub"))}</a>')
         if txt:
             html_path = f"documenti/opere/lettura/PG{pg}.html"
             if (ROOT / html_path).exists():
-                links.append(f'<a href="{esc(root + html_path)}?v=6"{track_attrs}>{esc(t(lang, "read_txt"))}</a>')
-            links.append(f'<a href="{esc(root + quote(txt, safe="/"))}" download>{esc(t(lang, "download_txt"))}</a>')
+                links.append(f'<a href="{esc(root + html_path)}?v=6"{track_attrs} aria-label="{esc(t(lang, "read_txt") + ": " + label + " — " + work_label)}">{esc(t(lang, "read_txt"))}</a>')
+            links.append(f'<a href="{esc(root + quote(txt, safe="/"))}" download aria-label="{esc(t(lang, "download_txt") + ": " + label + " — " + work_label)}">{esc(t(lang, "download_txt"))}</a>')
         tags.append(f'<li><span class="files__label">{esc(label)}</span><span class="files__links">{" ".join(links)}</span></li>')
     return '<ul class="files">' + "".join(tags) + "</ul>"
 
@@ -677,6 +689,19 @@ def render_work_detail(work: dict, lang: str) -> None:
     if wid == "frankenstein":
         note_html = f'<div class="note-band"><h3>{esc(t(lang, "editions_note_title"))}</h3><p>{esc(t(lang, "frankenstein_note"))}</p></div>'
 
+    hero_cta = ""
+    first_file = next((f for f in work.get("files", []) if f.get("epub")), None)
+    if first_file:
+        edition_label = first_file.get(f"label_{lang}") or first_file.get("label", "")
+        params = {"file": first_file["epub"], "type": "epub", "title": title, "back": "works", "lang": lang, "work": wid, "edition": edition_label}
+        hero_href = root + p_path(lang, "reader") + "?" + urlencode(params, quote_via=quote)
+        hero_label = f"{t(lang, 'read_epub')} — {edition_label}"
+        hero_cta = (
+            f'<div class="btn-row"><a class="btn btn--primary" href="{esc(hero_href)}" data-track="text-first-click" data-work="{esc(wid)}" '
+            f'aria-label="{esc(hero_label + ": " + title)}">{esc(hero_label)}</a>'
+            f'<a class="btn btn--secondary" href="#editions">{"Browse editions" if lang == "en" else "Sfoglia le edizioni"}</a></div>'
+        )
+
     dossier_label = "Critical dossier" if lang == "en" else "Dossier critico"
     selected_label = "Selected essays" if lang == "en" else "Saggi selezionati"
     glance_label = "At a glance" if lang == "en" else "In sintesi"
@@ -702,6 +727,7 @@ def render_work_detail(work: dict, lang: str) -> None:
       <p class="eyebrow">{esc(group)}</p>
       <h1>{esc(title)}</h1>
       <p class="lead">{esc(desc)}</p>
+      {hero_cta}
       <dl class="meta-list">
         <div><dt>{esc(t(lang, 'years'))}</dt><dd>{esc(work_year(work, lang))}</dd></div>
         <div><dt>Project Gutenberg</dt><dd>{esc(pgs)}</dd></div>
@@ -710,7 +736,7 @@ def render_work_detail(work: dict, lang: str) -> None:
     </div>
   </div>
 </section>
-<section class="section">
+<section class="section" id="editions">
   <div class="container detail-layout">
     <div>
       <h2>{esc(t(lang, 'editions'))}</h2>
@@ -720,7 +746,6 @@ def render_work_detail(work: dict, lang: str) -> None:
     <aside class="detail-aside">
       <h2>{esc(glance_label)}</h2>
       {glance_html}
-      {all_link}
       {bib_link}
     </aside>
   </div>
@@ -843,6 +868,15 @@ def render_essay_detail(essay: dict, lang: str) -> None:
     bibtex = esc(citation_bibtex(essay))
     ris = esc(citation_ris(essay))
 
+    abstract_heading = t(lang, "abstract")
+    abstract_note = ""
+    if not desc.strip():
+        abstract_note = f'<p class="page-note">{"Abstract not available in the catalogue — consult the PDF." if lang == "en" else "Abstract non disponibile nel catalogo: consulta il PDF."}</p>'
+    elif desc.rstrip().endswith(("…", "...")):
+        abstract_heading = "Abstract (excerpt)" if lang == "en" else "Abstract (estratto)"
+        abstract_note = f'<p class="page-note">{"Excerpt only — the complete abstract is in the PDF." if lang == "en" else "Solo estratto: l’abstract completo è nel PDF."}</p>'
+    copy_error = "Copy failed — select the text and copy it manually." if lang == "en" else "Copia non riuscita: seleziona il testo e copialo manualmente."
+
     main = f"""
 <nav class="breadcrumb container" aria-label="{esc(t(lang, 'breadcrumb'))}">
   <a href="{root}{p_path(lang, 'essays')}">{esc(t(lang, 'essays'))}</a> <span aria-hidden="true">/</span> <a href="{esc(catalog_href)}">{esc(group_text)}</a> <span aria-hidden="true">/</span> <span>{esc(title)}</span>
@@ -852,37 +886,38 @@ def render_essay_detail(essay: dict, lang: str) -> None:
     <p class="eyebrow">{esc(group_text)}</p>
     <h1>{esc(title)}</h1>
     <p class="lead">{esc(authors)}</p>
+    <div class="btn-row detail-actions">{reader_file_links(essay, lang, root, back="essays", buttons=True)}</div>
     <dl class="meta-list">{"".join(meta_parts)}</dl>
-    <div class="btn-row">{reader_file_links(essay, lang, root, back="essays")}</div>
   </header>
   <div class="detail-layout">
     <div>
-      <h2>{esc(t(lang, "abstract"))}</h2>
-      <p class="abstract-text">{esc(desc)}</p>
+      <h2>{esc(abstract_heading)}</h2>
+      <p class="abstract-text">{esc(desc) if desc.strip() else esc("—")}</p>
+      {abstract_note}
       {abstract_extra}
       <div class="citation-box">
         <h2>{esc(t(lang, "how_to_cite"))}</h2>
         <pre id="citation-plain" class="citation-text">{plain}</pre>
         <div class="btn-row">
-          <button type="button" class="btn btn--secondary" data-copy-target="citation-plain" data-copied="{esc(t(lang, 'copied'))}">{esc(t(lang, 'copy'))}</button>
+          <button type="button" class="btn btn--secondary" data-copy-target="citation-plain" data-copied="{esc(t(lang, 'copied'))}" data-copy-error="{esc(copy_error)}">{esc(t(lang, 'copy'))}</button>
         </div>
         <details class="citation-format">
           <summary>{esc(t(lang, "bibtex"))}</summary>
           <pre id="citation-bibtex" class="citation-text">{bibtex}</pre>
-          <div class="btn-row"><button type="button" class="btn btn--secondary" data-copy-target="citation-bibtex" data-copied="{esc(t(lang, 'copied'))}">{esc(t(lang, 'copy'))} {esc(t(lang, "bibtex"))}</button></div>
+          <div class="btn-row"><button type="button" class="btn btn--secondary" data-copy-target="citation-bibtex" data-copied="{esc(t(lang, 'copied'))}" data-copy-error="{esc(copy_error)}">{esc(t(lang, 'copy'))} {esc(t(lang, "bibtex"))}</button></div>
         </details>
         <details class="citation-format">
           <summary>{esc(t(lang, "ris"))}</summary>
           <pre id="citation-ris" class="citation-text">{ris}</pre>
-          <div class="btn-row"><button type="button" class="btn btn--secondary" data-copy-target="citation-ris" data-copied="{esc(t(lang, 'copied'))}">{esc(t(lang, 'copy'))} {esc(t(lang, "ris"))}</button></div>
+          <div class="btn-row"><button type="button" class="btn btn--secondary" data-copy-target="citation-ris" data-copied="{esc(t(lang, 'copied'))}" data-copy-error="{esc(copy_error)}">{esc(t(lang, 'copy'))} {esc(t(lang, "ris"))}</button></div>
         </details>
+        <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
       </div>
     </div>
     <aside class="detail-aside">
       {work_link}
       {related_html}
       <p class="section-note"><a href="{esc(catalog_href)}">{esc(t(lang, 'see_all_essays'))} {esc(group_text)} →</a></p>
-      <p class="section-note"><a href="{root}{p_path(lang, 'essays')}">← {esc(t(lang, 'back_essays'))}</a></p>
     </aside>
   </div>
 </article>
@@ -913,7 +948,7 @@ def render_works_catalog(lang: str) -> None:
             year_label = t(lang, "years") if lang == "en" else "Anni"
             entries.append(f"""<article class="work-entry" id="{esc(w['id'])}">
   <div class="work-entry__cover"><img src="{esc(cover)}" alt="{esc(('Cover of ' if lang == 'en' else 'Copertina di ') + title)}" loading="lazy" width="600" height="900"></div>
-  <div><h3><a href="{esc(detail_href)}">{esc(title)}</a></h3><p class="work-entry__meta">{esc(year_label)}: {esc(work_year(w, lang))}<br>Project Gutenberg: {esc(pgs)}</p><p class="work-entry__desc">{esc(work_desc(w, lang))}</p><p class="work-entry__more"><a href="{esc(detail_href)}">{esc(t(lang, 'work_details'))}</a></p>{work_files_html(w, lang, root)}</div>
+  <div><h3><a href="{esc(detail_href)}">{esc(title)}</a></h3><p class="work-entry__meta">{esc(year_label)}: {esc(work_year(w, lang))}<br>Project Gutenberg: {esc(pgs)}</p><p class="work-entry__desc">{esc(work_desc(w, lang))}</p><p class="work-entry__more"><a class="btn btn--secondary" href="{esc(detail_href)}" aria-label="{esc(('Editions and texts: ' if lang == 'en' else 'Edizioni e testi: ') + title)}">{esc(t(lang, 'work_details'))}</a></p></div>
 </article>""")
         sections.append(f'<section class="group"><div class="container"><h2>{esc(work_group_label(group, lang))}</h2>{"".join(entries)}</div></section>')
     main = f"""
@@ -970,14 +1005,20 @@ def render_essays_catalog(lang: str) -> None:
                 type_label(e, lang), license_label(e, lang), group_label(group, lang),
             ]).lower()
             venue_html = f' · {esc(e.get("venue"))}' if e.get("venue") else ""
+            desc_html = f'<p class="essay__desc">{esc(desc)}</p>' if desc.strip() else ''
             articles.append(f"""<article class="essay" data-slug="{esc(e["slug"])}" data-group="{esc(group)}" data-group-id="{esc(e.get('group_id', ''))}" data-year="{esc(e.get('year', ''))}" data-type="{esc(e.get('type', 'article'))}" data-license="{esc(e.get('license', 'unspecified'))}" data-search="{esc(search_text)}">
   <span class="essay__year">{esc(e.get("year", ""))}</span>
-  <div><h3><a href="{esc(detail_href)}">{esc(title)}</a></h3><p class="essay__byline">{esc(authors)}{venue_html}</p><p class="essay__desc">{esc(desc)}</p><p class="essay__tags"><span class="badge">{esc(type_label(e, lang))}</span><span class="badge">{esc(license_label(e, lang))}</span></p></div>
-  <div class="essay__actions">{reader_file_links(e, lang, root, back="essays")}<br><a href="{esc(detail_href)}">{esc(t(lang, "details"))}</a><span class="essay__license">{esc(license_label(e, lang))}</span></div>
+  <div><h3><a href="{esc(detail_href)}">{esc(title)}</a></h3><p class="essay__byline">{esc(authors)}{venue_html}</p>{desc_html}<p class="essay__tags"><span class="badge">{esc(type_label(e, lang))}</span><span class="badge">{esc(license_label(e, lang))}</span></p></div>
+  <div class="essay__actions">{reader_file_links(e, lang, root, back="essays")}<br><a href="{esc(detail_href)}" aria-label="{esc(t(lang, 'details') + ': ' + title)}">{esc(t(lang, "details"))}</a><span class="essay__license">{esc(license_label(e, lang))}</span></div>
 </article>""")
         sections.append(f'<section class="essay-group" data-group-section="{esc(group)}"><div class="container"><h2>{esc(group_label(group, lang))}</h2>{"".join(articles)}</div></section>')
 
     count_label = t(lang, "one_essay") if total == 1 else f"{total}{t(lang, 'many_essays')}"
+    more_label = "More filters" if lang == "en" else "Altri filtri"
+    reset_label = "Reset filters" if lang == "en" else "Azzera filtri"
+    sorted_label = "Sorted results" if lang == "en" else "Risultati ordinati"
+    empty_reset = "Show all essays" if lang == "en" else "Mostra tutti i saggi"
+    fulltext_label = "Search inside the full text (~7.6 MB, loaded on demand)" if lang == "en" else "Cerca nel testo completo (~7,6 MB, caricato su richiesta)"
     if lang == "en":
         lead_text = f"{number_words(total, 'en').capitalize()} contributions: nineteenth-century reviews, critical studies and contemporary research."
         meta_text = f"{number_words(total, 'en').capitalize()} essays and critical studies on Mary Shelley and her works, in the public domain and open access."
@@ -989,17 +1030,27 @@ def render_essays_catalog(lang: str) -> None:
 <section><div class="container"><form class="filters filters--advanced" role="search" onsubmit="return false">
   <div class="field field--wide"><label for="search">{esc(t(lang, 'search_label'))}</label><input id="search" type="search" placeholder="{esc(t(lang, 'search_placeholder'))}" autocomplete="off"></div>
   <div class="field"><label for="group">{esc(t(lang, 'filter_group'))}</label><select id="group"><option value="">{esc(t(lang, 'all_essays'))} ({total})</option>{group_options}</select></div>
-  <div class="field"><label for="year">{esc(t(lang, 'filter_year'))}</label><select id="year">{year_options}</select></div>
-  <div class="field"><label for="type">{esc(t(lang, 'filter_type'))}</label><select id="type">{type_options}</select></div>
-  <div class="field"><label for="license">{esc(t(lang, 'filter_license'))}</label><select id="license">{license_options}</select></div>
-  <div class="field"><label for="sort">{esc(t(lang, 'sort'))}</label><select id="sort"><option value="">{esc(t(lang, 'sort_catalog'))}</option><option value="year-desc">{esc(t(lang, 'sort_year_desc'))}</option><option value="year-asc">{esc(t(lang, 'sort_year_asc'))}</option><option value="title">{esc(t(lang, 'sort_title'))}</option></select></div>
-  <div class="field field--check"><label class="check"><input id="fulltext" type="checkbox"> {'Search inside the full text' if lang == 'en' else 'Cerca nel testo completo'}</label><span id="fulltext-status" class="field-hint" aria-live="polite"></span></div>
-  <p class="essay-count" id="essay-count" aria-live="polite">{esc(count_label)}</p>
+  <details class="filter-disclosure" id="filter-disclosure">
+    <summary>{esc(more_label)}</summary>
+    <div class="filter-disclosure__grid">
+      <div class="field"><label for="year">{esc(t(lang, 'filter_year'))}</label><select id="year">{year_options}</select></div>
+      <div class="field"><label for="type">{esc(t(lang, 'filter_type'))}</label><select id="type">{type_options}</select></div>
+      <div class="field"><label for="license">{esc(t(lang, 'filter_license'))}</label><select id="license">{license_options}</select></div>
+      <div class="field field--check"><label class="check"><input id="fulltext" type="checkbox"> {esc(fulltext_label)}</label><span id="fulltext-status" class="field-hint" aria-live="polite"></span></div>
+    </div>
+  </details>
+  <div class="field field--sort"><label for="sort">{esc(t(lang, 'sort'))}</label><select id="sort"><option value="">{esc(t(lang, 'sort_catalog'))}</option><option value="year-desc">{esc(t(lang, 'sort_year_desc'))}</option><option value="year-asc">{esc(t(lang, 'sort_year_asc'))}</option><option value="title">{esc(t(lang, 'sort_title'))}</option></select></div>
+  <div class="list-toolbar"><p class="essay-count" id="essay-count" aria-live="polite">{esc(count_label)}</p><button type="button" class="btn btn--secondary btn--small" id="reset-filters">{esc(reset_label)}</button></div>
+  <div id="active-filters" class="active-filters" aria-live="polite"></div>
 </form></div></section>
+<section id="sorted-results" hidden><div class="container"><h2 id="sorted-heading">{esc(sorted_label)}</h2><div id="sorted-list"></div></div></section>
 {"".join(sections)}
-<div class="container"><p class="empty-state" id="empty-state" hidden>{esc(t(lang, "no_results"))}</p></div>
+<div class="container list-footer">
+  <button type="button" class="btn btn--secondary" id="load-more" hidden></button>
+  <div class="empty-state" id="empty-state" hidden><p>{esc(t(lang, "no_results"))}</p><button type="button" class="btn btn--secondary" id="empty-reset">{esc(empty_reset)}</button></div>
+</div>
 """
-    write_page(page_path, shell(lang, f"{t(lang, 'essays')}, Mary Shelley’s World", meta_text, page_path, "essays", main, other_path, scripts=["app.js"]))
+    write_page(page_path, shell(lang, f"{t(lang, 'essays')}, Mary Shelley’s World", meta_text, page_path, "essays", main, other_path, scripts=["app.js?v=3"]))
 
 
 PATHS_DATA = {
@@ -1185,13 +1236,13 @@ def render_home(lang: str) -> None:
         <p class="eyebrow">{'For the curious reader' if lang == 'en' else 'Per il lettore curioso'}</p>
         <h3>{'Start reading' if lang == 'en' else 'Inizia a leggere'}</h3>
         <p>{'A short biography, themes, reading paths and the books to begin with — without assuming you already know the criticism.' if lang == 'en' else 'Una biografia breve, i temi, percorsi di lettura e i libri da cui iniziare — senza dare per scontato che tu conosca già la critica.'}</p>
-        <div class="btn-row"><a class="btn btn--primary" href="{root}{p_path(lang, 'start')}">{esc(t(lang, 'start'))}</a><a class="btn btn--secondary" href="{root}{p_path(lang, 'mary')}">{'Mary Shelley' if lang == 'en' else 'Mary Shelley'}</a></div>
+        <p class="door__links"><a href="{root}{p_path(lang, 'start')}">{esc(t(lang, 'start'))}</a> · <a href="{root}{p_path(lang, 'mary')}">Mary Shelley</a></p>
       </article>
       <article class="door">
         <p class="eyebrow">{'For study and research' if lang == 'en' else 'Per lo studio e la ricerca'}</p>
         <h3>{'Research library' if lang == 'en' else 'Biblioteca di ricerca'}</h3>
         <p>{'Every text, every essay, metadata, DOI, licences and the complete bibliography — built for searching, reading and citing.' if lang == 'en' else 'Tutti i testi, tutti i saggi, metadati, DOI, licenze e la bibliografia completa — pensata per cercare, leggere e citare.'}</p>
-        <div class="btn-row"><a class="btn btn--primary" href="{root}{p_path(lang, 'works')}">{esc(t(lang, 'works'))}</a><a class="btn btn--secondary" href="{root}{p_path(lang, 'essays')}">{esc(t(lang, 'essays'))}</a></div>
+        <p class="door__links"><a href="{root}{p_path(lang, 'works')}">{esc(t(lang, 'works'))}</a> · <a href="{root}{p_path(lang, 'essays')}">{esc(t(lang, 'essays'))}</a></p>
       </article>
     </div>
   </div>
@@ -1221,11 +1272,10 @@ def render_home(lang: str) -> None:
       <div class="hero__actions">
         <a class="btn btn--primary" href="{root}{p_path(lang, 'start')}">{esc(t(lang, 'start'))}</a>
         <a class="btn btn--secondary" href="{root}{p_path(lang, 'works')}">{'Browse the works' if lang == 'en' else 'Sfoglia le opere'}</a>
-        <a class="btn btn--secondary" href="{root}{p_path(lang, 'essays')}">{'Search the essays' if lang == 'en' else 'Cerca tra i saggi'}</a>
       </div>
     </div>
     <figure class="hero__figure">
-      <span class="plate"><img src="{root}assets/covers/PG41445.jpg" alt="{'The works: Frankenstein, 1818' if lang == 'en' else 'Le opere: Frankenstein, 1818'}" width="600" height="900" fetchpriority="high"></span>
+      <span class="plate"><img src="{root}assets/covers/PG41445.jpg" alt="{'Front cover of the 1818 Project Gutenberg edition of Frankenstein; or, The Modern Prometheus' if lang == 'en' else 'Copertina dell’edizione Project Gutenberg 1818 di Frankenstein; or, The Modern Prometheus'}" width="600" height="900" fetchpriority="high"></span>
       <figcaption>{'Frankenstein, 1818 edition. Cover of the Project Gutenberg eBook 41445.' if lang == 'en' else 'Frankenstein, edizione 1818. Copertina dell’edizione Project Gutenberg, eBook 41445.'}</figcaption>
     </figure>
   </div>
@@ -1233,7 +1283,7 @@ def render_home(lang: str) -> None:
 {doors}
 <section class="section" id="paths">
   <div class="container">
-    <div class="section__head"><h2>{'Where to begin' if lang == 'en' else 'Da dove iniziare'}</h2><a class="section__link" href="{root}{p_path(lang, 'start')}">{esc(t(lang, 'start'))}</a></div>
+    <div class="section__head"><h2>{'Where to begin' if lang == 'en' else 'Da dove iniziare'}</h2></div>
     {render_paths(lang, root, limit=4)}
   </div>
 </section>
@@ -1266,9 +1316,14 @@ def render_start(lang: str) -> None:
     other = other_lang(lang)
     other_path = p_path(other, "start")
     bio_html = "".join(f"<p>{esc(x)}</p>" for x in BIO_SHORT[lang])
-    themes_html = "".join(f'<article class="theme-card"><h3>{esc(a)}</h3><p>{esc(b)}</p></article>' for a, b in THEMES[lang])
+    theme_links = ["work:frankenstein", "group:Frankenstein", "work:valperga", "work:mathilda", "work:mathilda", "work:sixweeks"]
+    themes_html = "".join(
+        f'<a class="theme-card" href="{esc(resolve_path_spec(theme_links[i], lang, root))}"><h3>{esc(a)}</h3><p>{esc(b)}</p></a>'
+        for i, (a, b) in enumerate(THEMES[lang])
+    )
     editions = t(lang, "frankenstein_note")
     frankenstein_href = root + work_url(lang, "frankenstein")
+    editions_title = "The editions of Frankenstein" if lang == "en" else "Le edizioni di Frankenstein"
     main = f"""
 <section class="page-head"><div class="container"><h1>{'Start here' if lang == 'en' else 'Inizia da qui'}</h1><p class="lead">{'A guided way into Mary Shelley’s world: who she was, what to read first, and how to follow the threads.' if lang == 'en' else 'Una porta d’ingresso guidata nel mondo di Mary Shelley: chi era, cosa leggere per primo e come seguire i fili.'}</p></div></section>
 <section class="section">
@@ -1286,7 +1341,7 @@ def render_start(lang: str) -> None:
 </section>
 <section class="section">
   <div class="container prose-wide">
-    <h2>{esc(t(lang, 'editions_note_title'))}</h2>
+    <h2>{esc(editions_title)}</h2>
     <p>{esc(editions)}</p>
     <p class="section-note"><a href="{esc(frankenstein_href)}">{'Open the Frankenstein page' if lang == 'en' else 'Apri la pagina di Frankenstein'} →</a></p>
   </div>
@@ -1359,13 +1414,13 @@ def render_about(lang: str) -> None:
     <p>The library currently contains {len(WORKS)} work entries in {volumes} volumes, {total} catalogue essays and reviews, a full bibliography adapted from Wikipedia, and EPUB, plain-text and PDF readers. Essays are listed with authors, year, venue, type, licence, DOI where available and a dedicated page.</p>
     <h2>Sources</h2>
     <p>Primary texts come from Project Gutenberg; essays and reviews come from public-domain archives, open-access journals and repositories; bibliographic data are checked against OpenAlex, Wikisource, the Internet Archive and Wikipedia. Every source and licence is recorded in the catalogue and manifests.</p>
-    <h2>How the catalogue is built</h2>
-    <p>The JSON files in <code>data/</code> are the source of truth. A normalization script resolves file paths, deduplicates records that share an identifier and the same title, normalizes licence and type values, and assigns stable URL slugs. A build script generates the bilingual pages and validates local links and file references. Full-text search uses a compressed index generated from the local PDF, EPUB and TXT files.</p>
+    <h2>How sources are checked</h2>
+    <p>Each text is stored locally and linked from a work or essay record. Records are checked for missing files, duplicate entries, clear licences and consistent metadata before the pages are published; the catalogue is regenerated whenever new material is added. Full-text search covers the local PDF, EPUB and TXT files.</p>
     <h2>Licences and reuse</h2>
-    <p>The site code is released under the MIT licence. Project Gutenberg texts remain under their Project Gutenberg licence; public-domain texts are free of copyright; open-access essays keep the licence recorded for each item; the Wikipedia bibliography is CC BY-SA 4.0. See <a href="{root}CONTENT-LICENSES.md">CONTENT-LICENSES.md</a> for details.</p>
+    <p>The site code is released under the MIT licence. Project Gutenberg texts remain under their Project Gutenberg licence; public-domain texts are free of copyright; open-access essays keep the licence recorded for each item (for example CC BY, CC BY-SA or CC BY-NC); the Wikipedia bibliography is CC BY-SA 4.0. The licence for every essay is shown on its page and recorded in the catalogue manifest.</p>
     <h2>How to cite the site</h2>
-    <pre class="citation-text">Mary Shelley’s World: works, essays and bibliography. Edited by the project, 2026. Available at this site (accessed {date_label(lang)}).</pre>
-    <p>Each work and essay page includes its own citation tools: copy the formatted citation, or export BibTeX and RIS.</p>
+    <pre class="citation-text">Mary Shelley’s World: works, essays and bibliography. 2026. Available at {SITE_URL}/ (accessed {date_label(lang)}).</pre>
+    <p>Each essay page includes citation tools (plain text, BibTeX and RIS) and the reader context offers a quick citation for the text being read.</p>
     <h2>Metrics and privacy</h2>
     <p>The site does not use cookies, advertising or third-party tracking. A small optional instrumentation script records anonymous interaction events only when a metrics endpoint is configured by the site owner: first click on a text, path clicks, searches with no results, and citation copies. Without an endpoint, events remain local and are not transmitted anywhere.</p>
     <p class="section-note"><a href="{root}{p_path(lang, 'start')}">Start here</a> · <a href="{root}{p_path(lang, 'works')}">Works</a> · <a href="{root}{p_path(lang, 'essays')}">Essays</a> · <a href="{root}{p_path(lang, 'bib')}">Bibliography</a></p>
@@ -1385,13 +1440,13 @@ def render_about(lang: str) -> None:
     <p>La biblioteca contiene attualmente {len(WORKS)} opere in {volumes} volumi, {total} voci di catalogo tra saggi e recensioni, una bibliografia completa adattata da Wikipedia e lettori per EPUB, testo semplice e PDF. Ogni saggio è indicizzato con autori, anno, sede, tipo, licenza, DOI quando disponibile e una pagina dedicata.</p>
     <h2>Fonti</h2>
     <p>I testi principali provengono da Project Gutenberg; saggi e recensioni da archivi di pubblico dominio, riviste open access e repository; i dati bibliografici sono verificati su OpenAlex, Wikisource, Internet Archive e Wikipedia. Ogni fonte e licenza è registrata nel catalogo e nei manifest.</p>
-    <h2>Come è costruito il catalogo</h2>
-    <p>I file JSON in <code>data/</code> sono la fonte di verità. Uno script di normalizzazione risolve i percorsi dei file, elimina i duplicati che condividono identificativo e titolo, normalizza licenze e tipi e assegna slug URL stabili. Uno script di build genera le pagine bilingui e verifica link locali e riferimenti ai file. La ricerca nel testo completo usa un indice compresso generato dai PDF, EPUB e TXT locali.</p>
+    <h2>Come vengono verificate le fonti</h2>
+    <p>Ogni testo è conservato localmente e collegato a una scheda opera o saggio. Prima della pubblicazione le schede vengono controllate per file mancanti, duplicati, licenze chiare e metadati coerenti; il catalogo viene rigenerato quando arrivano nuovi materiali. La ricerca nel testo completo copre i PDF, gli EPUB e i TXT locali.</p>
     <h2>Licenze e riuso</h2>
-    <p>Il codice del sito è rilasciato con licenza MIT. I testi di Project Gutenberg restano sotto la licenza di Project Gutenberg; i testi di pubblico dominio sono liberi da copyright; gli articoli open access mantengono la licenza registrata per ciascuna voce; la bibliografia da Wikipedia è CC BY-SA 4.0. Dettagli in <a href="{root}CONTENT-LICENSES.md">CONTENT-LICENSES.md</a>.</p>
+    <p>Il codice del sito è rilasciato con licenza MIT. I testi di Project Gutenberg restano sotto la licenza di Project Gutenberg; i testi di pubblico dominio sono liberi da copyright; gli articoli open access mantengono la licenza registrata per ciascuna voce (per esempio CC BY, CC BY-SA o CC BY-NC); la bibliografia da Wikipedia è CC BY-SA 4.0. La licenza di ogni saggio è indicata nella sua pagina e registrata nel manifest del catalogo.</p>
     <h2>Come citare il sito</h2>
-    <pre class="citation-text">Mary Shelley’s World: opere, saggi e bibliografia. A cura del progetto, 2026. Disponibile su questo sito (accesso in data {date_label(lang)}).</pre>
-    <p>Ogni pagina opera e ogni pagina saggio include strumenti di citazione: copia della citazione formattata ed export BibTeX e RIS.</p>
+    <pre class="citation-text">Mary Shelley’s World: opere, saggi e bibliografia. 2026. Disponibile su {SITE_URL}/ (accesso in data {date_label(lang)}).</pre>
+    <p>Ogni pagina saggio include strumenti di citazione (testo semplice, BibTeX e RIS) e il contesto del lettore offre una citazione rapida per il testo in lettura.</p>
     <h2>Metriche e privacy</h2>
     <p>Il sito non usa cookie, pubblicità né tracciamento di terze parti. Un piccolo script di strumentazione opzionale registra eventi anonimi solo se il gestore del sito configura un endpoint: primo click su un testo, click sui percorsi, ricerche senza risultati e copia di citazioni. Senza endpoint gli eventi restano locali e non vengono trasmessi.</p>
     <p class="section-note"><a href="{root}{p_path(lang, 'start')}">Inizia da qui</a> · <a href="{root}{p_path(lang, 'works')}">Opere</a> · <a href="{root}{p_path(lang, 'essays')}">Saggi</a> · <a href="{root}{p_path(lang, 'bib')}">Bibliografia</a></p>
@@ -1508,6 +1563,7 @@ def clean_bibliography() -> None:
                     "<h3>Recensioni e studi ottocento (public domain)</h3>": "<h3>Nineteenth-century reviews and studies (public domain)</h3>",
                     "<h3>Opere correlate e contesto (Project Gutenberg / public domain)</h3>": "<h3>Related works and context (Project Gutenberg / public domain)</h3>",
                     "<h3>Studi knarf / Victorian Web (public domain)</h3>": "<h3>knarf / Victorian Web studies (public domain)</h3>",
+                    "<th>Tipo</th>": "<th>Type</th>",
                     "<p>Questa sezione raccoglie le principali risorse critiche, edizioni annotate e studi open access dedicati a <em>Frankenstein; or, The Modern Prometheus</em> (1818/1831), organizzati per tipologia.</p>": "<p>This section gathers the main critical resources, annotated editions and open-access studies on <em>Frankenstein; or, The Modern Prometheus</em> (1818/1831), organised by type.</p>",
                     "<p>Questa sezione raccoglie le principali risorse critiche, edizioni annotate e studi open access dedicati a <em>The Last Man</em> (1826), il romanzo apocalittico di Mary Shelley, organizzati per tipologia.</p>": "<p>This section gathers the main critical resources, annotated editions and open-access studies on <em>The Last Man</em> (1826), Mary Shelley’s apocalyptic novel, organised by type.</p>",
                     "<th>Titolo</th>": "<th>Title</th>",
@@ -1523,6 +1579,39 @@ def clean_bibliography() -> None:
                 for a, b in replacements.items():
                     tail = tail.replace(a, b)
                 text = head + tail
+            # Idempotent pass for strings that may remain after the first translation.
+            for a, b in {
+                "<h3>Recensioni e studi ottocenteschi (public domain)</h3>": "<h3>Nineteenth-century reviews and studies (public domain)</h3>",
+                "<th>Tipo</th>": "<th>Type</th>",
+                "<th>Fonte</th>": "<th>Source</th>",
+                ">Leggi online<": ">Read online<",
+            }.items():
+                text = text.replace(a, b)
+        text = re.sub(r"\.\.</li>", ".</li>", text)
+        # Add a jump index to the bibliography sections (idempotent).
+        if 'class="biblio-toc"' not in text:
+            start = text.find('<section class="biblio">')
+            end = text.find('<p class="biblio__source">', start) if start >= 0 else -1
+            if start >= 0 and end > start:
+                chunk = text[start:end]
+                headings = list(re.finditer(r"<h2>(.*?)</h2>", chunk, flags=re.S))
+                toc_entries = []
+                for idx, match in enumerate(headings):
+                    raw = re.sub(r"<[^>]+>", "", match.group(1))
+                    raw = html.unescape(raw).strip()
+                    anchor = "section-" + re.sub(r"[^a-z0-9]+", "-", raw.lower()).strip("-")
+                    chunk = chunk.replace(match.group(0), f'<h2 id="{anchor}">{match.group(1)}</h2>', 1)
+                    toc_entries.append((anchor, raw))
+                if toc_entries:
+                    toc_label = "Contents" if lang == "en" else "Indice"
+                    toc_html = f'<nav class="biblio-toc" aria-label="{toc_label}"><p class="biblio-toc__label">{toc_label}</p><ul>' + "".join(
+                        f'<li><a href="#{a}">{esc(label)}</a></li>' for a, label in toc_entries
+                    ) + '</ul></nav>\n'
+                    marker = '<div class="container">'
+                    pos = chunk.find(marker)
+                    if pos >= 0:
+                        chunk = chunk[:pos + len(marker)] + "\n" + toc_html + chunk[pos + len(marker):]
+                    text = text[:start] + chunk + text[end:]
         # Update nav + footer start link, preserving the rest of the page.
         active = "bib"
         nav = f'<nav class="nav" aria-label="{esc(t(lang, "nav_label"))}"><a href="{root}{p_path(lang, "start")}">{esc(t(lang, "nav_start"))}</a><a href="{root}{p_path(lang, "works")}">{esc(t(lang, "nav_works"))}</a><a href="{root}{p_path(lang, "essays")}">{esc(t(lang, "nav_essays"))}</a><a href="{root}{p_path(lang, "bib")}" aria-current="page">{esc(t(lang, "nav_bib"))}</a><a class="nav__lang" href="{root}{p_path("en" if lang == "it" else "it", "bib")}" hreflang="{other_lang(lang)}" lang="{other_lang(lang)}">{esc(t(lang, "lang_link"))}</a></nav>'

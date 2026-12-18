@@ -48,13 +48,13 @@
     <p>The library currently contains 15 work entries in 28 volumes, 232 catalogue essays and reviews, a full bibliography adapted from Wikipedia, and EPUB, plain-text and PDF readers. Essays are listed with authors, year, venue, type, licence, DOI where available and a dedicated page.</p>
     <h2>Sources</h2>
     <p>Primary texts come from Project Gutenberg; essays and reviews come from public-domain archives, open-access journals and repositories; bibliographic data are checked against OpenAlex, Wikisource, the Internet Archive and Wikipedia. Every source and licence is recorded in the catalogue and manifests.</p>
-    <h2>How the catalogue is built</h2>
-    <p>The JSON files in <code>data/</code> are the source of truth. A normalization script resolves file paths, deduplicates records that share an identifier and the same title, normalizes licence and type values, and assigns stable URL slugs. A build script generates the bilingual pages and validates local links and file references. Full-text search uses a compressed index generated from the local PDF, EPUB and TXT files.</p>
+    <h2>How sources are checked</h2>
+    <p>Each text is stored locally and linked from a work or essay record. Records are checked for missing files, duplicate entries, clear licences and consistent metadata before the pages are published; the catalogue is regenerated whenever new material is added. Full-text search covers the local PDF, EPUB and TXT files.</p>
     <h2>Licences and reuse</h2>
-    <p>The site code is released under the MIT licence. Project Gutenberg texts remain under their Project Gutenberg licence; public-domain texts are free of copyright; open-access essays keep the licence recorded for each item; the Wikipedia bibliography is CC BY-SA 4.0. See <a href="../CONTENT-LICENSES.md">CONTENT-LICENSES.md</a> for details.</p>
+    <p>The site code is released under the MIT licence. Project Gutenberg texts remain under their Project Gutenberg licence; public-domain texts are free of copyright; open-access essays keep the licence recorded for each item (for example CC BY, CC BY-SA or CC BY-NC); the Wikipedia bibliography is CC BY-SA 4.0. The licence for every essay is shown on its page and recorded in the catalogue manifest.</p>
     <h2>How to cite the site</h2>
-    <pre class="citation-text">Mary Shelley’s World: works, essays and bibliography. Edited by the project, 2026. Available at this site (accessed 18 December 2026).</pre>
-    <p>Each work and essay page includes its own citation tools: copy the formatted citation, or export BibTeX and RIS.</p>
+    <pre class="citation-text">Mary Shelley’s World: works, essays and bibliography. 2026. Available at https://mary-shelleys-world.pages.dev/ (accessed 18 December 2026).</pre>
+    <p>Each essay page includes citation tools (plain text, BibTeX and RIS) and the reader context offers a quick citation for the text being read.</p>
     <h2>Metrics and privacy</h2>
     <p>The site does not use cookies, advertising or third-party tracking. A small optional instrumentation script records anonymous interaction events only when a metrics endpoint is configured by the site owner: first click on a text, path clicks, searches with no results, and citation copies. Without an endpoint, events remain local and are not transmitted anywhere.</p>
     <p class="section-note"><a href="../start/index.html">Start here</a> · <a href="../works.html">Works</a> · <a href="../essays.html">Essays</a> · <a href="../bibliography.html">Bibliography</a></p>

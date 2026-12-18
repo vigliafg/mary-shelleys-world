@@ -20,8 +20,8 @@
   const otherReader = body.dataset.otherReader || '';
 
   const L = lang === 'it'
-    ? { page: 'Pagina', chapter: 'Capitolo', of: 'di', words: 'parole', loading: 'Caricamento…', error: 'Impossibile aprire questo documento.', fileError: 'Il browser blocca l\'accesso ai file locali. Apri il sito via HTTP, per esempio http://p4.local:8099/ o l\'indirizzo Cloudflare Pages.', backWorks: 'Torna alle opere', backEssays: 'Torna ai saggi', backBibliography: 'Torna alla bibliografia', openPdf: 'Se il PDF non compare, aprilo in una nuova scheda.', workPage: 'Scheda opera', switchEdition: 'Cambia edizione', cite: 'Come citare questo testo', copy: 'Copia', copied: 'Copiato', italian: 'it' }
-    : { page: 'Page', chapter: 'Chapter', of: 'of', words: 'words', loading: 'Loading…', error: 'This document could not be opened.', fileError: 'The browser blocks local file access. Open the site over HTTP, for example http://p4.local:8099/ or the Cloudflare Pages address.', backWorks: 'Back to the works', backEssays: 'Back to the essays', backBibliography: 'Back to the bibliography', openPdf: 'If the PDF does not appear, open it in a new tab.', workPage: 'Work page', switchEdition: 'Switch edition', cite: 'How to cite this text', copy: 'Copy', copied: 'Copied', italian: 'it' };
+    ? { page: 'Pagina', chapter: 'Capitolo', of: 'di', words: 'parole', loading: 'Caricamento…', error: 'Impossibile aprire questo documento. Scarica il file o torna indietro.', fileError: 'Il browser blocca l\'accesso ai file locali. Apri il sito via HTTP, dalla versione online o da un server locale.', backWorks: 'Torna alle opere', backEssays: 'Torna ai saggi', backBibliography: 'Torna alla bibliografia', openPdf: 'Se il PDF non compare, aprilo in una nuova scheda.', workPage: 'Scheda opera', switchEdition: 'Cambia edizione', cite: 'Come citare questo testo', copy: 'Copia', copied: 'Copiato', copyError: 'Copia non riuscita: seleziona il testo e copialo manualmente.', searchPdf: 'Cerca nella pagina', noMatches: 'nessuna occorrenza', matches: 'occorrenze', italian: 'it' }
+    : { page: 'Page', chapter: 'Chapter', of: 'of', words: 'words', loading: 'Loading…', error: 'This document could not be opened. Try downloading the file or go back.', fileError: 'The browser blocks local file access. Open the site over HTTP, from the live site or a local server.', backWorks: 'Back to the works', backEssays: 'Back to the essays', backBibliography: 'Back to the bibliography', openPdf: 'If the PDF does not appear, open it in a new tab.', workPage: 'Work page', switchEdition: 'Switch edition', cite: 'How to cite this text', copy: 'Copy', copied: 'Copied', copyError: 'Copy failed — select the text and copy it manually.', searchPdf: 'Search in page', noMatches: 'no matches', matches: 'matches', italian: 'it' };
 
   const escHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -49,7 +49,7 @@
 
   const fail = (msg) => {
     status.hidden = false;
-    status.textContent = L.error + (msg ? ' ' + msg : '');
+    status.textContent = msg || L.error;
   };
 
   const renderContext = () => {
@@ -89,6 +89,7 @@
         <div class="reader-cite__box">
           <span id="reader-cite-text">${escHtml(cite)}</span>
           <button type="button" class="btn btn--secondary" id="reader-cite-copy">${L.copy}</button>
+          <span id="reader-cite-status" class="visually-hidden" role="status" aria-live="polite"></span>
         </div>
       </details>`;
     contextEl.hidden = false;
@@ -110,9 +111,14 @@
           }
           const original = copyBtn.textContent;
           copyBtn.textContent = L.copied;
+          const statusEl = document.getElementById('reader-cite-status');
+          if (statusEl) statusEl.textContent = L.copied;
           if (window.msTrack) window.msTrack('reader_cite', { work, edition });
           setTimeout(() => { copyBtn.textContent = original; }, 1800);
-        } catch (error) {}
+        } catch (error) {
+          const statusEl = document.getElementById('reader-cite-status');
+          if (statusEl) statusEl.textContent = L.copyError;
+        }
       });
     }
   };
@@ -211,10 +217,34 @@
     const pdf = await pdfjsLib.getDocument(url).promise;
     const wrap = document.createElement('div');
     wrap.className = 'pdf-viewer';
+    wrap.setAttribute('role', 'document');
+    const pageWrap = document.createElement('div');
+    pageWrap.className = 'pdf-page-wrap';
     const canvas = document.createElement('canvas');
     canvas.className = 'pdf-page';
-    wrap.appendChild(canvas);
+    canvas.setAttribute('aria-hidden', 'true');
+    const textLayer = document.createElement('div');
+    textLayer.className = 'pdf-text-layer';
+    pageWrap.appendChild(canvas);
+    pageWrap.appendChild(textLayer);
+    wrap.appendChild(pageWrap);
     viewer.appendChild(wrap);
+
+    // Search control for the current page text layer.
+    const searchBox = document.createElement('span');
+    searchBox.className = 'pdf-page-search';
+    const searchInput = document.createElement('input');
+    searchInput.type = 'search';
+    searchInput.placeholder = L.searchPdf;
+    searchInput.setAttribute('aria-label', L.searchPdf);
+    const searchStatus = document.createElement('span');
+    searchStatus.className = 'reader-info';
+    searchStatus.setAttribute('role', 'status');
+    searchStatus.setAttribute('aria-live', 'polite');
+    searchBox.append(searchInput, searchStatus);
+    const toolbar = document.querySelector('.reader-toolbar');
+    if (toolbar) toolbar.appendChild(searchBox);
+
     let pageNumber = 1;
     let mode = 'fit';
     let zoom = 1.2;
@@ -245,10 +275,40 @@
       renderTask = page.render({ canvasContext: ctx, viewport });
       await renderTask.promise;
       renderTask = null;
+      try {
+        const textContent = await page.getTextContent();
+        textLayer.innerHTML = '';
+        textLayer.style.width = Math.floor(viewport.width) + 'px';
+        textLayer.style.height = Math.floor(viewport.height) + 'px';
+        textLayer.style.setProperty('--scale-factor', String(scale));
+        if (pdfjsLib.renderTextLayer) {
+          const textTask = pdfjsLib.renderTextLayer({ textContentSource: textContent, container: textLayer, viewport, textDivs: [] });
+          await textTask.promise;
+        }
+        applyPdfSearch();
+      } catch (textError) {
+        console.warn('PDF text layer unavailable', textError);
+      }
       setInfo(L.page + ' ' + pageNumber + ' ' + L.of + ' ' + pdf.numPages);
       if (zoomLevel) zoomLevel.textContent = Math.round(scale * 100) + '%';
       status.hidden = true;
     };
+
+    const applyPdfSearch = () => {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      const spans = Array.from(textLayer.querySelectorAll('span'));
+      let matches = 0;
+      spans.forEach((span) => {
+        span.classList.remove('pdf-search-hit');
+        if (!query) return;
+        if ((span.textContent || '').toLowerCase().includes(query)) {
+          span.classList.add('pdf-search-hit');
+          matches += 1;
+        }
+      });
+      searchStatus.textContent = query ? (matches ? matches + ' ' + L.matches : L.noMatches) : '';
+    };
+    searchInput.addEventListener('input', applyPdfSearch);
 
     const go = async (delta) => {
       const n = pageNumber + delta;
@@ -485,7 +545,7 @@
     });
     rendition.on('error', (err) => {
       console.error('EPUB rendition error', err);
-      fail(err && err.message ? '(' + err.message + ')' : '');
+      fail('');
     });
 
     await rendition.display();
@@ -498,8 +558,9 @@
       else if (type === 'pdf') await loadPdf();
       else await loadEpub();
     } catch (err) {
+      console.error('Reader error', err);
       if (location.protocol === 'file:') fail(L.fileError);
-      else fail(err && err.message ? '(' + err.message + ')' : '');
+      else fail('');
     }
   })();
 })();

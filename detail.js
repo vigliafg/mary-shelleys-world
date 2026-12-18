@@ -23,13 +23,17 @@
       const target = document.getElementById(button.dataset.copyTarget || '');
       if (!target) return;
       const original = button.textContent;
+      const status = document.getElementById('copy-status');
       try {
         await copyText(target.textContent);
-        button.textContent = button.dataset.copied || 'Copied';
+        const message = button.dataset.copied || 'Copied';
+        button.textContent = message;
+        if (status) status.textContent = message;
         const slug = document.querySelector('.detail-article')?.dataset.slug || '';
         if (window.msTrack) window.msTrack('essay_cite', { slug, format: target.id });
       } catch (error) {
-        button.textContent = '—';
+        button.textContent = original;
+        if (status) status.textContent = button.dataset.copyError || 'Copy failed — select the text and copy it manually.';
       }
       setTimeout(() => { button.textContent = original; }, 1800);
     });

@@ -52,6 +52,7 @@ in quel caso un visualizzatore di testo di riserva.
 python3 tools/normalize_data.py
 python3 tools/build_fulltext.py
 python3 tools/build_site.py
+python3 tools/polish_reading_pages.py
 ```
 
 `tools/build_site.py` rigenera le pagine da `data/*.json` e verifica che i file, i link locali, i percorsi di lettura e i dossier critici siano validi. La ricerca full-text usa `data/fulltext.json.gz` (indice compresso dei PDF/EPUB/TXT locali, con fallback OCR per i PDF scansionati e cache in `data/ocr/`) e si attiva dal catalogo saggi. Le traduzioni italiane degli abstract sono in `data/abstract_translations_it.json` (per slug); `tools/translate_abstracts.py` completa le voci mancanti ed è rieseguibile. I testi prodotti sono bozze da revisionare editorialmente. I percorsi sono in `data/paths.json`, le selezioni critiche per opera in `data/dossiers.json`. `metrics.js` registra eventi anonimi solo se viene configurato `window.MS_METRICS_ENDPOINT`; nessun cookie o tracker di terze parti. Schema eventi e report suggeriti in `METRICS.md`.

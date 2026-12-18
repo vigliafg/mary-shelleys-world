@@ -37,9 +37,8 @@ def main() -> None:
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for page in pages:
         rel = page.relative_to(ROOT).as_posix()
-        url = base + "/" + rel
-        if rel.endswith("index.html"):
-            url = base + "/" + rel[: -len("index.html")]
+        clean = rel[:-len("index.html")] if rel.endswith("index.html") else rel[:-len(".html")] if rel.endswith(".html") else rel
+        url = base + "/" + clean
         lines.append("  <url><loc>" + url + "</loc></url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")

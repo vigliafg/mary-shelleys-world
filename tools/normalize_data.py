@@ -101,6 +101,12 @@ def main() -> None:
     changed_types = 0
 
     for item in essays:
+        # Drop repository cover-page / metadata boilerplate that is not an abstract.
+        noise_markers = ("HAL Id:", "HAL is a multi-disciplinary", "e-Publications@", "ePublications@", "e-ISSN:", "SVEN ANDERS JOHANSSON")
+        for field in ("desc_en", "desc_it", "desc"):
+            value = item.get(field) or ""
+            if any(marker in value for marker in noise_markers):
+                item[field] = ""
         # Correct a DOI collision found during Phase 2 review: the Leaves DOI
         # belongs to Clément Hummel (2020), not to Hageman's Excursions article.
         if item.get("authors") == "Andrew C. Hageman" and item.get("title", "").startswith("Dismembering the Cautionary"):
