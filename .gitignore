@@ -7,3 +7,4 @@ _test_*
 .wrangler/
 __pycache__/
 *.pyc
+documenti/saggi/_scartati/

@@ -7,7 +7,7 @@ lives under `it/`.
 ## What is here
 
 - **15 works in 28 volumes**, from Project Gutenberg, in EPUB and plain text.
-- **197 essays and reviews**, in the public domain or open access (catalogue deduplicated).
+- **232 essays and reviews**, in the public domain or open access (catalogue deduplicated).
 - **Full-text search** over the local PDF/EPUB/TXT files, enabled on demand from the essays catalogue, with highlighted snippets.
 - **Critical dossiers** for each work, reading paths, citation export (plain text, BibTeX, RIS) and a method page.
 - **In-browser readers** for EPUB, TXT and PDF files, with a table of contents for EPUB, font-size controls, PDF zoom controls and a fixed reader toolbar. TXT files open as static HTML reading pages, split into paragraph chunks for fast scrolling; they work also from `file://`.
@@ -26,7 +26,7 @@ them.
 | `mary-shelley/index.html` | `it/mary-shelley/index.html` | Mary Shelley: biography, timeline, people and places |
 | `works.html` | `it/opere.html` | The works, 28 volumes |
 | `works/<id>/index.html` | `it/opere/<id>/index.html` | Work pages: editions, texts, critical resources |
-| `essays.html` | `it/saggi.html` | The 197 essays, with advanced filters |
+| `essays.html` | `it/saggi.html` | The 232 essays, with advanced filters |
 | `essays/<slug>/index.html` | `it/saggi/<slug>/index.html` | Essay pages: abstract, metadata, DOI, licence, citation |
 | `bibliography.html` | `it/bibliografia.html` | Full bibliography |
 | `about/index.html` | `it/metodo/index.html` | About, sources, licences, metrics and privacy |
@@ -115,7 +115,7 @@ SITE_URL=https://your-domain.example python3 tools/build_sitemap.py
 │   └── vendor/pdfjs/           PDF.js viewer
 ├── documenti/
 │   ├── opere/                  28 EPUB + 28 TXT
-│   ├── saggi/                  153 PDF + manifests + checksums
+│   ├── saggi/                  essays (PDF and EPUB) + manifests + checksums
 │   ├── metadata/               30 RDF records
 │   └── wikipedia/              bibliography source
 ├── data/                       works.json, essays.json, paths.json, dossiers.json, fulltext.json.gz, ocr/

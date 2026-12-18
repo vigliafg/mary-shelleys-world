@@ -13,7 +13,7 @@ italiana completa è nella cartella `it/`.
 | `mary-shelley/index.html` | `it/mary-shelley/index.html` | Mary Shelley: biografia, cronologia, persone e luoghi |
 | `works.html` | `it/opere.html` | Le opere, 28 volumi |
 | `works/<id>/index.html` | `it/opere/<id>/index.html` | Pagine opera: edizioni, testi, risorse critiche |
-| `essays.html` | `it/saggi.html` | I 197 saggi, con filtri avanzati |
+| `essays.html` | `it/saggi.html` | I 232 saggi, con filtri avanzati |
 | `essays/<slug>/index.html` | `it/saggi/<slug>/index.html` | Pagine saggio: abstract, metadati, DOI, licenza, citazione |
 | `bibliography.html` | `it/bibliografia.html` | Bibliografia completa |
 | `about/index.html` | `it/metodo/index.html` | Progetto, fonti, licenze, metriche e privacy |
@@ -40,7 +40,7 @@ in quel caso un visualizzatore di testo di riserva.
 ## Documenti
 
 - `documenti/opere/` — 28 EPUB e 28 TXT da Project Gutenberg
-- `documenti/saggi/` — 197 voci di catalogo (pubblico dominio e accesso aperto)
+- `documenti/saggi/` — 232 voci di catalogo (pubblico dominio e accesso aperto)
 - `documenti/metadata/` — 30 record RDF di Project Gutenberg
 - `documenti/wikipedia/` — bibliografia in Markdown e wikitext
 - `documenti/saggi/manifest-completo.csv` — metadati, DOI, licenze, SHA-256
@@ -71,4 +71,4 @@ liberi da copyright; gli articoli open access conservano la licenza indicata nel
 manifest. La bibliografia Wikipedia è CC BY-SA 4.0. Dettagli in
 `CONTENT-LICENSES.md`.
 
-Aggiornato l'8 dicembre 2026.
+Aggiornato il 18 dicembre 2026.

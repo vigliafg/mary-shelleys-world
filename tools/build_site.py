@@ -63,8 +63,11 @@ ESSAY_GROUP_ORDER = [
     "Mathilda",
     "Lodore",
     "Perkin Warbeck",
+    "Falkner",
     "Proserpine e Midas",
     "History of a Six Weeks' Tour",
+    "Rambles in Germany and Italy",
+    "Tales and Stories",
     "Studi generali",
 ]
 
@@ -78,8 +81,11 @@ ESSAY_GROUP_EN = {
     "Mathilda": "Mathilda",
     "Lodore": "Lodore",
     "Perkin Warbeck": "Perkin Warbeck",
+    "Falkner": "Falkner",
     "Proserpine e Midas": "Proserpine and Midas",
     "History of a Six Weeks' Tour": "History of a Six Weeks’ Tour",
+    "Rambles in Germany and Italy": "Rambles in Germany and Italy",
+    "Tales and Stories": "Tales and Stories",
     "Studi generali": "General studies",
 }
 
@@ -90,8 +96,11 @@ WORK_ESSAY_GROUP = {
     "mathilda": "Mathilda",
     "lodore": "Lodore",
     "perkin": "Perkin Warbeck",
+    "falkner": "Falkner",
     "proserpine": "Proserpine e Midas",
     "sixweeks": "History of a Six Weeks' Tour",
+    "rambles": "Rambles in Germany and Italy",
+    "tales": "Tales and Stories",
 }
 
 GROUP_WORK = {v: k for k, v in WORK_ESSAY_GROUP.items()}
@@ -114,6 +123,7 @@ TYPE_LABELS = {
         "novella": "Novella",
         "drama": "Drama",
         "pamphlet": "Pamphlet",
+        "thesis": "Thesis",
     },
     "it": {
         "article": "Articolo",
@@ -132,6 +142,7 @@ TYPE_LABELS = {
         "novella": "Novella",
         "drama": "Dramma",
         "pamphlet": "Pamphlet",
+        "thesis": "Tesi",
     },
 }
 
@@ -176,7 +187,7 @@ UI = {
         "footer_line": "The works, reviews and critical studies of Mary Wollstonecraft Shelley, gathered in a digital library.",
         "footer_sections": "Sections",
         "footer_sources": "Sources",
-        "footer_legal": "Covers: Project Gutenberg editions, public domain. Essays: public domain and open access, with licences recorded in the catalogue. The bibliography follows Wikipedia’s “Mary Shelley bibliography”, CC BY-SA 4.0. Updated 8 December 2026.",
+        "footer_legal": "Covers: Project Gutenberg editions, public domain. Essays: public domain and open access, with licences recorded in the catalogue. The bibliography follows Wikipedia’s “Mary Shelley bibliography”, CC BY-SA 4.0. Updated 18 December 2026.",
         "start": "Start here",
         "works": "Works",
         "essays": "Essays",
@@ -239,7 +250,7 @@ UI = {
         "editions_note_title": "About the editions",
         "frankenstein_note": "The collection includes the first edition of 1818, the revised edition of 1831, the older Project Gutenberg edition and the three-volume French translation of 1832. The 1831 text is the one most readers know today; the 1818 edition is the novel as it first appeared anonymously.",
         "works_lead": "Fifteen titles in twenty-eight volumes, from first editions to French translations.",
-        "essays_lead": "One hundred and ninety-seven contributions: nineteenth-century reviews, critical studies and contemporary research.",
+        "essays_lead": "Contributions: nineteenth-century reviews, critical studies and contemporary research.",
         "essays_note": "Descriptions quote the original abstracts, in English or in the language of publication.",
         "works_note_title": "Not available from Project Gutenberg",
         "works_note": "The catalogue lists two editions of Frankenstein without text files: eBook 6542, still under copyright, and eBook 20038, which is an audiobook. They are excluded from the volume count.",
@@ -257,7 +268,7 @@ UI = {
         "footer_line": "Le opere, le recensioni e gli studi critici di Mary Wollstonecraft Shelley, riuniti in una biblioteca digitale.",
         "footer_sections": "Sezioni",
         "footer_sources": "Fonti",
-        "footer_legal": "Copertine: edizioni Project Gutenberg, pubblico dominio. Saggi: pubblico dominio e accesso aperto, con licenza indicata nel catalogo. La bibliografia segue la voce «Mary Shelley bibliography» di Wikipedia, CC BY-SA 4.0. Aggiornato l’8 dicembre 2026.",
+        "footer_legal": "Copertine: edizioni Project Gutenberg, pubblico dominio. Saggi: pubblico dominio e accesso aperto, con licenza indicata nel catalogo. La bibliografia segue la voce «Mary Shelley bibliography» di Wikipedia, CC BY-SA 4.0. Aggiornato il 18 dicembre 2026.",
         "start": "Inizia da qui",
         "works": "Opere",
         "essays": "Saggi",
@@ -320,7 +331,7 @@ UI = {
         "editions_note_title": "Le edizioni",
         "frankenstein_note": "La raccolta comprende la prima edizione del 1818, l’edizione riveduta del 1831, la storica edizione Project Gutenberg e la traduzione francese in tre volumi del 1832. Il testo del 1831 è quello che i lettori conoscono oggi; l’edizione del 1818 è il romanzo come apparve per la prima volta, in forma anonima.",
         "works_lead": "Quindici titoli in ventotto volumi, dalle prime edizioni alle traduzioni francesi.",
-        "essays_lead": "Centonovantasette contributi tra recensioni ottocentesche, studi critici e ricerca contemporanea.",
+        "essays_lead": "Contributi tra recensioni ottocentesche, studi critici e ricerca contemporanea.",
         "essays_note": "Le descrizioni riportano l’abstract originale; nella versione italiana, ove disponibile, è proposta la traduzione italiana.",
         "works_note_title": "Non scaricabili da Project Gutenberg",
         "works_note": "Il catalogo elenca due edizioni di Frankenstein senza file di testo: l’eBook 6542, ancora soggetto a copyright, e l’eBook 20038, che è un audiolibro. Sono escluse dal conteggio dei volumi.",
@@ -413,7 +424,7 @@ def license_label(essay: dict, lang: str) -> str:
 
 def number_words(n: int, lang: str) -> str:
     if lang == "it":
-        base = {0: "zero", 1: "uno", 2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei", 7: "sette", 8: "otto", 9: "nove", 10: "dieci", 11: "undici", 12: "dodici", 13: "tredici", 14: "quattordici", 15: "quindici", 16: "sedici", 17: "diciassette", 18: "diciotto", 19: "diciannove", 20: "venti", 30: "trenta", 40: "quaranta", 50: "cinquanta", 60: "sessanta", 70: "settanta", 80: "ottanta", 90: "novanta", 100: "cento"}
+        base = {0: "zero", 1: "uno", 2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei", 7: "sette", 8: "otto", 9: "nove", 10: "dieci", 11: "undici", 12: "dodici", 13: "tredici", 14: "quattordici", 15: "quindici", 16: "sedici", 17: "diciassette", 18: "diciotto", 19: "diciannove", 20: "venti", 30: "trenta", 40: "quaranta", 50: "cinquanta", 60: "sessanta", 70: "settanta", 80: "ottanta", 90: "novanta", 100: "cento", 200: "duecento", 300: "trecento", 400: "quattrocento", 500: "cinquecento", 600: "seicento", 700: "settecento", 800: "ottocento", 900: "novecento"}
         if n <= 20:
             return base[n]
         if n < 100:
@@ -424,8 +435,15 @@ def number_words(n: int, lang: str) -> str:
             if rest in (1, 8):
                 v = v[:-1]
             return v + base[rest]
-        if n == 197:
-            return "centonovantasette"
+        if n < 1000:
+            hundreds, rest = divmod(n, 100)
+            prefix = base[hundreds * 100]
+            if rest == 0:
+                return prefix
+            rest_words = number_words(rest, "it")
+            if hundreds == 1 and rest_words[0] == "o":
+                prefix = prefix[:-1]
+            return prefix + rest_words
         return str(n)
     special = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety"}
     if n < 20:
@@ -433,8 +451,6 @@ def number_words(n: int, lang: str) -> str:
     if n < 100:
         tens, rest = divmod(n, 10)
         return special[tens * 10] + (f"-{special[rest]}" if rest else "")
-    if n == 197:
-        return "one hundred and ninety-seven"
     if n < 1000:
         hundreds, rest = divmod(n, 100)
         rest_words = number_words(rest, "en") if rest else ""
@@ -962,8 +978,14 @@ def render_essays_catalog(lang: str) -> None:
         sections.append(f'<section class="essay-group" data-group-section="{esc(group)}"><div class="container"><h2>{esc(group_label(group, lang))}</h2>{"".join(articles)}</div></section>')
 
     count_label = t(lang, "one_essay") if total == 1 else f"{total}{t(lang, 'many_essays')}"
+    if lang == "en":
+        lead_text = f"{number_words(total, 'en').capitalize()} contributions: nineteenth-century reviews, critical studies and contemporary research."
+        meta_text = f"{number_words(total, 'en').capitalize()} essays and critical studies on Mary Shelley and her works, in the public domain and open access."
+    else:
+        lead_text = f"{number_words(total, 'it').capitalize()} contributi tra recensioni ottocentesche, studi critici e ricerca contemporanea."
+        meta_text = f"{number_words(total, 'it').capitalize()} saggi e studi critici su Mary Shelley e le sue opere, in pubblico dominio e accesso aperto."
     main = f"""
-<section class="page-head"><div class="container"><h1>{esc(t(lang, 'essays'))}</h1><p class="lead">{esc(t(lang, 'essays_lead'))}</p><p class="page-note">{esc(t(lang, 'essays_note'))}</p></div></section>
+<section class="page-head"><div class="container"><h1>{esc(t(lang, 'essays'))}</h1><p class="lead">{esc(lead_text)}</p><p class="page-note">{esc(t(lang, 'essays_note'))}</p></div></section>
 <section><div class="container"><form class="filters filters--advanced" role="search" onsubmit="return false">
   <div class="field field--wide"><label for="search">{esc(t(lang, 'search_label'))}</label><input id="search" type="search" placeholder="{esc(t(lang, 'search_placeholder'))}" autocomplete="off"></div>
   <div class="field"><label for="group">{esc(t(lang, 'filter_group'))}</label><select id="group"><option value="">{esc(t(lang, 'all_essays'))} ({total})</option>{group_options}</select></div>
@@ -977,7 +999,7 @@ def render_essays_catalog(lang: str) -> None:
 {"".join(sections)}
 <div class="container"><p class="empty-state" id="empty-state" hidden>{esc(t(lang, "no_results"))}</p></div>
 """
-    write_page(page_path, shell(lang, f"{t(lang, 'essays')}, Mary Shelley’s World", ("One hundred and ninety-seven essays and critical studies on Mary Shelley and her works, in the public domain and open access." if lang == "en" else "Centonovantasette saggi e studi critici su Mary Shelley e le sue opere, in pubblico dominio e accesso aperto."), page_path, "essays", main, other_path, scripts=["app.js"]))
+    write_page(page_path, shell(lang, f"{t(lang, 'essays')}, Mary Shelley’s World", meta_text, page_path, "essays", main, other_path, scripts=["app.js"]))
 
 
 PATHS_DATA = {

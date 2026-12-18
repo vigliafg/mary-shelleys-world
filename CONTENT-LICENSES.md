@@ -14,12 +14,12 @@ eBook 6542 (a copyrighted edition) and eBook 20038 (an audiobook).
 
 ## Essays and reviews
 
-The 153 PDFs in `documenti/saggi/` are either in the public domain or open
-access. The complete metadata, including the licence and DOI for every item, is
-in `documenti/saggi/manifest-completo.csv`.
+The 191 PDFs listed in `documenti/saggi/manifest-completo.csv` are either in
+the public domain or open access. The complete metadata, including the licence
+and DOI for every item, is in `documenti/saggi/manifest-completo.csv`.
 
 - Public-domain reviews, books and biographical entries: 16 items.
-- Open-access articles, chapters and volumes: 137 items.
+- Open-access articles, chapters, volumes and one dissertation: 175 items.
 
 ## Wikipedia
 

@@ -20,10 +20,11 @@
     },
     "selected": [
       "the-last-man-recensione-1826",
-      "the-last-man-and-the-failure-of-romantic-political-ideals-1989",
       "in-the-palace-of-green-porcelain-artefacts-from-the-museums-of-science-fiction-o",
       "from-man-s-world-to-gaia-s-an-ecocritical-reading-of-mary-shelley-s-the-last-man",
-      "the-crisis-of-meaning-in-technological-modernity-a-critique-of-mary-shelleys-the"
+      "the-crisis-of-meaning-in-technological-modernity-a-critique-of-mary-shelleys-the",
+      "the-radical-challenge-of-mary-shelleys-the-last-man-2024",
+      "we-call-ourselves-lords-of-the-creation-hubris-masculin-et-apocalypse-feminine-d"
     ]
   },
   "valperga": {
@@ -33,7 +34,9 @@
     },
     "selected": [
       "the-politics-of-history-and-the-history-of-politics-gender-power-and-resistance",
-      "valpergamary-shelley-castruccio-2010"
+      "valpergamary-shelley-castruccio-2010",
+      "on-first-looking-into-mary-shelleys-homer-2017",
+      "bound-in-amity-to-all-euthanasias-cosmopolitan-ethic-of-caring-2023"
     ]
   },
   "mathilda": {
@@ -45,7 +48,8 @@
       "a-shelleyan-story-about-incest-a-translational-study-of-mary-shelleys-mathilda-2",
       "an-ecofeminist-analysis-of-mary-shelleys-mathilda-the-female-narrator-writing-he",
       "o-incesto-na-literatura-e-na-historia-uma-analise-das-obras-oitocentistas-mathil",
-      "a-clausura-feminina-em-a-corda-de-prata-de-lucio-cardoso-e-mathilda-de-mary-shel"
+      "a-clausura-feminina-em-a-corda-de-prata-de-lucio-cardoso-e-mathilda-de-mary-shel",
+      "mary-shelley-s-mathilda-as-a-modern-novella-2026"
     ]
   },
   "perkin": {
@@ -54,11 +58,9 @@
       "it": "Gli studi su The Fortunes of Perkin Warbeck collegano il romanzo storico di Mary Shelley al teatro dell’età moderna e al dibattito ottocentesco su legittimità e identità."
     },
     "selected": [
-      "no-chronicle-records-his-fellow-reading-perkin-warbeck-in-the-early-seventeenth",
-      "european-unions-the-spanish-wife-and-the-scottish-widow-in-shakespeare-and-fletc",
-      "what-think-you-of-this-present-state-representations-of-scotland-and-scottish-un",
-      "touching-touchets-perkin-warbeck-and-the-buggery-statute-1999",
-      "the-sources-of-fords-perkin-warbeck-1911"
+      "feminine-centered-history-and-the-good-cause-in-mary-shelley-s-perkin-warbeck-20",
+      "mary-shelley-les-aventures-de-perkin-warbeck-2017",
+      "the-fortunes-of-perkin-warbeck-a-romance-mary-shelley-s-elegy-for-a-lost-k-night"
     ]
   },
   "proserpine": {
@@ -73,11 +75,12 @@
   },
   "sixweeks": {
     "intro": {
-      "en": "A focused entry on the travel writing and its textual history, from the 1817 volume to later notes and corrections.",
-      "it": "Un punto d’ingresso sulla scrittura di viaggio e la sua storia testuale, dal volume del 1817 alle note e correzioni successive."
+      "en": "History of a Six Weeks’ Tour and the Shelleys’ collaborative travel writing.",
+      "it": "History of a Six Weeks’ Tour e la scrittura di viaggio collaborativa degli Shelley."
     },
     "selected": [
-      "notes-and-corrections-to-shelley-s-history-of-a-six-weeks-tour-1817-1906"
+      "notes-and-corrections-to-shelley-s-history-of-a-six-weeks-tour-1817-1906",
+      "la-quete-romantique-de-trois-voyageurs-history-of-a-six-weeks-tour-de-mary-shell"
     ]
   },
   "lodore": {
@@ -85,14 +88,18 @@
       "en": "The catalogue does not yet index dedicated essays on Lodore; start from the text and from the general studies on Mary Shelley’s novels.",
       "it": "Il catalogo non indicizza ancora saggi dedicati a Lodore; inizia dal testo e dagli studi generali sui romanzi di Mary Shelley."
     },
-    "selected": []
+    "selected": [
+      "beyond-the-picturesque-and-the-sublime-mary-shelleys-approach-to-nature-n-the-no"
+    ]
   },
   "tales": {
     "intro": {
-      "en": "No dedicated critical dossier is indexed for this collection yet; see the general studies and the edition introduction by Richard Garnett.",
-      "it": "Non è ancora indicizzato un dossier critico dedicato a questa raccolta; vedi gli studi generali e l’introduzione all’edizione di Richard Garnett."
+      "en": "Critical readings of Mary Shelley’s short stories, beginning with “The Mortal Immortal”.",
+      "it": "Letture critiche dei racconti di Mary Shelley, a partire da “The Mortal Immortal”."
     },
-    "selected": []
+    "selected": [
+      "mary-shelley-and-gothic-feminism-the-case-of-the-mortal-immortal-1997"
+    ]
   },
   "mondolfo": {
     "intro": {
@@ -121,5 +128,23 @@
       "it": "Le vite francesi proseguono il lavoro di Mary Shelley biografa e storica della letteratura nella stessa collana di Lardner."
     },
     "selected": []
+  },
+  "falkner": {
+    "intro": {
+      "en": "Work on Falkner: the novel of 1837, its family romance, its ethics and its late-Romantic context.",
+      "it": "Studi su Falkner: il romanzo del 1837, il suo intreccio familiare, la sua etica e il contesto tardo-romantico."
+    },
+    "selected": [
+      "falkner-di-mary-shelley-fra-istanze-romantiche-e-cultura-vittoriana-2013"
+    ]
+  },
+  "rambles": {
+    "intro": {
+      "en": "Mary Shelley’s travel writing and her Italian landscapes, from Lake Como to Rambles in Germany and Italy.",
+      "it": "La scrittura di viaggio di Mary Shelley e i suoi paesaggi italiani, dal lago di Como a Rambles in Germany and Italy."
+    },
+    "selected": [
+      "return-to-paradise-lake-como-in-the-works-of-mary-shelley-2019"
+    ]
   }
 }

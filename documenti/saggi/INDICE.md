@@ -1,6 +1,6 @@
 # Saggi e studi critici su Mary Shelley e le sue opere
 
-Raccolta di saggi, recensioni e studi critici **liberamente disponibili** su Mary Shelley e la sua opera, scaricati l'8 dicembre 2026.
+Raccolta di saggi, recensioni e studi critici **liberamente disponibili** su Mary Shelley e la sua opera, aggiornati il 18 dicembre 2026.
 
 ## Come è organizzata
 
@@ -38,23 +38,26 @@ Raccolta di saggi, recensioni e studi critici **liberamente disponibili** su Mar
 
 ## Open access
 
-**137 saggi** scaricati da riviste e repository ad accesso aperto, suddivisi per opera.
+**175 saggi** scaricati da riviste e repository ad accesso aperto, suddivisi per opera.
 
 | Opera | Saggi | Indice |
 |---|---|---|
-| Frankenstein (1818/1831) | 90 | [`frankenstein/_indice.md`](open-access/frankenstein/_indice.md) |
-| Studi generali su Mary Shelley | 19 | [`studi-generali/_indice.md`](open-access/studi-generali/_indice.md) |
-| The Last Man (1826) | 13 | [`the-last-man/_indice.md`](open-access/the-last-man/_indice.md) |
-| The Fortunes of Perkin Warbeck (1830) | 5 | [`perkin-warbeck/_indice.md`](open-access/perkin-warbeck/_indice.md) |
-| Mathilda (1819) | 4 | [`mathilda/_indice.md`](open-access/mathilda/_indice.md) |
+| Frankenstein (1818/1831) | 105 | [`frankenstein/_indice.md`](open-access/frankenstein/_indice.md) |
+| Studi generali su Mary Shelley | 31 | [`studi-generali/_indice.md`](open-access/studi-generali/_indice.md) |
+| The Last Man (1826) | 18 | [`the-last-man/_indice.md`](open-access/the-last-man/_indice.md) |
+| The Fortunes of Perkin Warbeck (1830) | 3 | [`perkin-warbeck/_indice.md`](open-access/perkin-warbeck/_indice.md) |
+| Mathilda (1819) | 6 | [`mathilda/_indice.md`](open-access/mathilda/_indice.md) |
 | Proserpine e Midas (1820/1832) | 2 | [`proserpine-and-midas/_indice.md`](open-access/proserpine-and-midas/_indice.md) |
-| Valperga (1823) | 2 | [`valperga/_indice.md`](open-access/valperga/_indice.md) |
-| History of a Six Weeks' Tour (1817) | 1 | [`history-of-a-six-weeks-tour/_indice.md`](open-access/history-of-a-six-weeks-tour/_indice.md) |
+| Valperga (1823) | 4 | [`valperga/_indice.md`](open-access/valperga/_indice.md) |
+| History of a Six Weeks' Tour (1817) | 2 | [`history-of-a-six-weeks-tour/_indice.md`](open-access/history-of-a-six-weeks-tour/_indice.md) |
 | Lodore (1835) | 1 | [`lodore/_indice.md`](open-access/lodore/_indice.md) |
+| Falkner (1837) | 1 | [`falkner/_indice.md`](open-access/falkner/_indice.md) |
+| Rambles in Germany and Italy (1844) | 1 | [`rambles-in-germany-and-italy/_indice.md`](open-access/rambles-in-germany-and-italy/_indice.md) |
+| Tales and Stories | 1 | [`tales-and-stories/_indice.md`](open-access/tales-and-stories/_indice.md) |
 
 ## Note sulla selezione
 
 - Per il pubblico dominio sono state estratte le pagine originali delle recensioni ottocentesche (PDF con OCR) e acquisite le principali monografie critiche libere.
-- Per l'accesso aperto la fonte principale è **OpenAlex** (metadati + link PDF), con verifica del file scaricato (magic bytes `%PDF-`). Sono inclusi articoli, capitoli e volumi con licenza aperta; sono esclusi tesi, preprint e PDF dietro paywall.
+- Per l'accesso aperto la fonte principale è **OpenAlex** (metadati + link PDF), con verifica del file scaricato (magic bytes `%PDF-`). Sono inclusi articoli, capitoli e volumi con licenza aperta; per una parte dei contributi recenti il testo integrale è stato ricavato dalla copia open access e riversato in PDF ricercabile. Sono esclusi tesi, preprint e PDF dietro paywall, salvo singoli casi di tesi esplicitamente segnalati come tali.
 - I candidati non scaricabili (paywall, link HTML, errori) sono elencati in `open-access/_non_scaricati.csv`.
 - Licenze: i testi di pubblico dominio sono liberi da copyright; per gli articoli OA la licenza è indicata nel manifest. Citare sempre autore, titolo e fonte.

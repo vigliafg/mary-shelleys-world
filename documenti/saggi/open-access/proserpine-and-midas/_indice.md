@@ -1,4 +1,4 @@
-# Saggi open access — proserpine-and-midas
+# Saggi open access — proserpine e midas
 
 2 contributi, ordinati per anno.
 
