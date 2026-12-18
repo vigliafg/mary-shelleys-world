@@ -8,10 +8,15 @@ italiana completa è nella cartella `it/`.
 
 | Inglese | Italiano | Contenuto |
 | --- | --- | --- |
-| `index.html` | `it/index.html` | Apertura |
+| `index.html` | `it/index.html` | Apertura con due ingressi: leggere e ricercare |
+| `start/index.html` | `it/inizia/index.html` | Inizia da qui: biografia breve, percorsi, temi |
+| `mary-shelley/index.html` | `it/mary-shelley/index.html` | Mary Shelley: biografia, cronologia, persone e luoghi |
 | `works.html` | `it/opere.html` | Le opere, 28 volumi |
-| `essays.html` | `it/saggi.html` | I 153 saggi, con ricerca |
+| `works/<id>/index.html` | `it/opere/<id>/index.html` | Pagine opera: edizioni, testi, risorse critiche |
+| `essays.html` | `it/saggi.html` | I 197 saggi, con filtri avanzati |
+| `essays/<slug>/index.html` | `it/saggi/<slug>/index.html` | Pagine saggio: abstract, metadati, DOI, licenza, citazione |
 | `bibliography.html` | `it/bibliografia.html` | Bibliografia completa |
+| `about/index.html` | `it/metodo/index.html` | Progetto, fonti, licenze, metriche e privacy |
 | `reader.html` | `it/lettore.html` | Lettore EPUB / TXT / PDF |
 
 Il cambio lingua è nella navigazione di ogni pagina. Nei lettori la barra dei
@@ -35,11 +40,21 @@ in quel caso un visualizzatore di testo di riserva.
 ## Documenti
 
 - `documenti/opere/` — 28 EPUB e 28 TXT da Project Gutenberg
-- `documenti/saggi/` — 153 PDF (pubblico dominio e accesso aperto)
+- `documenti/saggi/` — 197 voci di catalogo (pubblico dominio e accesso aperto)
 - `documenti/metadata/` — 30 record RDF di Project Gutenberg
 - `documenti/wikipedia/` — bibliografia in Markdown e wikitext
 - `documenti/saggi/manifest-completo.csv` — metadati, DOI, licenze, SHA-256
 - `documenti/saggi/SHA256SUMS` — checksum dei PDF
+
+## Rigenerare il sito
+
+```bash
+python3 tools/normalize_data.py
+python3 tools/build_fulltext.py
+python3 tools/build_site.py
+```
+
+`tools/build_site.py` rigenera le pagine da `data/*.json` e verifica che i file, i link locali, i percorsi di lettura e i dossier critici siano validi. La ricerca full-text usa `data/fulltext.json.gz` (indice compresso dei PDF/EPUB/TXT locali, con fallback OCR per i PDF scansionati e cache in `data/ocr/`) e si attiva dal catalogo saggi. I percorsi sono in `data/paths.json`, le selezioni critiche per opera in `data/dossiers.json`. `metrics.js` registra eventi anonimi solo se viene configurato `window.MS_METRICS_ENDPOINT`; nessun cookie o tracker di terze parti. Schema eventi e report suggeriti in `METRICS.md`.
 
 ## Fonti
 

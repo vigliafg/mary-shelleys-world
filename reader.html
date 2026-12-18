@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tokens.css?v=2"><link rel="stylesheet" href="base.css?v=2"><link rel="stylesheet" href="site.css?v=2"><link rel="stylesheet" href="reader.css?v=6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css?v=2"><link rel="stylesheet" href="base.css?v=2"><link rel="stylesheet" href="site.css?v=4"><link rel="stylesheet" href="reader.css?v=7">
 </head>
-<body class="reader-page" data-root="" data-lang="en" data-other-reader="it/lettore.html" data-works="works.html" data-essays="essays.html">
+<body class="reader-page" data-root="" data-lang="en" data-other-reader="it/lettore.html" data-works="works.html" data-essays="essays.html" data-bibliography="bibliography.html">
 <a class="skip-link" href="#viewer">Skip to the document</a>
 <div class="reader-head">
 <header class="reader-bar">
@@ -20,6 +21,7 @@
     <div class="reader-actions"><a id="reader-lang" href="it/lettore.html" hreflang="it">Italiano</a><a id="reader-download" href="#" download>Download</a></div>
   </div>
 </header>
+<nav id="reader-context" class="reader-context container" aria-label="Document context" hidden></nav>
   <div class="reader-toolbar container">
     <button id="toc-open" type="button" class="btn btn--secondary" hidden>Contents</button>
     <button id="prev" type="button" class="btn btn--secondary">Previous</button>
@@ -46,9 +48,10 @@
   </div>
   <nav class="toc-nav" aria-labelledby="toc-title"><ol id="toc-list"></ol></nav>
 </dialog>
+<script src="metrics.js"></script>
 <script src="assets/vendor/jszip.min.js"></script>
 <script src="assets/vendor/epub.min.js"></script>
 <script src="assets/vendor/pdfjs/pdf.min.js"></script>
-<script src="reader.js?v=7"></script>
+<script src="reader.js?v=8"></script>
 </body>
 </html>

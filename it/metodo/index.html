@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il progetto e il metodo, Mary Shelley’s World</title>
+<meta name="description" content="Che cos’è Mary Shelley’s World, da dove vengono i testi, come è costruito il catalogo e come il sito gestisce metriche e privacy.">
+<link rel="canonical" href="https://mary-shelleys-world.pages.dev/it/metodo/">
+<link rel="alternate" hreflang="en" href="https://mary-shelleys-world.pages.dev/about/">
+<link rel="alternate" hreflang="it" href="https://mary-shelleys-world.pages.dev/it/metodo/">
+<link rel="alternate" hreflang="x-default" href="https://mary-shelleys-world.pages.dev/about/">
+<meta property="og:site_name" content="Mary Shelley’s World">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Il progetto e il metodo, Mary Shelley’s World">
+<meta property="og:description" content="Che cos’è Mary Shelley’s World, da dove vengono i testi, come è costruito il catalogo e come il sito gestisce metriche e privacy.">
+<meta property="og:url" content="https://mary-shelleys-world.pages.dev/it/metodo/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Il progetto e il metodo, Mary Shelley’s World">
+<meta name="twitter:description" content="Che cos’è Mary Shelley’s World, da dove vengono i testi, come è costruito il catalogo e come il sito gestisce metriche e privacy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../tokens.css?v=2">
+<link rel="stylesheet" href="../../base.css?v=2">
+<link rel="stylesheet" href="../../site.css?v=4">
+</head>
+<body data-root="../../" data-lang="it">
+<a class="skip-link" href="#main">Vai al contenuto</a>
+<header class="masthead">
+  <div class="container masthead__inner">
+    <a class="wordmark" href="../../it/index.html">Mary Shelley’s World</a>
+    <nav class="nav" aria-label="Sezioni del sito"><a href="../../it/inizia/index.html">Inizia da qui</a><a href="../../it/opere.html">Opere</a><a href="../../it/saggi.html">Saggi</a><a href="../../it/bibliografia.html">Bibliografia</a><a class="nav__lang" href="../../about/index.html" hreflang="en" lang="en">English</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="container"><h1>Il progetto e il metodo</h1><p class="lead">Che cos’è Mary Shelley’s World, da dove vengono i testi, come è costruito il catalogo e come il sito gestisce metriche e privacy.</p></div></section>
+
+<section class="section">
+  <div class="container prose-wide">
+    <h2>Che cos’è questo sito</h2>
+    <p>Mary Shelley’s World è una biblioteca digitale bilingue delle opere di Mary Shelley e della critica che le ha accompagnate. È pensata per due tipi di lettori: chi si avvicina con curiosità e desidera un percorso guidato, e chi studia o fa ricerca e ha bisogno di testi, edizioni, metadati e citazioni.</p>
+    <p>Tutti i documenti sono conservati localmente nel repository: per leggerli non serve alcuna API esterna. Il sito è statico e può essere servito da qualsiasi web server o hosting statico.</p>
+    <h2>Il catalogo</h2>
+    <p>La biblioteca contiene attualmente 15 opere in 28 volumi, 197 voci di catalogo tra saggi e recensioni, una bibliografia completa adattata da Wikipedia e lettori per EPUB, testo semplice e PDF. Ogni saggio è indicizzato con autori, anno, sede, tipo, licenza, DOI quando disponibile e una pagina dedicata.</p>
+    <h2>Fonti</h2>
+    <p>I testi principali provengono da Project Gutenberg; saggi e recensioni da archivi di pubblico dominio, riviste open access e repository; i dati bibliografici sono verificati su OpenAlex, Wikisource, Internet Archive e Wikipedia. Ogni fonte e licenza è registrata nel catalogo e nei manifest.</p>
+    <h2>Come è costruito il catalogo</h2>
+    <p>I file JSON in <code>data/</code> sono la fonte di verità. Uno script di normalizzazione risolve i percorsi dei file, elimina i duplicati che condividono identificativo e titolo, normalizza licenze e tipi e assegna slug URL stabili. Uno script di build genera le pagine bilingui e verifica link locali e riferimenti ai file. La ricerca nel testo completo usa un indice compresso generato dai PDF, EPUB e TXT locali.</p>
+    <h2>Licenze e riuso</h2>
+    <p>Il codice del sito è rilasciato con licenza MIT. I testi di Project Gutenberg restano sotto la licenza di Project Gutenberg; i testi di pubblico dominio sono liberi da copyright; gli articoli open access mantengono la licenza registrata per ciascuna voce; la bibliografia da Wikipedia è CC BY-SA 4.0. Dettagli in <a href="../../CONTENT-LICENSES.md">CONTENT-LICENSES.md</a>.</p>
+    <h2>Come citare il sito</h2>
+    <pre class="citation-text">Mary Shelley’s World: opere, saggi e bibliografia. A cura del progetto, 2026. Disponibile su questo sito (accesso in data 18 dicembre 2026).</pre>
+    <p>Ogni pagina opera e ogni pagina saggio include strumenti di citazione: copia della citazione formattata ed export BibTeX e RIS.</p>
+    <h2>Metriche e privacy</h2>
+    <p>Il sito non usa cookie, pubblicità né tracciamento di terze parti. Un piccolo script di strumentazione opzionale registra eventi anonimi solo se il gestore del sito configura un endpoint: primo click su un testo, click sui percorsi, ricerche senza risultati e copia di citazioni. Senza endpoint gli eventi restano locali e non vengono trasmessi.</p>
+    <p class="section-note"><a href="../../it/inizia/index.html">Inizia da qui</a> · <a href="../../it/opere.html">Opere</a> · <a href="../../it/saggi.html">Saggi</a> · <a href="../../it/bibliografia.html">Bibliografia</a></p>
+  </div>
+</section>
+
+
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__wordmark" href="../../it/index.html">Mary Shelley’s World</a>
+        <p class="footer__line">Le opere, le recensioni e gli studi critici di Mary Wollstonecraft Shelley, riuniti in una biblioteca digitale.</p>
+      </div>
+      <div>
+        <h2>Sezioni</h2>
+        <ul><li><a href="../../it/inizia/index.html">Inizia da qui</a></li><li><a href="../../it/opere.html">Opere</a></li><li><a href="../../it/saggi.html">Saggi</a></li><li><a href="../../it/bibliografia.html">Bibliografia</a></li><li><a href="../../it/metodo/index.html">Il progetto e il metodo</a></li></ul>
+      </div>
+      <div>
+        <h2>Fonti</h2>
+        <ul><li><a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a></li><li><a href="https://archive.org" rel="noopener">Internet Archive</a></li><li><a href="https://en.wikisource.org" rel="noopener">Wikisource</a></li><li><a href="https://openalex.org" rel="noopener">OpenAlex</a></li></ul>
+      </div>
+    </div>
+    <p class="footer__legal">Copertine: edizioni Project Gutenberg, pubblico dominio. Saggi: pubblico dominio e accesso aperto, con licenza indicata nel catalogo. La bibliografia segue la voce «Mary Shelley bibliography» di Wikipedia, CC BY-SA 4.0. Aggiornato l’8 dicembre 2026.</p>
+  </div>
+</footer>
+<script>window.MS_METRICS_ENDPOINT = "https://mary-shelleys-world-metrics.vigliafg.workers.dev/collect";</script><script src="../../metrics.js"></script>
+</body>
+</html>

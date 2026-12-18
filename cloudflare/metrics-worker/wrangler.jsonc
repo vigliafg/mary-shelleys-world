@@ -1,0 +1,12 @@
+{
+  "name": "mary-shelleys-world-metrics",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "analytics_engine_datasets": [
+    {
+      "binding": "METRICS",
+      "dataset": "mary_shelleys_world_metrics"
+    }
+  ]
+}

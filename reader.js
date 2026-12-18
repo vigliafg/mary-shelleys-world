@@ -14,11 +14,16 @@
   const type = (params.get('type') || '').toLowerCase();
   const title = params.get('title') || '';
   const back = params.get('back') || 'works';
+  const work = params.get('work') || '';
+  const edition = params.get('edition') || '';
+  const bibliography = body.dataset.bibliography || '';
   const otherReader = body.dataset.otherReader || '';
 
   const L = lang === 'it'
-    ? { page: 'Pagina', chapter: 'Capitolo', of: 'di', words: 'parole', loading: 'Caricamento…', error: 'Impossibile aprire questo documento.', fileError: 'Il browser blocca l\'accesso ai file locali. Apri il sito via HTTP, per esempio http://p4.local:8099/ o l\'indirizzo Cloudflare Pages.', backWorks: 'Torna alle opere', backEssays: 'Torna ai saggi', openPdf: 'Se il PDF non compare, aprilo in una nuova scheda.' }
-    : { page: 'Page', chapter: 'Chapter', of: 'of', words: 'words', loading: 'Loading…', error: 'This document could not be opened.', fileError: 'The browser blocks local file access. Open the site over HTTP, for example http://p4.local:8099/ or the Cloudflare Pages address.', backWorks: 'Back to the works', backEssays: 'Back to the essays', openPdf: 'If the PDF does not appear, open it in a new tab.' };
+    ? { page: 'Pagina', chapter: 'Capitolo', of: 'di', words: 'parole', loading: 'Caricamento…', error: 'Impossibile aprire questo documento.', fileError: 'Il browser blocca l\'accesso ai file locali. Apri il sito via HTTP, per esempio http://p4.local:8099/ o l\'indirizzo Cloudflare Pages.', backWorks: 'Torna alle opere', backEssays: 'Torna ai saggi', backBibliography: 'Torna alla bibliografia', openPdf: 'Se il PDF non compare, aprilo in una nuova scheda.', workPage: 'Scheda opera', switchEdition: 'Cambia edizione', cite: 'Come citare questo testo', copy: 'Copia', copied: 'Copiato', italian: 'it' }
+    : { page: 'Page', chapter: 'Chapter', of: 'of', words: 'words', loading: 'Loading…', error: 'This document could not be opened.', fileError: 'The browser blocks local file access. Open the site over HTTP, for example http://p4.local:8099/ or the Cloudflare Pages address.', backWorks: 'Back to the works', backEssays: 'Back to the essays', backBibliography: 'Back to the bibliography', openPdf: 'If the PDF does not appear, open it in a new tab.', workPage: 'Work page', switchEdition: 'Switch edition', cite: 'How to cite this text', copy: 'Copy', copied: 'Copied', italian: 'it' };
+
+  const escHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const viewer = document.getElementById('viewer');
   const status = document.getElementById('reader-status');
@@ -40,11 +45,79 @@
   const zoomIn = document.getElementById('zoom-in');
   const zoomFit = document.getElementById('zoom-fit');
   const zoomLevel = document.getElementById('zoom-level');
+  const contextEl = document.getElementById('reader-context');
 
   const fail = (msg) => {
     status.hidden = false;
     status.textContent = L.error + (msg ? ' ' + msg : '');
   };
+
+  const renderContext = () => {
+    if (!contextEl) return;
+    if (back !== 'works' || !work || !/^[a-z0-9-]+$/.test(work)) {
+      contextEl.hidden = true;
+      return;
+    }
+    const worksHref = body.dataset.works || 'works.html';
+    const workHref = lang === 'it' ? `opere/${work}/index.html` : `works/${work}/index.html`;
+    const pgMatch = file.match(/PG(\d+)/i);
+    const pg = pgMatch ? pgMatch[1] : '';
+    const editionText = edition ? ` <span aria-hidden="true">/</span> <span>${escHtml(edition)}</span>` : '';
+    const cite = lang === 'it'
+      ? `Mary Shelley, ${title}${edition ? ', ' + edition : ''}.${pg ? ' Progetto Gutenberg, eBook ' + pg + '.' : ''}`
+      : `Mary Shelley, ${title}${edition ? ', ' + edition : ''}.${pg ? ' Project Gutenberg eBook ' + pg + '.' : ''}`;
+    let editionSwitch = '';
+    if (work === 'frankenstein') {
+      const pair = file.includes('PG41445') ? ['PG41445', 'PG42324'] : file.includes('PG42324') ? ['PG42324', 'PG41445'] : null;
+      if (pair) {
+        const otherFile = file.replace(pair[0], pair[1]);
+        const otherEdition = lang === 'it'
+          ? (pair[1] === 'PG42324' ? 'Edizione 1831' : 'Edizione 1818')
+          : (pair[1] === 'PG42324' ? '1831 edition' : '1818 edition');
+        const switchParams = new URLSearchParams({ file: otherFile, type: 'epub', title, back, lang, work, edition: otherEdition });
+        editionSwitch = `<a href="?${switchParams.toString()}">${L.switchEdition}: ${escHtml(otherEdition)}</a>`;
+      }
+    }
+    contextEl.innerHTML = `
+      <div class="reader-context__crumbs"><a href="${escHtml(worksHref)}">${lang === 'it' ? 'Opere' : 'Works'}</a> <span aria-hidden="true">/</span> <a href="${escHtml(workHref)}">${escHtml(title)}</a>${editionText}</div>
+      <div class="reader-context__actions">
+        <a href="${escHtml(workHref)}">${L.workPage}</a>
+        ${editionSwitch}
+      </div>
+      <details class="reader-cite">
+        <summary>${L.cite}</summary>
+        <div class="reader-cite__box">
+          <span id="reader-cite-text">${escHtml(cite)}</span>
+          <button type="button" class="btn btn--secondary" id="reader-cite-copy">${L.copy}</button>
+        </div>
+      </details>`;
+    contextEl.hidden = false;
+    const copyBtn = document.getElementById('reader-cite-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(cite);
+          } else {
+            const area = document.createElement('textarea');
+            area.value = cite;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+          }
+          const original = copyBtn.textContent;
+          copyBtn.textContent = L.copied;
+          if (window.msTrack) window.msTrack('reader_cite', { work, edition });
+          setTimeout(() => { copyBtn.textContent = original; }, 1800);
+        } catch (error) {}
+      });
+    }
+  };
+
+  renderContext();
 
   if (!file || !/^documenti\/[^\0]+\.(pdf|epub|txt)$/i.test(file) || file.includes('..') || !['pdf', 'epub', 'txt'].includes(type)) {
     fail('');
@@ -54,9 +127,11 @@
   const url = root + file;
   downloadEl.href = url;
   if (title) { titleEl.textContent = title; document.title = title + ', Mary Shelley\'s World'; }
-  backEl.textContent = back === 'essays' ? L.backEssays : L.backWorks;
-  backEl.href = back === 'essays' ? body.dataset.essays : body.dataset.works;
+  backEl.textContent = back === 'essays' ? L.backEssays : back === 'bibliography' ? L.backBibliography : L.backWorks;
+  backEl.href = back === 'essays' ? body.dataset.essays : back === 'bibliography' ? bibliography : body.dataset.works;
   const q = new URLSearchParams({ file, type, title, back, lang: lang === 'en' ? 'it' : 'en' });
+  if (work) q.set('work', work);
+  if (edition) q.set('edition', edition);
   langEl.href = otherReader + '?' + q.toString();
   langEl.setAttribute('hreflang', lang === 'en' ? 'it' : 'en');
   langEl.setAttribute('lang', lang === 'en' ? 'it' : 'en');

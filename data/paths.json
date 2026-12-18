@@ -1,0 +1,119 @@
+{
+  "paths": [
+    {
+      "id": "frankenstein",
+      "title": {
+        "en": "Frankenstein: the book and the myth",
+        "it": "Frankenstein: il libro e il mito"
+      },
+      "text": {
+        "en": "Start with the 1818 edition, compare it with 1831, then read the reviews and criticism that made the creature a modern myth.",
+        "it": "Inizia dall’edizione del 1818, confrontala con quella del 1831, poi leggi le recensioni e la critica che hanno reso la creatura un mito moderno."
+      },
+      "links": [
+        {
+          "label": { "en": "Read Frankenstein", "it": "Leggi Frankenstein" },
+          "to": "work:frankenstein"
+        },
+        {
+          "label": { "en": "Reviews and criticism", "it": "Recensioni e critica" },
+          "to": "group:Frankenstein"
+        }
+      ]
+    },
+    {
+      "id": "last-man",
+      "title": {
+        "en": "The Last Man: the end of the world",
+        "it": "The Last Man: la fine del mondo"
+      },
+      "text": {
+        "en": "Mary Shelley’s apocalyptic novel about plague, politics and grief — and the criticism that has rediscovered it.",
+        "it": "Il romanzo apocalittico di Mary Shelley tra peste, politica e lutto — e la critica che lo ha riscoperto."
+      },
+      "links": [
+        {
+          "label": { "en": "Read The Last Man", "it": "Leggi The Last Man" },
+          "to": "work:last-man"
+        },
+        {
+          "label": { "en": "Criticism on The Last Man", "it": "Critica su The Last Man" },
+          "to": "group:The Last Man"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "title": {
+        "en": "Science, creation and responsibility",
+        "it": "Scienza, creazione e responsabilità"
+      },
+      "text": {
+        "en": "A thematic path from Frankenstein to contemporary debates on science, technology, ecology and what we owe to what we make.",
+        "it": "Un percorso tematico da Frankenstein al dibattito contemporaneo su scienza, tecnologia, ecologia e ciò che dobbiamo a ciò che creiamo."
+      },
+      "links": [
+        {
+          "label": { "en": "Open Frankenstein", "it": "Apri Frankenstein" },
+          "to": "work:frankenstein"
+        },
+        {
+          "label": { "en": "Frankenstein criticism", "it": "Critica su Frankenstein" },
+          "to": "group:Frankenstein"
+        },
+        {
+          "label": { "en": "General studies", "it": "Studi generali" },
+          "to": "group:Studi generali"
+        }
+      ]
+    },
+    {
+      "id": "beyond",
+      "title": {
+        "en": "Mary Shelley beyond Frankenstein",
+        "it": "Mary Shelley oltre Frankenstein"
+      },
+      "text": {
+        "en": "Historical fiction, domestic novels, travel writing and the experiments that followed her most famous book.",
+        "it": "Romanzo storico, romanzo domestico, scrittura di viaggio e gli esperimenti che seguono il libro più celebre."
+      },
+      "links": [
+        { "label": { "en": "Valperga", "it": "Valperga" }, "to": "work:valperga" },
+        { "label": { "en": "Lodore", "it": "Lodore" }, "to": "work:lodore" },
+        { "label": { "en": "Rambles in Germany and Italy", "it": "Rambles in Germany and Italy" }, "to": "work:rambles" }
+      ]
+    },
+    {
+      "id": "italy",
+      "title": {
+        "en": "Italy, travel and exile",
+        "it": "Italia, viaggio ed esilio"
+      },
+      "text": {
+        "en": "From the Alps of History of a Six Weeks’ Tour to Valperga’s Lucca and the Italian journeys of Rambles in Germany and Italy.",
+        "it": "Dalle Alpi di History of a Six Weeks’ Tour alla Lucca di Valperga e ai viaggi italiani di Rambles in Germany and Italy."
+      },
+      "links": [
+        { "label": { "en": "History of a Six Weeks’ Tour", "it": "History of a Six Weeks’ Tour" }, "to": "work:sixweeks" },
+        { "label": { "en": "Valperga", "it": "Valperga" }, "to": "work:valperga" },
+        { "label": { "en": "Rambles in Germany and Italy", "it": "Rambles in Germany and Italy" }, "to": "work:rambles" }
+      ]
+    },
+    {
+      "id": "editor",
+      "title": {
+        "en": "Mary Shelley as editor and biographer",
+        "it": "Mary Shelley curatrice e biografa"
+      },
+      "text": {
+        "en": "Her editions of Percy Shelley’s poems and her lives of Italian, Spanish, Portuguese and French writers show another face of her authorship.",
+        "it": "Le sue edizioni delle poesie di Percy Shelley e le vite di letterati italiani, spagnoli, portoghesi e francesi mostrano un’altra faccia della sua scrittura."
+      },
+      "links": [
+        { "label": { "en": "Notes to the Poems", "it": "Notes to the Poems" }, "to": "work:notes" },
+        { "label": { "en": "Lives of Italy, Spain and Portugal", "it": "Lives of Italy, Spain and Portugal" }, "to": "work:lives-italy" },
+        { "label": { "en": "Lives of France", "it": "Lives of France" }, "to": "work:lives-france" }
+      ]
+    }
+  ]
+}

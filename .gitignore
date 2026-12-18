@@ -4,3 +4,6 @@ before/
 _test_*
 *.part
 .DS_Store
+.wrangler/
+__pycache__/
+*.pyc
