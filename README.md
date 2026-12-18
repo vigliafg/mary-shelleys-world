@@ -92,6 +92,8 @@ python3 tools/build_site.py       # regenerate pages and validate local links
 
 `tools/build_fulltext.py` uses `pdftotext` for normal PDFs and falls back to `pdftoppm` + `tesseract` for scanned PDFs, caching OCR text in `data/ocr/`.
 
+Italian abstract translations live in `data/abstract_translations_it.json` (keyed by essay slug). `tools/translate_abstracts.py` fills missing entries automatically and is resumable; review the drafts before treating them as final editorial translations. New essays can be added to the map without touching `essays.json`.
+
 When the production domain is known, generate the sitemap with:
 
 ```bash

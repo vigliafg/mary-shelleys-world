@@ -31,6 +31,8 @@ WORKS = json.loads((ROOT / "data" / "works.json").read_text(encoding="utf-8"))
 ESSAYS = json.loads((ROOT / "data" / "essays.json").read_text(encoding="utf-8"))
 READING_PATHS = json.loads((ROOT / "data" / "paths.json").read_text(encoding="utf-8")).get("paths", [])
 DOSSIERS = json.loads((ROOT / "data" / "dossiers.json").read_text(encoding="utf-8"))
+ABS_IT_PATH = ROOT / "data" / "abstract_translations_it.json"
+ABSTRACT_TRANSLATIONS = json.loads(ABS_IT_PATH.read_text(encoding="utf-8")) if ABS_IT_PATH.is_file() else {}
 
 PAGE_PATHS = {
     "home": {"en": "index.html", "it": "it/index.html"},
@@ -319,7 +321,7 @@ UI = {
         "frankenstein_note": "La raccolta comprende la prima edizione del 1818, l’edizione riveduta del 1831, la storica edizione Project Gutenberg e la traduzione francese in tre volumi del 1832. Il testo del 1831 è quello che i lettori conoscono oggi; l’edizione del 1818 è il romanzo come apparve per la prima volta, in forma anonima.",
         "works_lead": "Quindici titoli in ventotto volumi, dalle prime edizioni alle traduzioni francesi.",
         "essays_lead": "Centonovantasette contributi tra recensioni ottocentesche, studi critici e ricerca contemporanea.",
-        "essays_note": "Le descrizioni riprendono l’abstract originale dei saggi, in inglese o nella lingua di pubblicazione.",
+        "essays_note": "Le descrizioni riportano l’abstract originale; nella versione italiana, ove disponibile, è proposta la traduzione italiana.",
         "works_note_title": "Non scaricabili da Project Gutenberg",
         "works_note": "Il catalogo elenca due edizioni di Frankenstein senza file di testo: l’eBook 6542, ancora soggetto a copyright, e l’eBook 20038, che è un audiolibro. Sono escluse dal conteggio dei volumi.",
         "in_this_section": "In questa sezione",
@@ -389,7 +391,9 @@ def essay_authors(essay: dict, lang: str) -> str:
 
 
 def essay_desc(essay: dict, lang: str) -> str:
-    return essay.get(f"desc_{lang}") or essay.get("desc", "")
+    if lang == "it":
+        return ABSTRACT_TRANSLATIONS.get(essay.get("slug", "")) or essay.get("desc_it") or essay.get("desc_en") or essay.get("desc", "")
+    return essay.get("desc_en") or essay.get("desc") or essay.get("desc_it", "")
 
 
 def essay_year_number(essay: dict) -> int:
@@ -792,6 +796,8 @@ def render_essay_detail(essay: dict, lang: str) -> None:
         abstract_extra = f'<details class="abstract-other"><summary>{esc(t(lang, "abstract_other"))}</summary><p lang="{other}">{esc(other_desc)}</p></details>'
     elif desc.strip() and other_desc.strip() and desc.strip() == other_desc.strip():
         abstract_extra = f'<p class="page-note">{"Abstract in the original language (untranslated)." if lang == "en" else "Abstract nella lingua originale (non tradotto)."}</p>'
+    if lang == "it" and slug in ABSTRACT_TRANSLATIONS:
+        abstract_extra = '<p class="page-note">Traduzione italiana dell’abstract originale.</p>' + abstract_extra
 
     work_link = ""
     work_id = GROUP_WORK.get(group)
